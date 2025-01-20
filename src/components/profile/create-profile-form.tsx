@@ -4,11 +4,16 @@ import React, { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
-import { createProfileSchema, CreateProfileType, Gender } from "@/lib/zod"; // Asegúrate de importar el esquema correcto
+// Asegúrate de importar el esquema correcto
 // Importa la acción adecuada para crear el perfil
 import Button from "../button/Button";
 import { createProfile } from "@/actions/profile-action";
-import { DocumentType } from "@/lib/zod";
+import {
+  createProfileSchema,
+  CreateProfileType,
+  DocumentType,
+  Gender,
+} from "@/lib/zod";
 
 export const CreateProfileForm = () => {
   const router = useRouter();
