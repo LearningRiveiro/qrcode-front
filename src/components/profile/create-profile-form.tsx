@@ -41,6 +41,8 @@ export const CreateProfileForm = () => {
     setIsPending(true);
     setError(null);
 
+    values.dateOfBirth = values.dateOfBirth + "T00:00:00.000Z";
+
     const response = await createProfile({
       ...values,
     });

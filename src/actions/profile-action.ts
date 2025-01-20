@@ -2,6 +2,7 @@
 
 import { getCookie } from "@/lib/helpers";
 import { CreateProfileType } from "@/lib/zod";
+import { revalidatePath } from "next/cache";
 
 const BACK_URL = process.env.NEXT_PUBLIC_BACK_URL;
 
@@ -17,18 +18,23 @@ export async function fetchProfiles() {
     credentials: "include", // Ensure cookies are sent
   });
 
-  if (!response.ok) {
-    throw new Error("Failed to fetch user profile");
+  const data = await response.json();
+
+  if (data.error) {
+    return { error: data.message };
   }
 
-  return response.json();
+  return data;
 }
 
 export const createProfile = async (values: CreateProfileType) => {
+  const token = await getCookie("accessToken");
+
   const response = await fetch(`${BACK_URL}/profile`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      Cookie: `accessToken=${token}`,
     },
     body: JSON.stringify(values),
     credentials: "include", // Ensure cookies are sent
@@ -37,7 +43,29 @@ export const createProfile = async (values: CreateProfileType) => {
   const data = await response.json();
 
   if (data.error) {
-    throw new Error(data.message);
+    return { error: data.message };
+  }
+
+  revalidatePath("/profile/");
+  return data;
+};
+
+export const findProfileById = async (id: string) => {
+  const token = await getCookie("accessToken");
+
+  const response = await fetch(`${BACK_URL}/profile/${id}`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      Cookie: `accessToken=${token}`,
+    },
+    credentials: "include", // Ensure cookies are sent
+  });
+
+  const data = await response.json();
+
+  if (data.error) {
+    return { error: data.message };
   }
 
   return data;

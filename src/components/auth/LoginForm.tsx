@@ -35,6 +35,7 @@ export const LoginForm = () => {
       }
       if (data?.success) {
         localStorage.setItem("user", data.data.firstName);
+        localStorage.setItem("id", data.data.id);
 
         redirect("/profile");
       }

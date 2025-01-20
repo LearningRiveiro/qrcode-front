@@ -1,4 +1,4 @@
-import { TypeOf, object, string, z } from "zod";
+import { TypeOf, number, object, string, z } from "zod";
 
 export enum Gender {
   FEMENINO = "Femenino",
@@ -115,6 +115,24 @@ export const createProfileSchema = object({
   code: string().nonempty("El código es obligatorio"),
 });
 
+export const CreateEmergencyContactSchema = object({
+  contactName: string().min(1, {
+    message: "El nombre del contacto de emergencia es obligatorio",
+  }),
+  relationship: z.string().min(1, {
+    message: "La relación con el contacto de emergencia es obligatoria",
+  }),
+  phoneNumber: string().min(1, {
+    message: "El número de teléfono del contacto de emergencia es obligatorio",
+  }),
+  ranking: number()
+    .int({ message: "El ranking debe ser un número entero" })
+    .min(1, { message: "El ranking debe ser al menos 1" }),
+  profileId: string().uuid({
+    message: "El ID del perfil asociado debe ser un UUID válido",
+  }),
+});
+
 // TYPES
 
 export type LoginType = TypeOf<typeof loginSchema>;
@@ -131,3 +149,31 @@ export type ResetPasswordTypeWithOutConfirm = Omit<
 export type CreateQrCodeType = TypeOf<typeof createQrCodeSchema>;
 
 export type CreateProfileType = TypeOf<typeof createProfileSchema>;
+
+export type CreateEmergencyContactType = TypeOf<
+  typeof CreateEmergencyContactSchema
+>;
+
+export type EmergencyContact = {
+  id: string;
+  contactName: string;
+  phoneNumber: string;
+  relationship: string;
+  ranking: number;
+};
+
+export type ReferenceDoctor = {
+  id: string;
+  doctorName: string;
+  email?: string;
+  phoneNumber: string;
+  specialty: string;
+};
+
+export type Medication = {
+  id: string;
+  medicationName: string;
+  dosage: string;
+  frequency: string;
+  medicalHistoryId: string;
+};
