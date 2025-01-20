@@ -1,6 +1,7 @@
 "use server";
 
 import { getCookie } from "@/lib/helpers";
+import { CreateProfileType } from "@/lib/zod";
 
 const BACK_URL = process.env.NEXT_PUBLIC_BACK_URL;
 
@@ -22,3 +23,22 @@ export async function fetchProfiles() {
 
   return response.json();
 }
+
+export const createProfile = async (values: CreateProfileType) => {
+  const response = await fetch(`${BACK_URL}/profile`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(values),
+    credentials: "include", // Ensure cookies are sent
+  });
+
+  const data = await response.json();
+
+  if (data.error) {
+    throw new Error(data.message);
+  }
+
+  return data;
+};

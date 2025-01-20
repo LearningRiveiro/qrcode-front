@@ -1,11 +1,29 @@
 import { TypeOf, object, string, z } from "zod";
 
-// export const loginSchema = z.object({
-//   email: z
-//     .string({ required_error: "El email es requerido" })
-//     .email("El email ingresado no es valido"),
-//   password: z.string({ required_error: "La contraseña es requerida" }),
-// });
+export enum Gender {
+  FEMENINO = "Femenino",
+  MASCULINO = "Masculino",
+  OTRO = "Otro",
+}
+
+export enum DocumentType {
+  DNI = "DNI",
+  PASSPORT = "PASSPORT",
+  CI = "CI",
+  LE = "LE",
+  LC = "LC",
+}
+
+export enum BloodType {
+  A_Positivo,
+  A_Negativo,
+  B_Positivo,
+  B_Negativo,
+  AB_Positivo,
+  AB_Negativo,
+  O_Positivo,
+  O_Negativo,
+}
 
 export const loginSchema = object({
   email: string({ required_error: "El email es requerido" })
@@ -66,6 +84,37 @@ export const createQrCodeSchema = object({
   ),
 });
 
+export const createProfileSchema = object({
+  firstName: string({ required_error: "El nombre es obligatorio" })
+    .min(2, "El nombre debe tener al menos 2 caracteres")
+    .max(50, "El nombre no puede tener más de 50 caracteres"),
+
+  lastName: string({ required_error: "El apellido es obligatorio" })
+    .min(2, "El apellido debe tener al menos 2 caracteres")
+    .max(50, "El apellido no puede tener más de 50 caracteres"),
+
+  dateOfBirth: string().refine((date) => !isNaN(Date.parse(date)), {
+    message: "Fecha de nacimiento inválida",
+  }),
+
+  gender: string({ required_error: "El género es obligatorio" }).min(
+    2,
+    "El género es obligatorio"
+  ),
+
+  documentType: string({
+    required_error: "El tipo de documento es obligatorio",
+  }).min(2, "El tipo de documento es obligatorio"),
+
+  documentNumber: string().nonempty("El número de documento es obligatorio"),
+
+  insuranceProvider: string().optional(),
+
+  insuranceNumber: string().optional(),
+
+  code: string().nonempty("El código es obligatorio"),
+});
+
 // TYPES
 
 export type LoginType = TypeOf<typeof loginSchema>;
@@ -80,3 +129,5 @@ export type ResetPasswordTypeWithOutConfirm = Omit<
 >;
 
 export type CreateQrCodeType = TypeOf<typeof createQrCodeSchema>;
+
+export type CreateProfileType = TypeOf<typeof createProfileSchema>;
