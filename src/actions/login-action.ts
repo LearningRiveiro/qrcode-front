@@ -2,8 +2,6 @@ import { LoginType } from "@/lib/zod";
 
 const BACK_URL = process.env.NEXT_PUBLIC_BACK_URL;
 
-// http://localhost:3001/api/auth/login
-
 export const loginAction = async (value: LoginType) => {
   console.log(`${BACK_URL}/auth/login`);
   const response = await fetch(`${BACK_URL}/auth/login`, {
