@@ -12,6 +12,7 @@ export const loginAction = async (value: LoginType) => {
       "Content-Type": "application/json",
     },
     body: JSON.stringify(value),
+    credentials: "include",
   });
 
   const data = await response.json();
