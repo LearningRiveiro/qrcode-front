@@ -61,173 +61,177 @@ export const CreateProfileForm = () => {
   };
 
   return (
-    <div className="w-full border border-slate-700 shadow-lg rounded p-5 sm:max-w-[400px] mx-auto bg-slate-800 text-white">
+    <div className="w-full border border-slate-700 shadow-lg rounded p-5 sm:max-w-[400px]  md:max-w-[800px] mx-auto bg-slate-800 text-white">
       <h1 className="text-2xl font-bold text-center mb-5">Crear Perfil</h1>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="">
-        <div>
-          <label className="mt-3 block text-sm font-medium">Nombre</label>
-          <input
-            type="text"
-            placeholder="Juan"
-            {...form.register("firstName")}
-            className="mt-1  block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm bg-slate-700 text-white"
-          />
-          {form.formState.errors.firstName && (
-            <p className="mt-2 text-sm text-red-600">
-              {form.formState.errors.firstName?.message}
+      <form onSubmit={form.handleSubmit(onSubmit)}>
+        <div className="grid grid-cols-1  gap-5 md:grid-cols-2 ">
+          <div>
+            <label className="mt-3 block text-sm font-medium">Nombre</label>
+            <input
+              type="text"
+              placeholder="Juan"
+              {...form.register("firstName")}
+              className="mt-1  block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm bg-slate-700 text-white"
+            />
+            {form.formState.errors.firstName && (
+              <p className="mt-2 text-sm text-red-600">
+                {form.formState.errors.firstName?.message}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label className="mt-3 block text-sm font-medium">Apellido</label>
+            <input
+              type="text"
+              placeholder="Pérez"
+              {...form.register("lastName")}
+              className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            />
+            {form.formState.errors.lastName && (
+              <p className="mt-2 text-sm text-red-600">
+                {form.formState.errors.lastName?.message}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label className="mt-3 block text-sm font-medium">
+              Fecha de Nacimiento
+            </label>
+            <input
+              type="date"
+              {...form.register("dateOfBirth")}
+              className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            />
+            {form.formState.errors.dateOfBirth && (
+              <p className="mt-2 text-sm text-red-600">
+                {form.formState.errors.dateOfBirth?.message}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label className="mt-3 block text-sm font-medium">Género</label>
+            <select
+              {...form.register("gender")}
+              className="mt-1 block w-full p-2 border border-gray-300 bg-slate-700 text-white rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            >
+              <option value="">Seleccione un género</option>
+              <option value={Gender.FEMENINO}>Femenino</option>
+              <option value={Gender.MASCULINO}>Masculino</option>
+              <option value={Gender.OTRO}>Otro</option>
+            </select>
+            {form.formState.errors.gender && (
+              <p className="mt-2 text-sm text-red-600">
+                {form.formState.errors.gender?.message}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label className="mt-3 block text-sm font-medium">
+              Tipo de Documento
+            </label>
+            <select
+              {...form.register("documentType")}
+              className="mt-1 block w-full p-2 border border-gray-300 bg-slate-700 text-white rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            >
+              <option value="">Seleccione un tipo de documento</option>
+              {/* Asegúrate de agregar las opciones correspondientes a DocumentType */}
+              {/* Ejemplo: */}
+              <option value={DocumentType.DNI}>DNI</option>
+              <option value={DocumentType.CI}>Cédula de identidad</option>
+              <option value={DocumentType.PASSPORT}>Pasaporte</option>
+              <option value={DocumentType.LC}>Libreta Cívica</option>
+              <option value={DocumentType.LE}>Libreta de Enrolamiento</option>
+            </select>
+            {form.formState.errors.documentType && (
+              <p className="mt-2 text-sm text-red-600">
+                {form.formState.errors.documentType?.message}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label className="mt-3 block text-sm font-medium">
+              Número de Documento
+            </label>
+            <input
+              type="text"
+              placeholder="12345678"
+              {...form.register("documentNumber")}
+              className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            />
+            {form.formState.errors.documentNumber && (
+              <p className="mt-2 text-sm text-red-600">
+                {form.formState.errors.documentNumber?.message}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label className="mt-3 block text-sm font-medium">
+              Proveedor de Seguro (opcional)
+            </label>
+            <input
+              type="text"
+              placeholder="Nombre del proveedor"
+              {...form.register("insuranceProvider")}
+              className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            />
+          </div>
+
+          <div>
+            <label className="mt-3 block text-sm font-medium">
+              Número de Seguro (opcional)
+            </label>
+            <input
+              type="text"
+              placeholder="Número de seguro"
+              {...form.register("insuranceNumber")}
+              className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            />
+          </div>
+
+          <div>
+            <label className="mt-3 block text-sm font-medium">
+              Código (obligatorio)
+            </label>
+            <input
+              type="text"
+              placeholder="Código único"
+              {...form.register("code")}
+              className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            />
+            {form.formState.errors.code && (
+              <p className="mt-2 text-sm text-red-600">
+                {form.formState.errors.code?.message}
+              </p>
+            )}
+          </div>
+
+          {error && (
+            <p className="mt-5 text-center p-2 rounded border border-red-600 text-red-600">
+              {error}
+            </p>
+          )}
+          {message && (
+            <p className="mt-5 text-center p-2 rounded border border-green-600 text-green-600">
+              {message}
             </p>
           )}
         </div>
 
-        <div>
-          <label className="mt-3 block text-sm font-medium">Apellido</label>
-          <input
-            type="text"
-            placeholder="Pérez"
-            {...form.register("lastName")}
-            className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-          />
-          {form.formState.errors.lastName && (
-            <p className="mt-2 text-sm text-red-600">
-              {form.formState.errors.lastName?.message}
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label className="mt-3 block text-sm font-medium">
-            Fecha de Nacimiento
-          </label>
-          <input
-            type="date"
-            {...form.register("dateOfBirth")}
-            className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-          />
-          {form.formState.errors.dateOfBirth && (
-            <p className="mt-2 text-sm text-red-600">
-              {form.formState.errors.dateOfBirth?.message}
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label className="mt-3 block text-sm font-medium">Género</label>
-          <select
-            {...form.register("gender")}
-            className="mt-1 block w-full p-2 border border-gray-300 bg-slate-700 text-white rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-          >
-            <option value="">Seleccione un género</option>
-            <option value={Gender.FEMENINO}>Femenino</option>
-            <option value={Gender.MASCULINO}>Masculino</option>
-            <option value={Gender.OTRO}>Otro</option>
-          </select>
-          {form.formState.errors.gender && (
-            <p className="mt-2 text-sm text-red-600">
-              {form.formState.errors.gender?.message}
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label className="mt-3 block text-sm font-medium">
-            Tipo de Documento
-          </label>
-          <select
-            {...form.register("documentType")}
-            className="mt-1 block w-full p-2 border border-gray-300 bg-slate-700 text-white rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-          >
-            <option value="">Seleccione un tipo de documento</option>
-            {/* Asegúrate de agregar las opciones correspondientes a DocumentType */}
-            {/* Ejemplo: */}
-            <option value={DocumentType.DNI}>DNI</option>
-            <option value={DocumentType.CI}>Cédula de identidad</option>
-            <option value={DocumentType.PASSPORT}>Pasaporte</option>
-            <option value={DocumentType.LC}>Libreta Cívica</option>
-            <option value={DocumentType.LE}>Libreta de Enrolamiento</option>
-          </select>
-          {form.formState.errors.documentType && (
-            <p className="mt-2 text-sm text-red-600">
-              {form.formState.errors.documentType?.message}
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label className="mt-3 block text-sm font-medium">
-            Número de Documento
-          </label>
-          <input
-            type="text"
-            placeholder="12345678"
-            {...form.register("documentNumber")}
-            className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-          />
-          {form.formState.errors.documentNumber && (
-            <p className="mt-2 text-sm text-red-600">
-              {form.formState.errors.documentNumber?.message}
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label className="mt-3 block text-sm font-medium">
-            Proveedor de Seguro (opcional)
-          </label>
-          <input
-            type="text"
-            placeholder="Nombre del proveedor"
-            {...form.register("insuranceProvider")}
-            className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+        <div className="mt-5 flex justify-center items-center md:justify-end">
+          <Button
+            type="submit"
+            title={isPending ? "Creando perfil..." : "Crear Perfil"}
+            variant="primary"
+            size="md"
+            disabled={isPending}
           />
         </div>
-
-        <div>
-          <label className="mt-3 block text-sm font-medium">
-            Número de Seguro (opcional)
-          </label>
-          <input
-            type="text"
-            placeholder="Número de seguro"
-            {...form.register("insuranceNumber")}
-            className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-          />
-        </div>
-
-        <div>
-          <label className="mt-3 block text-sm font-medium">
-            Código (obligatorio)
-          </label>
-          <input
-            type="text"
-            placeholder="Código único"
-            {...form.register("code")}
-            className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-          />
-          {form.formState.errors.code && (
-            <p className="mt-2 text-sm text-red-600">
-              {form.formState.errors.code?.message}
-            </p>
-          )}
-        </div>
-
-        {error && (
-          <p className="mt-5 text-center p-2 rounded border border-red-600 text-red-600">
-            {error}
-          </p>
-        )}
-        {message && (
-          <p className="mt-5 text-center p-2 rounded border border-green-600 text-green-600">
-            {message}
-          </p>
-        )}
-
-        <Button
-          type="submit"
-          title={isPending ? "Creando perfil..." : "Crear Perfil"}
-          variant="primary"
-          size="full"
-          disabled={isPending}
-        />
       </form>
 
       {/* Enlace a otra página si es necesario */}

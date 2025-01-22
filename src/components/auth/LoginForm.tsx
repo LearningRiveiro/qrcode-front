@@ -34,7 +34,10 @@ export const LoginForm = () => {
         setError(data.error || "An unexpected error occurred.");
       }
       if (data?.success) {
-        localStorage.setItem("user", data.data.firstName);
+        localStorage.setItem(
+          "user",
+          data.data.firstName + " " + data.data.lastName
+        );
         localStorage.setItem("id", data.data.id);
 
         redirect("/profile");

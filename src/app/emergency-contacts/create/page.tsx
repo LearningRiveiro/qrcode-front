@@ -1,7 +1,8 @@
+import { CreateEmergencyContactForm } from "@/components/profile/create-emergency-contacts-form";
 import React from "react";
 
 const EmergencyContactCreate = () => {
-  return <div>EmergencyContactCreate</div>;
+  return <CreateEmergencyContactForm />;
 };
 
 export default EmergencyContactCreate;

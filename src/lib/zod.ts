@@ -119,7 +119,7 @@ export const CreateEmergencyContactSchema = object({
   contactName: string().min(1, {
     message: "El nombre del contacto de emergencia es obligatorio",
   }),
-  relationship: z.string().min(1, {
+  relationship: string().min(1, {
     message: "La relación con el contacto de emergencia es obligatoria",
   }),
   phoneNumber: string().min(1, {
@@ -133,6 +133,31 @@ export const CreateEmergencyContactSchema = object({
   }),
 });
 
+export const CreateMedicationSchema = z
+  .object({
+    medicationName: z.string().min(1, "The medication name cannot be empty"),
+
+    dosage: z.string().optional(),
+
+    frequency: z.string().optional(),
+
+    medicalHistoryId: z.string().uuid({ message: "Invalid UUID format" }),
+  })
+  .refine(
+    (data) => {
+      // Validación condicional para dosage y frequency
+      if (data.medicationName) {
+        return data.dosage && data.frequency; // Ambos deben estar presentes si medicationName está definido
+      }
+      return true; // Si medicationName no está presente, no se requiere validar dosage y frequency
+    },
+    {
+      message:
+        "Dosage and frequency are required when medicationName is provided",
+      path: ["dosage", "frequency"], // Puedes especificar los campos que quieres marcar como problemáticos
+    }
+  );
+
 // TYPES
 
 export type LoginType = TypeOf<typeof loginSchema>;
@@ -140,6 +165,7 @@ export type RegisterType = TypeOf<typeof registerSchema>;
 export type ContactType = TypeOf<typeof contactSchema>;
 export type ForgotenType = TypeOf<typeof forgotenSchema>;
 export type ResetPasswordType = TypeOf<typeof resetPasswordSchema>;
+export type CreateMedicationDto = z.infer<typeof CreateMedicationSchema>;
 
 export type ResetPasswordTypeWithOutConfirm = Omit<
   ResetPasswordType,
@@ -175,5 +201,4 @@ export type Medication = {
   medicationName: string;
   dosage: string;
   frequency: string;
-  medicalHistoryId: string;
 };
