@@ -5,7 +5,7 @@ import MedicationCard from "@/components/profile/ui/medication-card";
 import ReferenceDoctorCard from "@/components/profile/ui/reference-doctor-card";
 import { formatDateToDDMMYYYY } from "@/lib/helpers";
 import { EmergencyContact, Medication, ReferenceDoctor } from "@/lib/zod";
-import { PlusIcon } from "lucide-react";
+import { Edit, PlusIcon } from "lucide-react";
 
 import React from "react";
 
@@ -96,10 +96,11 @@ const Profile = async ({ params }: ProfilePageProps) => {
         <div className="flex justify-between items-center gap-5 py-5 px-5">
           <h1 className="text-xl font-bold">Contactos de Emergencia</h1>
           <Button
-            title="Agregar contacto"
+            title="Agregar contacto de emergencia"
             variant="secondary"
             size="xs"
             href={`/profile/emergency-contacts/create?profileId=${id}`}
+            className="text-gray-400 hover:text-blue-500"
           >
             <PlusIcon size={20} />
           </Button>
@@ -154,7 +155,8 @@ const Profile = async ({ params }: ProfilePageProps) => {
             variant="secondary"
             size="xs"
             href={`/profile/reference-doctors/create?profileId=${id}`}
-            title="Crear médico de referencia"
+            title="Agregar médico de referencia"
+            className="text-gray-400 hover:text-blue-500"
           >
             <PlusIcon size={20} />
           </Button>
@@ -166,37 +168,6 @@ const Profile = async ({ params }: ProfilePageProps) => {
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 py-5">
           {response.referenceDoctors.length !== 0 &&
             response.referenceDoctors.map((doctor: ReferenceDoctor) => (
-              // <div
-              //   key={doctor.id}
-              //   className="bg-gray-800 p-6 rounded-lg shadow-lg shadow-black max-w-sm mx-auto transform hover:scale-105 transition-transform duration-300 text-sm"
-              // >
-              //   <h3 className="text-xl font-semibold text-white mb-4">
-              //     Doctor
-              //   </h3>
-
-              //   <div className="space-y-2">
-              //     <div className="flex justify-between">
-              //       <span className=" w-48 font-medium text-gray-300">
-              //         Nombre:
-              //       </span>
-              //       <span className="text-gray-400">{doctor.doctorName}</span>
-              //     </div>
-              //     <div className="flex justify-between">
-              //       <span className="font-medium text-gray-300">
-              //         Especialidad:
-              //       </span>
-              //       <span className="text-gray-400">{doctor.specialty}</span>
-              //     </div>
-              //     <div className="flex justify-between">
-              //       <span className="font-medium text-gray-300">Email:</span>
-              //       <span className="text-gray-400">{doctor.email}</span>
-              //     </div>
-              //     <div className="flex justify-between">
-              //       <span className="font-medium text-gray-300">Teléfono:</span>
-              //       <span className="text-gray-400">{doctor.phoneNumber}</span>
-              //     </div>
-              //   </div>
-              // </div>
               <ReferenceDoctorCard key={doctor.id} doctor={doctor} />
             ))}
         </div>
@@ -209,12 +180,28 @@ const Profile = async ({ params }: ProfilePageProps) => {
       <div className="container mx-auto py-2">
         <div className="flex justify-between items-center gap-5 py-5 px-5">
           <h1 className="text-xl font-bold">Historia Clínica Básica</h1>
-          <Button
-            title="Agregar historia clínica básica"
-            variant="primary"
-            size="xs"
-            href="/medical-history/create"
-          />
+
+          {!response.medicalHistory ? (
+            <Button
+              title="Agregar historia clínica básica"
+              variant="secondary"
+              size="xs"
+              href={`/profile/medical-history/create?profileId=${id}`}
+              className="text-gray-400 hover:text-blue-500"
+            >
+              <PlusIcon size={20} />
+            </Button>
+          ) : (
+            <Button
+              title="Editar historia clínica básica"
+              variant="secondary"
+              size="xs"
+              href={`/profile/medical-history/edit?profileId=${id}`}
+              className="text-gray-400 hover:text-blue-500"
+            >
+              <Edit size={20} />
+            </Button>
+          )}
         </div>
         <div>
           {!response.medicalHistory ? (
@@ -244,9 +231,9 @@ const Profile = async ({ params }: ProfilePageProps) => {
                 </span>
               </div>
 
-              <div className="flex items-center text-gray-400">
+              <div className="flex flex-col sm:flex-row items-start text-gray-400">
                 <span className="w-48 md:w-60 font-semibold">Patologías:</span>
-                <span className="text-gray-200 font-bold">
+                <span className="text-gray-200 font-bold w-full mt-2 sm:mt-0 sm:w-[75%]">
                   {response.medicalHistory?.medicalConditions ||
                     "No especificado"}
                 </span>
@@ -264,68 +251,22 @@ const Profile = async ({ params }: ProfilePageProps) => {
           <h1 className="text-xl font-bold">Medicamentos</h1>
           <Button
             title="Agregar medicamentos"
-            variant="primary"
+            variant="secondary"
             size="xs"
-            href="/medical-history/create"
-          />
+            href={`/profile/medical-history/medications/create?profileId=${id}&&medicalHistoryId=${response.medicalHistory.id}`}
+            className="text-gray-400 hover:text-blue-500"
+          >
+            <PlusIcon size={20} />
+          </Button>
         </div>
         <div>
           {!response.medicalHistory?.medications ||
           response.medicalHistory?.medications.length === 0 ? (
             <p>No tienes medicamentos registrados</p>
           ) : (
-            <div>
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 py-5">
               {response.medicalHistory.medications.map(
                 (medication: Medication) => (
-                  // <div key={medication.id}>
-                  //   {medication.medicationName} - {medication.dosage} -{" "}
-                  //   {medication.frequency}
-                  // </div>
-                  // <div
-                  //   key={medication.id}
-                  //   className="ml-5 text-sm space-y-3 my-5 flex flex-col bg-gray-800 p-5 rounded-lg shadow-md"
-                  // >
-                  //   <div className="flex items-center text-gray-400">
-                  //     <span className="w-48 md:w-60 font-semibold">
-                  //       Nombre:
-                  //     </span>
-                  //     <span className="text-gray-200 font-bold">
-                  //       {medication.medicationName}
-                  //     </span>
-                  //     <div className="flex gap-2">
-                  //       {/* Edit Icon */}
-                  //       <button
-                  //         className="text-gray-400 hover:text-blue-500"
-                  //         aria-label="Edit"
-                  //       >
-                  //         <Edit size={20} />
-                  //       </button>
-                  //       {/* Delete Icon */}
-                  //       <button
-                  //         className="text-gray-400 hover:text-red-500"
-                  //         aria-label="Delete"
-                  //       >
-                  //         <Trash size={20} />
-                  //       </button>
-                  //     </div>
-                  //   </div>
-
-                  //   <div className="flex items-center text-gray-400">
-                  //     <span className="w-48 md:w-60 font-semibold">Dosis:</span>
-                  //     <span className="text-gray-200 font-bold">
-                  //       {medication.dosage}
-                  //     </span>
-                  //   </div>
-
-                  //   <div className="flex items-center text-gray-400">
-                  //     <span className="w-48 md:w-60 font-semibold">
-                  //       Frecuencia:
-                  //     </span>
-                  //     <span className="text-gray-200 font-bold">
-                  //       {medication.frequency}
-                  //     </span>
-                  //   </div>
-                  // </div>
                   <MedicationCard key={medication.id} medication={medication} />
                 )
               )}

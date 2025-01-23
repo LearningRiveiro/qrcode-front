@@ -15,14 +15,14 @@ export enum DocumentType {
 }
 
 export enum BloodType {
-  A_Positivo,
-  A_Negativo,
-  B_Positivo,
-  B_Negativo,
-  AB_Positivo,
-  AB_Negativo,
-  O_Positivo,
-  O_Negativo,
+  A_Positivo = "A_Positivo",
+  A_Negativo = "A_Negativo",
+  B_Positivo = "B_Positivo",
+  B_Negativo = "B_Negativo",
+  AB_Positivo = "AB_Positivo",
+  AB_Negativo = "AB_Negativo",
+  O_Positivo = "O_Positivo",
+  O_Negativo = "O_Negativo",
 }
 
 export const loginSchema = object({
@@ -161,30 +161,28 @@ export const createReferenceDoctorSchema = object({
   profileId: string().uuid({ message: "El ID debe ser un UUID válido" }),
 });
 
-export const CreateMedicationSchema = z
-  .object({
-    medicationName: z.string().min(1, "The medication name cannot be empty"),
+export const createMedicalHistorySchema = z.object({
+  allergies: z.string().optional(),
+  bloodType: z
+    .string({
+      required_error: "El grupo sanguineo es obligatorio",
+    })
+    .min(2, "El grupo sanguineo es obligatorio"),
+  medicalConditions: z.string().optional(),
+  surgeries: z.string().optional(),
+  profileId: z.string().uuid("Debe ser un UUID válido"),
+  secretWord: z
+    .string()
+    .min(6, "La password debe tener al menos 6 caracteres")
+    .max(10, "La password debe tener menos de 10 caracteres"),
+});
 
-    dosage: z.string().optional(),
-
-    frequency: z.string().optional(),
-
-    medicalHistoryId: z.string().uuid({ message: "Invalid UUID format" }),
-  })
-  .refine(
-    (data) => {
-      // Validación condicional para dosage y frequency
-      if (data.medicationName) {
-        return data.dosage && data.frequency; // Ambos deben estar presentes si medicationName está definido
-      }
-      return true; // Si medicationName no está presente, no se requiere validar dosage y frequency
-    },
-    {
-      message:
-        "Dosage and frequency are required when medicationName is provided",
-      path: ["dosage", "frequency"], // Puedes especificar los campos que quieres marcar como problemáticos
-    }
-  );
+export const createMedicationSchema = z.object({
+  medicationName: z.string().nonempty("La medicación es requerida"),
+  dosage: z.string().nonempty("La dosis es requerida"),
+  frequency: z.string().nonempty("La frecuencia es requerida"),
+  medicalHistoryId: z.string().uuid({ message: "Invalid UUID format" }),
+});
 
 // TYPES
 
@@ -193,7 +191,6 @@ export type RegisterType = TypeOf<typeof registerSchema>;
 export type ContactType = TypeOf<typeof contactSchema>;
 export type ForgotenType = TypeOf<typeof forgotenSchema>;
 export type ResetPasswordType = TypeOf<typeof resetPasswordSchema>;
-export type CreateMedicationDto = z.infer<typeof CreateMedicationSchema>;
 
 export type ResetPasswordTypeWithOutConfirm = Omit<
   ResetPasswordType,
@@ -211,6 +208,14 @@ export type CreateEmergencyContactType = TypeOf<
 export type CreateReferenceDoctorType = TypeOf<
   typeof createReferenceDoctorSchema
 >;
+
+export type CreateMedicalHistoryType = z.infer<
+  typeof createMedicalHistorySchema
+>;
+
+export type CreateMedicationType = z.infer<typeof createMedicationSchema>;
+
+// revisar estos
 
 export type EmergencyContact = {
   id: string;

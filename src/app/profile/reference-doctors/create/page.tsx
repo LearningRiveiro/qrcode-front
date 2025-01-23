@@ -15,7 +15,6 @@ const ReferenceDoctorCreate = async ({
     return <div>No se ha encontrado el perfil</div>;
   }
 
-  console.log(profileId);
   return <CreateReferenceDoctorForm profileId={profileId} />;
 };
 

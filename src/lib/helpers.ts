@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+// import Swal, { SweetAlertIcon, SweetAlertResult } from "sweetalert2";
 
 export const getCookie = async (name: string) => {
   const cookieStore = cookies();
@@ -18,3 +19,35 @@ export const formatDateToDDMMYYYY = (dateString: string | Date): string => {
     year: "numeric",
   });
 };
+
+// interface AlertOptions {
+//   title?: string;
+//   text?: string;
+//   icon?: SweetAlertIcon; // Tipo específico de iconos de SweetAlert
+//   confirmButtonText?: string;
+//   confirmButtonColor?: string; // Opcional
+//   cancelButtonColor?: string; // Opcional
+// }
+
+// export const showAlert = async (
+//   options: AlertOptions
+// ): Promise<SweetAlertResult> => {
+//   const {
+//     title = "Alerta",
+//     text = "Esta acción no se puede deshacer",
+//     icon = "warning",
+//     confirmButtonText = "Aceptar",
+//     confirmButtonColor = "#3085d6",
+//     cancelButtonColor = "#d33",
+//   } = options;
+
+//   return await Swal.fire({
+//     title,
+//     text,
+//     icon,
+//     showCancelButton: true,
+//     confirmButtonColor,
+//     cancelButtonColor,
+//     confirmButtonText,
+//   });
+// };

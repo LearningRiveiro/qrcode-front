@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+
 import { Edit, Trash } from "lucide-react"; // Importa los íconos de lucide-react
 import { deleteEmergencyContactAction } from "@/actions/emergency-contact-action";
 import { redirect } from "next/navigation";
