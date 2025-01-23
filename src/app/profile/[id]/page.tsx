@@ -5,6 +5,7 @@ import MedicationCard from "@/components/profile/ui/medication-card";
 import ReferenceDoctorCard from "@/components/profile/ui/reference-doctor-card";
 import { formatDateToDDMMYYYY } from "@/lib/helpers";
 import { EmergencyContact, Medication, ReferenceDoctor } from "@/lib/zod";
+import { PlusIcon } from "lucide-react";
 
 import React from "react";
 
@@ -96,10 +97,12 @@ const Profile = async ({ params }: ProfilePageProps) => {
           <h1 className="text-xl font-bold">Contactos de Emergencia</h1>
           <Button
             title="Agregar contacto"
-            variant="primary"
+            variant="secondary"
             size="xs"
-            href={`/emergency-contacts/create?profileId=${id}`}
-          />
+            href={`/profile/emergency-contacts/create?profileId=${id}`}
+          >
+            <PlusIcon size={20} />
+          </Button>
         </div>
 
         {response.emergencyContacts.length == 0 && (
@@ -148,11 +151,13 @@ const Profile = async ({ params }: ProfilePageProps) => {
         <div className="flex justify-between items-center gap-5 py-5 px-5">
           <h1 className="text-xl font-bold">Médicos de referencia</h1>
           <Button
-            title="Agregar Médico"
-            variant="primary"
-            size="sm"
-            href="/reference-doctors/create"
-          />
+            variant="secondary"
+            size="xs"
+            href={`/profile/reference-doctors/create?profileId=${id}`}
+            title="Crear médico de referencia"
+          >
+            <PlusIcon size={20} />
+          </Button>
         </div>
         {response.referenceDoctors.length == 0 && (
           <p>No tienes médicos registrados</p>

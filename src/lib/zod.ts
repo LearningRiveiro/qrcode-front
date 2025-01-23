@@ -135,6 +135,32 @@ export const CreateEmergencyContactSchema = object({
   }),
 });
 
+export const createReferenceDoctorSchema = object({
+  doctorName: string()
+    .min(1, { message: "El nombre del doctor es obligatorio" })
+    .max(255, {
+      message: "El nombre del doctor debe tener un máximo de 255 caracteres",
+    }),
+
+  specialty: string()
+    .min(1, { message: "La especialidad es obligatoria" })
+    .max(255, {
+      message: "La especialidad debe tener un máximo de 255 caracteres",
+    }),
+
+  phoneNumber: string()
+    .optional()
+    .refine((value) => value === undefined || value.length > 0, {
+      message: "El número de teléfono no puede estar vacío",
+    }),
+
+  email: string()
+    .email({ message: "El correo electrónico no es válido" })
+    .optional(),
+
+  profileId: string().uuid({ message: "El ID debe ser un UUID válido" }),
+});
+
 export const CreateMedicationSchema = z
   .object({
     medicationName: z.string().min(1, "The medication name cannot be empty"),
@@ -180,6 +206,10 @@ export type CreateProfileType = TypeOf<typeof createProfileSchema>;
 
 export type CreateEmergencyContactType = TypeOf<
   typeof CreateEmergencyContactSchema
+>;
+
+export type CreateReferenceDoctorType = TypeOf<
+  typeof createReferenceDoctorSchema
 >;
 
 export type EmergencyContact = {
