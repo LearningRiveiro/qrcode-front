@@ -8,8 +8,16 @@ import { EmergencyContact, Medication, ReferenceDoctor } from "@/lib/zod";
 
 import React from "react";
 
-const Profile = async ({ params }: { params: { id: string } }) => {
-  const response = await findProfileById(params.id);
+export const revalidate = 10; // Para habilitar ISR
+
+interface ProfilePageProps {
+  params: { id: string };
+}
+
+const Profile = async ({ params }: ProfilePageProps) => {
+  const { id } = await params; // Asegúrate de extraer `id` correctamente
+
+  const response = await findProfileById(id); // Usa `id` aquí sin problemas
 
   if (response.error) {
     return (
@@ -90,7 +98,7 @@ const Profile = async ({ params }: { params: { id: string } }) => {
             title="Agregar contacto"
             variant="primary"
             size="xs"
-            href="/emergency-contacts/create"
+            href={`/emergency-contacts/create?profileId=${id}`}
           />
         </div>
 

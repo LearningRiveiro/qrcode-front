@@ -2,6 +2,8 @@
 
 import React from "react";
 import { Edit, Trash } from "lucide-react"; // Importa los íconos de lucide-react
+import { deleteEmergencyContactAction } from "@/actions/emergency-contact-action";
+import { redirect } from "next/navigation";
 
 interface Contact {
   id: string;
@@ -16,8 +18,14 @@ const EmergencyContactCard = ({ contact }: { contact: Contact }) => {
     console.log("onEdit", id);
   };
 
-  const onDelete = (id: string) => {
-    console.log("onDelete", id);
+  const onDelete = async (id: string) => {
+    const response = await deleteEmergencyContactAction(id);
+    if (response.error) {
+      console.log(response.error);
+    } else {
+      redirect(`/profile/${response.profileId}`);
+      console.log("Se ha eliminado el contacto de emergencia");
+    }
   };
 
   return (

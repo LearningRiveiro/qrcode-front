@@ -2,8 +2,6 @@ export const resetPasswordAction = async (
   resetToken: string | undefined,
   password: string | undefined
 ) => {
-  console.log(resetToken, password);
-
   const BACK_URL = process.env.NEXT_PUBLIC_BACK_URL;
 
   const response = await fetch(`${BACK_URL}/auth/reset-password`, {

@@ -1,4 +1,4 @@
-import { TypeOf, number, object, string, z } from "zod";
+import { TypeOf, object, string, z } from "zod";
 
 export enum Gender {
   FEMENINO = "Femenino",
@@ -125,9 +125,11 @@ export const CreateEmergencyContactSchema = object({
   phoneNumber: string().min(1, {
     message: "El número de teléfono del contacto de emergencia es obligatorio",
   }),
-  ranking: number()
-    .int({ message: "El ranking debe ser un número entero" })
-    .min(1, { message: "El ranking debe ser al menos 1" }),
+  ranking: string()
+    .transform((val) => Number(val)) // Convertimos string a number
+    .refine((val) => !isNaN(val), {
+      message: "El ranking debe ser un número válido",
+    }),
   profileId: string().uuid({
     message: "El ID del perfil asociado debe ser un UUID válido",
   }),

@@ -23,8 +23,6 @@ export const logout = async () => {
   localStorage.removeItem("user");
   localStorage.removeItem("id");
 
-  console.log(data);
-
   redirect("/");
 
   return {

@@ -13,9 +13,13 @@ import {
 } from "@/lib/zod";
 
 import Button from "../button/Button";
-import { createEmergencyContactAction } from "@/actions/create-emergency-contact-action";
+import { createEmergencyContactAction } from "@/actions/emergency-contact-action";
 
-export const CreateEmergencyContactForm = (profileId: string) => {
+export const CreateEmergencyContactForm = ({
+  profileId,
+}: {
+  profileId: string;
+}) => {
   const router = useRouter();
 
   const [error, setError] = useState<string | null>(null);
@@ -28,7 +32,7 @@ export const CreateEmergencyContactForm = (profileId: string) => {
       contactName: undefined,
       relationship: undefined,
       phoneNumber: undefined,
-      ranking: undefined,
+      // profileId: undefined,
     },
   });
 
@@ -38,7 +42,6 @@ export const CreateEmergencyContactForm = (profileId: string) => {
 
     const response = await createEmergencyContactAction({
       ...values,
-      ranking: Number(values.ranking),
       profileId: profileId,
     });
 
@@ -47,10 +50,11 @@ export const CreateEmergencyContactForm = (profileId: string) => {
       setIsPending(false);
     } else {
       setMessage("Se ha registrado exitosamente");
-      setIsPending(false);
+
       setTimeout(() => {
-        router.push("/profile");
-      }, 3000);
+        setIsPending(false);
+        router.push(`/profile/${profileId}`);
+      }, 2000);
     }
   }
 
@@ -121,6 +125,23 @@ export const CreateEmergencyContactForm = (profileId: string) => {
           )}
         </div>
 
+        <div className="hidden">
+          <label className="mt-3 block text-sm font-medium">Prioridad</label>
+          <input
+            type="string"
+            min={1}
+            max={3}
+            placeholder="1"
+            value={profileId}
+            {...form.register("profileId")}
+            className="mt-1 text-slate-600 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+          />
+          {form.formState.errors.profileId && (
+            <p className="mt-2 text-sm text-red-600">
+              {form.formState.errors.profileId?.message}
+            </p>
+          )}
+        </div>
         {error && (
           <p className="mt-5 text-center p-2 rounded border border-red-600 text-red-600">
             {error}
