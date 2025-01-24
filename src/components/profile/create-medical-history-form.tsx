@@ -144,23 +144,6 @@ export const CreateMedicalHistoryForm = ({
           )}
         </div>
 
-        <div>
-          <label className="mt-3 block text-sm font-medium">
-            Palabra secreta
-          </label>
-          <input
-            type="password"
-            placeholder="********"
-            {...form.register("secretWord")}
-            className="mt-1 text-slate-600 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-          />
-          {form.formState.errors.secretWord && (
-            <p className="mt-2 text-sm text-red-600">
-              {form.formState.errors.secretWord?.message}
-            </p>
-          )}
-        </div>
-
         <div className="hidden">
           <label className="mt-3 block text-sm font-medium"></label>
           <input
@@ -187,13 +170,21 @@ export const CreateMedicalHistoryForm = ({
           </p>
         )}
 
-        <Button
-          type="submit"
-          title={isPending ? "Creando..." : "Crear"}
-          variant="primary"
-          size="full"
-          disabled={isPending}
-        />
+        <div className="flex justify-between items-center gap-5 mt-5">
+          <Button
+            title="Cancelar"
+            variant="secondary"
+            size="md"
+            onClick={() => router.push(`/profile/${profileId}`)}
+          />
+          <Button
+            type="submit"
+            title={isPending ? "Creando..." : "Crear"}
+            variant="primary"
+            size="md"
+            disabled={isPending}
+          />
+        </div>
       </form>
     </div>
   );

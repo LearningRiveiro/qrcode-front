@@ -11,7 +11,7 @@ interface Contact {
   contactName: string;
   relationship: string;
   phoneNumber: string;
-  ranking: number;
+  primary: boolean;
 }
 
 const EmergencyContactCard = ({ contact }: { contact: Contact }) => {
@@ -32,7 +32,9 @@ const EmergencyContactCard = ({ contact }: { contact: Contact }) => {
   return (
     <div
       key={contact.id}
-      className="bg-gray-800 p-6 rounded-lg shadow-lg shadow-black max-w-sm mx-auto transform hover:scale-105 transition-transform duration-300"
+      className={`bg-gray-800 p-6 rounded-lg shadow-lg shadow-black max-w-sm mx-auto transform hover:scale-105 transition-transform duration-300 ${
+        contact.primary ? "border border-green-500" : "border-gray-800"
+      } `}
     >
       <div className="flex justify-between items-center mb-5 ">
         <h3 className="text-xl font-semibold text-white ">
@@ -72,9 +74,9 @@ const EmergencyContactCard = ({ contact }: { contact: Contact }) => {
           <span className="font-medium text-gray-300">Teléfono:</span>
           <span className="text-gray-400">{contact.phoneNumber}</span>
         </div>
-        <div className="flex justify-between">
+        <div className="flex justify-between ">
           <span className="font-medium text-gray-300">Prioridad:</span>
-          <span className="text-gray-400">{contact.ranking}</span>
+          <span className="text-gray-400">{contact.primary ? "Si" : "No"}</span>
         </div>
       </div>
     </div>

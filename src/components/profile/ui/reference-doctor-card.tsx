@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Edit, Trash } from "lucide-react"; // Importa los íconos de lucide-react
-import { deleteReferenceDoctor } from "@/actions/reference-doctos.action";
+import { deleteReferenceDoctor } from "@/actions/reference-doctors.action";
 import { redirect } from "next/navigation";
 
 interface Doctor {
@@ -14,8 +14,8 @@ interface Doctor {
 }
 
 const ReferenceDoctorCard = ({ doctor }: { doctor: Doctor }) => {
-  const onEdit = (id: string) => {
-    console.log("onEdit", id);
+  const onEdit = async (id: string) => {
+    redirect(`/profile/reference-doctors/${id}`);
   };
 
   const onDelete = async (id: string) => {

@@ -32,6 +32,7 @@ export const CreateEmergencyContactForm = ({
       contactName: undefined,
       relationship: undefined,
       phoneNumber: undefined,
+      primary: false,
       // profileId: undefined,
     },
   });
@@ -47,7 +48,10 @@ export const CreateEmergencyContactForm = ({
 
     if (response.error) {
       setError(response.error);
-      setIsPending(false);
+      setTimeout(() => {
+        setIsPending(false);
+        router.push(`/profile/${profileId}`);
+      }, 2000);
     } else {
       setMessage("Se ha registrado exitosamente");
 
@@ -108,23 +112,21 @@ export const CreateEmergencyContactForm = ({
           )}
         </div>
 
-        <div>
-          <label className="mt-3 block text-sm font-medium">Prioridad</label>
+        <div className="flex items-center space-x-2 mt-3">
           <input
-            type="number"
-            min={1}
-            max={3}
-            placeholder="1"
-            {...form.register("ranking")}
-            className="mt-1 text-slate-600 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            type="checkbox"
+            {...form.register("primary")}
+            className="h-5 w-5 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500"
           />
-          {form.formState.errors.ranking && (
-            <p className="mt-2 text-sm text-red-600">
-              {form.formState.errors.ranking?.message}
-            </p>
-          )}
+          <label className="text-sm font-medium text-gray-200">
+            Marcar para que sea el contacto prioritario
+          </label>
         </div>
-
+        {form.formState.errors.primary && (
+          <p className="mt-2 text-sm text-red-600">
+            {form.formState.errors.primary?.message}
+          </p>
+        )}
         <div className="hidden">
           <label className="mt-3 block text-sm font-medium">Prioridad</label>
           <input
@@ -153,13 +155,22 @@ export const CreateEmergencyContactForm = ({
           </p>
         )}
 
-        <Button
-          type="submit"
-          title={isPending ? "Creando..." : "Crear"}
-          variant="primary"
-          size="full"
-          disabled={isPending}
-        />
+        <div className="flex justify-center items-center gap-5 mt-5">
+          <Button
+            title="Cancelar"
+            variant="secondary"
+            size="full"
+            onClick={() => router.push(`/profile/${profileId}`)}
+          />
+
+          <Button
+            type="submit"
+            title={isPending ? "Creando..." : "Crear"}
+            variant="primary"
+            size="full"
+            disabled={isPending}
+          />
+        </div>
       </form>
     </div>
   );

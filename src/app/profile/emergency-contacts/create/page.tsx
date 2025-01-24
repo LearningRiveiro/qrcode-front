@@ -12,9 +12,17 @@ const EmergencyContactCreate = async ({
   const profileId = await resolvedSearchParams?.profileId;
 
   if (!profileId) {
-    return <div>No se ha encontrado el perfil</div>;
+    return (
+      <div className="flex justify-center items-center">
+        No se ha encontrado el perfil
+      </div>
+    );
   }
-  return <CreateEmergencyContactForm profileId={profileId} />;
+  return (
+    <div className="container mx-auto flex justify-center items-center min-h-[calc(100vh-64px)]">
+      <CreateEmergencyContactForm profileId={profileId} />
+    </div>
+  );
 };
 
 export default EmergencyContactCreate;

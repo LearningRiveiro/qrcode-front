@@ -50,10 +50,10 @@ export default function MedicationCard({
   return (
     <div
       key={medication.id}
-      className="bg-gray-800 p-6 rounded-lg shadow-lg shadow-black max-w-sm mx-auto transform hover:scale-105 transition-transform duration-300"
+      className="bg-gray-800 p-6 pt-4 rounded-lg shadow-lg shadow-black max-w-sm mx-auto transform hover:scale-105 transition-transform duration-300 w-full gap-2"
     >
-      <div className="flex justify-between items-center">
-        <h2 className="text-lg font-bold text-gray-200">
+      <div className="flex justify-between items-center mb-5">
+        <h2 className="text-lg font-bold text-gray-200 ">
           {medication.medicationName}
         </h2>
         <div className="flex gap-2">

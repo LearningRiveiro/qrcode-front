@@ -1,5 +1,6 @@
-import { cookies } from "next/headers";
 // import Swal, { SweetAlertIcon, SweetAlertResult } from "sweetalert2";
+
+import { cookies } from "next/headers";
 
 export const getCookie = async (name: string) => {
   const cookieStore = cookies();

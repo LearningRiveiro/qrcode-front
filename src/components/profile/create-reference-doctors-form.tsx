@@ -13,7 +13,7 @@ import {
 } from "@/lib/zod";
 
 import Button from "../button/Button";
-import { createReferenceDoctor } from "@/actions/reference-doctos.action";
+import { createReferenceDoctor } from "@/actions/reference-doctors.action";
 
 export const CreateReferenceDoctorForm = ({
   profileId,
@@ -152,13 +152,22 @@ export const CreateReferenceDoctorForm = ({
           </p>
         )}
 
-        <Button
-          type="submit"
-          title={isPending ? "Creando..." : "Crear"}
-          variant="primary"
-          size="full"
-          disabled={isPending}
-        />
+        <div className="flex justify-between items-center gap-5 mt-5">
+          <Button
+            title="Cancelar"
+            variant="secondary"
+            size="md"
+            onClick={() => router.push(`/profile/$`)}
+          />
+
+          <Button
+            type="submit"
+            title={isPending ? "Creando..." : "Crear"}
+            variant="primary"
+            size="md"
+            disabled={isPending}
+          />
+        </div>
       </form>
     </div>
   );

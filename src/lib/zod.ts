@@ -113,24 +113,24 @@ export const createProfileSchema = object({
   insuranceNumber: string().optional(),
 
   code: string().nonempty("El código es obligatorio"),
+
+  password: string({ required_error: "La contraseña es requerida" })
+    .min(6, "La contraseña debe ser de al menos 6 caracteres")
+    .max(15, "La contraseña debe ser de menos de 15 caracteres"),
 });
 
-export const CreateEmergencyContactSchema = object({
-  contactName: string().min(1, {
+export const CreateEmergencyContactSchema = z.object({
+  contactName: z.string().min(1, {
     message: "El nombre del contacto de emergencia es obligatorio",
   }),
-  relationship: string().min(1, {
+  relationship: z.string().min(1, {
     message: "La relación con el contacto de emergencia es obligatoria",
   }),
-  phoneNumber: string().min(1, {
+  phoneNumber: z.string().min(1, {
     message: "El número de teléfono del contacto de emergencia es obligatorio",
   }),
-  ranking: string()
-    .transform((val) => Number(val)) // Convertimos string a number
-    .refine((val) => !isNaN(val), {
-      message: "El ranking debe ser un número válido",
-    }),
-  profileId: string().uuid({
+  primary: z.boolean().optional(),
+  profileId: z.string().uuid({
     message: "El ID del perfil asociado debe ser un UUID válido",
   }),
 });
@@ -158,7 +158,9 @@ export const createReferenceDoctorSchema = object({
     .email({ message: "El correo electrónico no es válido" })
     .optional(),
 
-  profileId: string().uuid({ message: "El ID debe ser un UUID válido" }),
+  profileId: string().uuid({
+    message: "El ID del perfil asociado debe ser un UUID válido",
+  }),
 });
 
 export const createMedicalHistorySchema = z.object({
@@ -171,17 +173,17 @@ export const createMedicalHistorySchema = z.object({
   medicalConditions: z.string().optional(),
   surgeries: z.string().optional(),
   profileId: z.string().uuid("Debe ser un UUID válido"),
-  secretWord: z
-    .string()
-    .min(6, "La password debe tener al menos 6 caracteres")
-    .max(10, "La password debe tener menos de 10 caracteres"),
 });
 
 export const createMedicationSchema = z.object({
   medicationName: z.string().nonempty("La medicación es requerida"),
   dosage: z.string().nonempty("La dosis es requerida"),
   frequency: z.string().nonempty("La frecuencia es requerida"),
-  medicalHistoryId: z.string().uuid({ message: "Invalid UUID format" }),
+  profileId: z.string().uuid("Debe ser un UUID válido"),
+});
+
+export const updateReferenceDoctorSchema = createReferenceDoctorSchema.extend({
+  id: z.string().nonempty("El ID es obligatorio para actualizar"),
 });
 
 // TYPES
@@ -209,6 +211,10 @@ export type CreateReferenceDoctorType = TypeOf<
   typeof createReferenceDoctorSchema
 >;
 
+export type UpdateReferenceDoctorType = z.infer<
+  typeof updateReferenceDoctorSchema
+>;
+
 export type CreateMedicalHistoryType = z.infer<
   typeof createMedicalHistorySchema
 >;
@@ -222,7 +228,7 @@ export type EmergencyContact = {
   contactName: string;
   phoneNumber: string;
   relationship: string;
-  ranking: number;
+  primary: boolean;
 };
 
 export type ReferenceDoctor = {

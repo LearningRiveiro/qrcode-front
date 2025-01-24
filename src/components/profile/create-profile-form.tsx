@@ -34,6 +34,7 @@ export const CreateProfileForm = () => {
       insuranceProvider: undefined,
       insuranceNumber: undefined,
       code: undefined,
+      password: undefined,
     },
   });
 
@@ -196,7 +197,7 @@ export const CreateProfileForm = () => {
 
           <div>
             <label className="mt-3 block text-sm font-medium">
-              Código (obligatorio)
+              Código (QR)
             </label>
             <input
               type="text"
@@ -207,6 +208,23 @@ export const CreateProfileForm = () => {
             {form.formState.errors.code && (
               <p className="mt-2 text-sm text-red-600">
                 {form.formState.errors.code?.message}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label className="mt-3 block text-sm font-medium">
+              Password (se utiliza para proteger datos sensibles)
+            </label>
+            <input
+              type="password"
+              placeholder="*******"
+              {...form.register("password")}
+              className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            />
+            {form.formState.errors.password && (
+              <p className="mt-2 text-sm text-red-600">
+                {form.formState.errors.password?.message}
               </p>
             )}
           </div>
@@ -223,7 +241,13 @@ export const CreateProfileForm = () => {
           )}
         </div>
 
-        <div className="mt-5 flex justify-center items-center md:justify-end">
+        <div className="flex justify-around items-center gap-5 mt-5">
+          <Button
+            title="Cancelar"
+            variant="secondary"
+            size="md"
+            onClick={() => router.push(`/profile`)}
+          />
           <Button
             type="submit"
             title={isPending ? "Creando perfil..." : "Crear Perfil"}

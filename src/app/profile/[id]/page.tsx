@@ -95,15 +95,17 @@ const Profile = async ({ params }: ProfilePageProps) => {
       <div className="container mx-auto py-2">
         <div className="flex justify-between items-center gap-5 py-5 px-5">
           <h1 className="text-xl font-bold">Contactos de Emergencia</h1>
-          <Button
-            title="Agregar contacto de emergencia"
-            variant="secondary"
-            size="xs"
-            href={`/profile/emergency-contacts/create?profileId=${id}`}
-            className="text-gray-400 hover:text-blue-500"
-          >
-            <PlusIcon size={20} />
-          </Button>
+          {response.emergencyContacts.length < 3 && (
+            <Button
+              title="Agregar contacto de emergencia"
+              variant="secondary"
+              size="xs"
+              href={`/profile/emergency-contacts/create?profileId=${id}`}
+              className="text-gray-400 hover:text-blue-500"
+            >
+              <PlusIcon size={20} />
+            </Button>
+          )}
         </div>
 
         {response.emergencyContacts.length == 0 && (
@@ -142,34 +144,6 @@ const Profile = async ({ params }: ProfilePageProps) => {
             // </div>
             <EmergencyContactCard key={contact.id} contact={contact} />
           ))}
-        </div>
-      </div>
-
-      <hr />
-
-      {/* Medicos */}
-      <div className="container mx-auto py-2">
-        <div className="flex justify-between items-center gap-5 py-5 px-5">
-          <h1 className="text-xl font-bold">Médicos de referencia</h1>
-          <Button
-            variant="secondary"
-            size="xs"
-            href={`/profile/reference-doctors/create?profileId=${id}`}
-            title="Agregar médico de referencia"
-            className="text-gray-400 hover:text-blue-500"
-          >
-            <PlusIcon size={20} />
-          </Button>
-        </div>
-        {response.referenceDoctors.length == 0 && (
-          <p>No tienes médicos registrados</p>
-        )}
-
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 py-5">
-          {response.referenceDoctors.length !== 0 &&
-            response.referenceDoctors.map((doctor: ReferenceDoctor) => (
-              <ReferenceDoctorCard key={doctor.id} doctor={doctor} />
-            ))}
         </div>
       </div>
 
@@ -253,27 +227,54 @@ const Profile = async ({ params }: ProfilePageProps) => {
             title="Agregar medicamentos"
             variant="secondary"
             size="xs"
-            href={`/profile/medical-history/medications/create?profileId=${id}&&medicalHistoryId=${response.medicalHistory.id}`}
+            href={`/profile/medications/create?profileId=${id}`}
             className="text-gray-400 hover:text-blue-500"
           >
             <PlusIcon size={20} />
           </Button>
         </div>
         <div>
-          {!response.medicalHistory?.medications ||
-          response.medicalHistory?.medications.length === 0 ? (
+          {!response.medications || response.medications.length === 0 ? (
             <p>No tienes medicamentos registrados</p>
           ) : (
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 py-5">
-              {response.medicalHistory.medications.map(
-                (medication: Medication) => (
-                  <MedicationCard key={medication.id} medication={medication} />
-                )
-              )}
+              {response.medications.map((medication: Medication) => (
+                <MedicationCard key={medication.id} medication={medication} />
+              ))}
             </div>
           )}
         </div>
       </div>
+
+      <hr />
+
+      {/* Medicos */}
+      <div className="container mx-auto py-2">
+        <div className="flex justify-between items-center gap-5 py-5 px-5">
+          <h1 className="text-xl font-bold">Médicos de referencia</h1>
+          <Button
+            variant="secondary"
+            size="xs"
+            href={`/profile/reference-doctors/create?profileId=${id}`}
+            title="Agregar médico de referencia"
+            className="text-gray-400 hover:text-blue-500"
+          >
+            <PlusIcon size={20} />
+          </Button>
+        </div>
+        {response.referenceDoctors.length == 0 && (
+          <p>No tienes médicos registrados</p>
+        )}
+
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 py-5">
+          {response.referenceDoctors.length !== 0 &&
+            response.referenceDoctors.map((doctor: ReferenceDoctor) => (
+              <ReferenceDoctorCard key={doctor.id} doctor={doctor} />
+            ))}
+        </div>
+      </div>
+
+      <hr />
     </div>
   );
 };
