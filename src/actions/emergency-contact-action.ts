@@ -1,14 +1,19 @@
+"use server";
+
+import { getCookie } from "@/lib/helpers";
 import { CreateEmergencyContactType } from "@/lib/zod";
 
 const BACK_URL = process.env.NEXT_PUBLIC_BACK_URL;
 
-export const createEmergencyContactAction = async (
+export const createEmergencyContact = async (
   values: CreateEmergencyContactType
 ) => {
+  const token = await getCookie("accessToken");
   const response = await fetch(`${BACK_URL}/emergency-contacts`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      Cookie: `accessToken=${token}`,
     },
     body: JSON.stringify(values),
     credentials: "include",
@@ -23,11 +28,13 @@ export const createEmergencyContactAction = async (
   return data;
 };
 
-export const deleteEmergencyContactAction = async (id: string) => {
+export const deleteEmergencyContact = async (id: string) => {
+  const token = await getCookie("accessToken");
   const response = await fetch(`${BACK_URL}/emergency-contacts/${id}`, {
     method: "DELETE",
     headers: {
       "Content-Type": "application/json",
+      Cookie: `accessToken=${token}`,
     },
     credentials: "include",
   });

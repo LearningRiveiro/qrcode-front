@@ -52,7 +52,7 @@ export const EditReferenceDoctorForm = ({
       setError(response.error);
       setIsPending(false);
     } else {
-      setMessage("Se ha registrado exitosamente");
+      setMessage("Se ha actualizado exitosamente");
 
       setTimeout(() => {
         setIsPending(false);

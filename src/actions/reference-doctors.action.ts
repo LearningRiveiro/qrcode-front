@@ -11,10 +11,12 @@ const BACK_URL = process.env.NEXT_PUBLIC_BACK_URL;
 export const createReferenceDoctor = async (
   values: CreateReferenceDoctorType
 ) => {
+  const token = await getCookie("accessToken");
   const response = await fetch(`${BACK_URL}/reference-doctors`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      Cookie: `accessToken=${token}`,
     },
     body: JSON.stringify(values),
     credentials: "include",
@@ -76,10 +78,12 @@ export const updateReferenceDoctor = async (
 };
 
 export const deleteReferenceDoctor = async (id: string) => {
+  const token = await getCookie("accessToken");
   const response = await fetch(`${BACK_URL}/reference-doctors/${id}`, {
     method: "DELETE",
     headers: {
       "Content-Type": "application/json",
+      Cookie: `accessToken=${token}`,
     },
     credentials: "include",
   });

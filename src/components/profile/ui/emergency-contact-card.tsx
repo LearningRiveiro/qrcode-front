@@ -3,8 +3,9 @@
 import React from "react";
 
 import { Edit, Trash } from "lucide-react"; // Importa los íconos de lucide-react
-import { deleteEmergencyContactAction } from "@/actions/emergency-contact-action";
+import { deleteEmergencyContact } from "@/actions/emergency-contact-action";
 import { redirect } from "next/navigation";
+import Swal from "sweetalert2";
 
 interface Contact {
   id: string;
@@ -20,12 +21,38 @@ const EmergencyContactCard = ({ contact }: { contact: Contact }) => {
   };
 
   const onDelete = async (id: string) => {
-    const response = await deleteEmergencyContactAction(id);
-    if (response.error) {
-      console.log(response.error);
-    } else {
-      redirect(`/profile/${response.profileId}`);
-      console.log("Se ha eliminado el contacto de emergencia");
+    const result = await Swal.fire({
+      title: "Estas seguro?",
+      text: "Vas a eliminar un contacto de emergencia",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Eliminar",
+      cancelButtonText: "Cancelar",
+    });
+
+    if (result.isConfirmed) {
+      const response = await deleteEmergencyContact(id);
+
+      if (response.error) {
+        console.error(
+          "Error al eliminar el contacto de emergencia",
+          response.error
+        );
+        Swal.fire({
+          title: "Error!",
+          text: "Error al eliminar el contacto de emergencia",
+          icon: "error",
+        });
+      } else {
+        Swal.fire({
+          title: "Eliminado",
+          text: "El contacto de emergencia fue eliminado exitosamente",
+          icon: "success",
+        });
+        redirect(`/profile/${response.profileId}`);
+      }
     }
   };
 
@@ -62,10 +89,6 @@ const EmergencyContactCard = ({ contact }: { contact: Contact }) => {
       </div>
 
       <div className="space-y-2">
-        {/* <div className="flex justify-between text-sm">
-          <span className="w-36 font-medium text-gray-300">Nombre:</span>
-          <span className="text-gray-400">{contact.contactName}</span>
-        </div> */}
         <div className="flex justify-between">
           <span className="w-60 font-medium text-gray-300">Relación:</span>
           <span className="text-gray-400">{contact.relationship}</span>

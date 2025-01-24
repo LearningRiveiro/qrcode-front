@@ -13,7 +13,7 @@ import {
 } from "@/lib/zod";
 
 import Button from "../button/Button";
-import { createEmergencyContactAction } from "@/actions/emergency-contact-action";
+import { createEmergencyContact } from "@/actions/emergency-contact-action";
 
 export const CreateEmergencyContactForm = ({
   profileId,
@@ -41,7 +41,7 @@ export const CreateEmergencyContactForm = ({
     setIsPending(true);
     setError(null);
 
-    const response = await createEmergencyContactAction({
+    const response = await createEmergencyContact({
       ...values,
       profileId: profileId,
     });

@@ -4,6 +4,7 @@ import React from "react";
 import { Edit, Trash } from "lucide-react"; // Importa los íconos de lucide-react
 import { deleteReferenceDoctor } from "@/actions/reference-doctors.action";
 import { redirect } from "next/navigation";
+import Swal from "sweetalert2";
 
 interface Doctor {
   id: string;
@@ -19,12 +20,37 @@ const ReferenceDoctorCard = ({ doctor }: { doctor: Doctor }) => {
   };
 
   const onDelete = async (id: string) => {
-    const response = await deleteReferenceDoctor(id);
-    if (response.error) {
-      console.log(response.error);
-    } else {
-      redirect(`/profile/${response.profileId}`);
-      console.log("Se ha eliminado el médico de referencia");
+    const result = await Swal.fire({
+      title: "Estas seguro?",
+      text: "Vas a eliminar un médico de referencia",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Eliminar",
+      cancelButtonText: "Cancelar",
+    });
+    if (result.isConfirmed) {
+      const response = await deleteReferenceDoctor(id);
+
+      if (response.error) {
+        console.error(
+          "Error al eliminar el médico de referencia:",
+          response.error
+        );
+        Swal.fire({
+          title: "Error!",
+          text: "Error al eliminar el médico de referencia",
+          icon: "error",
+        });
+      } else {
+        Swal.fire({
+          title: "Eliminado",
+          text: "El médico de referencia fue eliminado exitosamente",
+          icon: "success",
+        });
+        redirect(`/profile/${response.profileId}`);
+      }
     }
   };
 
