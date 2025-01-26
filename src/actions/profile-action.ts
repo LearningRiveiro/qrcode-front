@@ -4,6 +4,11 @@ import { getCookie } from "@/lib/helpers";
 import { CreateProfileType } from "@/lib/zod";
 import { revalidatePath } from "next/cache";
 
+interface VerifyPasswordData {
+  code: string;
+  password: string;
+}
+
 const BACK_URL = process.env.NEXT_PUBLIC_BACK_URL;
 
 export async function fetchProfiles() {
@@ -58,6 +63,33 @@ export const findProfileById = async (id: string) => {
     headers: {
       "Content-Type": "application/json",
       Cookie: `accessToken=${token}`,
+    },
+    credentials: "include", // Ensure cookies are sent
+  });
+
+  const data = await response.json();
+
+  if (data.error) {
+    return { error: data.message };
+  }
+
+  return data;
+};
+
+export const verifyProfilePassword = async ({
+  code,
+  password,
+}: VerifyPasswordData) => {
+  return { code, password };
+
+  return true;
+};
+
+export const findProfileByCode = async (code: string) => {
+  const response = await fetch(`${BACK_URL}/profile/code/${code}`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
     },
     credentials: "include", // Ensure cookies are sent
   });

@@ -35,6 +35,13 @@ export const loginSchema = object({
   ),
 });
 
+export const extendedDataSchema = object({
+  password: string({ required_error: "El token es requerido" }).min(
+    1,
+    "El token es requerido"
+  ),
+});
+
 export const registerSchema = object({
   email: string({ required_error: "El email es requerido" }).email(
     "Ingrese un email válido"
@@ -189,6 +196,7 @@ export const updateReferenceDoctorSchema = createReferenceDoctorSchema.extend({
 // TYPES
 
 export type LoginType = TypeOf<typeof loginSchema>;
+export type ExtendedDataType = TypeOf<typeof extendedDataSchema>;
 export type RegisterType = TypeOf<typeof registerSchema>;
 export type ContactType = TypeOf<typeof contactSchema>;
 export type ForgotenType = TypeOf<typeof forgotenSchema>;

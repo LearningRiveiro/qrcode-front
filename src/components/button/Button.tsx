@@ -47,7 +47,9 @@ const Button: React.FC<ButtonProps> = ({
   disabled = false,
   children,
   className = "",
-  style, // Accepting style as prop
+  style,
+
+  // Accepting style as prop
 }) => {
   const baseClasses = "text-white font-bold rounded my-3";
   const variantClass = variantClasses[variant] || "";
@@ -61,8 +63,6 @@ const Button: React.FC<ButtonProps> = ({
       <Link href={href}>
         <button
           className={`${baseClasses} ${variantClass} ${sizeClass} ${disabledClass} ${className}`}
-          type={type}
-          disabled={disabled}
           style={style}
           title={title}
         >

@@ -6,7 +6,7 @@ import { logout } from "@/actions/logout-action";
 
 const NavBar = () => {
   return (
-    <nav className="flex flex-row justify-end items-center w-full px-10 h-16">
+    <nav className="flex flex-row justify-end items-center w-full px-10 h-16 border-b border-slate-700">
       <Link className="mr-10" href="/login">
         Login
       </Link>

@@ -16,7 +16,7 @@ export default function RootLayout({
     <html lang="en">
       <body className="bg-slate-800 flex flex-col min-h-screen min-w-screen">
         <NavBar />
-        <main className="bg-slate-800 text-white flex flex-col justify-start items-center min-w-screen min-h-[calc(100vh-64px)]">
+        <main className="bg-slate-800 text-white flex flex-col justify-start items-center min-w-screen min-h-[calc(100vh-64px)] pt-3">
           {children}
         </main>
       </body>

@@ -42,8 +42,6 @@ export const EditReferenceDoctorForm = ({
     setIsPending(true);
     setError(null);
 
-    console.log(values);
-
     const response = await updateReferenceDoctor({
       ...values,
     });
@@ -157,7 +155,7 @@ export const EditReferenceDoctorForm = ({
             title="Cancelar"
             variant="secondary"
             size="md"
-            onClick={() => router.push(`/profile/$`)}
+            onClick={() => router.push(`/profile/${doctor.profileId}`)}
           />
 
           <Button
