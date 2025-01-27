@@ -126,7 +126,7 @@ export const createProfileSchema = object({
     .max(15, "La contraseña debe ser de menos de 15 caracteres"),
 });
 
-export const CreateEmergencyContactSchema = z.object({
+export const createEmergencyContactSchema = z.object({
   contactName: z.string().min(1, {
     message: "El nombre del contacto de emergencia es obligatorio",
   }),
@@ -141,6 +141,12 @@ export const CreateEmergencyContactSchema = z.object({
     message: "El ID del perfil asociado debe ser un UUID válido",
   }),
 });
+
+export const updateEmergencyContactSchema = createEmergencyContactSchema.extend(
+  {
+    id: z.string().nonempty("El ID es obligatorio para actualizar"),
+  }
+);
 
 export const createReferenceDoctorSchema = object({
   doctorName: string()
@@ -212,7 +218,11 @@ export type CreateQrCodeType = TypeOf<typeof createQrCodeSchema>;
 export type CreateProfileType = TypeOf<typeof createProfileSchema>;
 
 export type CreateEmergencyContactType = TypeOf<
-  typeof CreateEmergencyContactSchema
+  typeof createEmergencyContactSchema
+>;
+
+export type UpdateEmergencyContactType = z.infer<
+  typeof updateEmergencyContactSchema
 >;
 
 export type CreateReferenceDoctorType = TypeOf<

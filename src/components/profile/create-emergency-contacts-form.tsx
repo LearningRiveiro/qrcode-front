@@ -8,7 +8,7 @@ import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 
 import {
-  CreateEmergencyContactSchema,
+  createEmergencyContactSchema,
   CreateEmergencyContactType,
 } from "@/lib/zod";
 
@@ -27,7 +27,7 @@ export const CreateEmergencyContactForm = ({
   const [isPending, setIsPending] = useState(false);
 
   const form = useForm<CreateEmergencyContactType>({
-    resolver: zodResolver(CreateEmergencyContactSchema),
+    resolver: zodResolver(createEmergencyContactSchema),
     defaultValues: {
       contactName: undefined,
       relationship: undefined,
@@ -121,12 +121,14 @@ export const CreateEmergencyContactForm = ({
           <label className="text-sm font-medium text-gray-200">
             Marcar para que sea el contacto prioritario
           </label>
+
+          {form.formState.errors.primary && (
+            <p className="mt-2 text-sm text-red-600">
+              {form.formState.errors.primary?.message}
+            </p>
+          )}
         </div>
-        {form.formState.errors.primary && (
-          <p className="mt-2 text-sm text-red-600">
-            {form.formState.errors.primary?.message}
-          </p>
-        )}
+
         <div className="hidden">
           <label className="mt-3 block text-sm font-medium">Prioridad</label>
           <input
@@ -144,6 +146,7 @@ export const CreateEmergencyContactForm = ({
             </p>
           )}
         </div>
+
         {error && (
           <p className="mt-5 text-center p-2 rounded border border-red-600 text-red-600">
             {error}
