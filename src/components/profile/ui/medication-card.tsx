@@ -11,7 +11,7 @@ export default function MedicationCard({
   medication: Medication;
 }) {
   const onEdit = (id: string) => {
-    console.log("onMedicationEdit", id);
+    redirect(`/profile/medications/${id}`);
   };
 
   const onDelete = async (id: string) => {

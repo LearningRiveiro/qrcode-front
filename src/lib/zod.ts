@@ -195,6 +195,10 @@ export const createMedicationSchema = z.object({
   profileId: z.string().uuid("Debe ser un UUID válido"),
 });
 
+export const updateMedicationSchema = createMedicationSchema.extend({
+  id: z.string().nonempty("El ID es obligatorio para actualizar"),
+});
+
 export const updateReferenceDoctorSchema = createReferenceDoctorSchema.extend({
   id: z.string().nonempty("El ID es obligatorio para actualizar"),
 });
@@ -238,6 +242,7 @@ export type CreateMedicalHistoryType = z.infer<
 >;
 
 export type CreateMedicationType = z.infer<typeof createMedicationSchema>;
+export type UpdateMedicationType = z.infer<typeof updateMedicationSchema>;
 
 // revisar estos
 
