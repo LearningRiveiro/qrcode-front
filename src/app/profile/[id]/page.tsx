@@ -1,9 +1,11 @@
 import { findProfileById } from "@/actions/profile-action";
 import Button from "@/components/button/Button";
 import EmergencyContactCard from "@/components/profile/ui/emergency-contact-card";
+import MedicalHistoryCard from "@/components/profile/ui/medical-history-card";
 import MedicationCard from "@/components/profile/ui/medication-card";
+import ProfileCard from "@/components/profile/ui/profile-card";
 import ReferenceDoctorCard from "@/components/profile/ui/reference-doctor-card";
-import { formatDateToDDMMYYYY } from "@/lib/helpers";
+
 import { EmergencyContact, Medication, ReferenceDoctor } from "@/lib/zod";
 import { Edit, PlusIcon } from "lucide-react";
 
@@ -32,62 +34,7 @@ const Profile = async ({ params }: ProfilePageProps) => {
 
   return (
     <div className="container mx-auto min-w-[400px]">
-      <h1 className="text-xl md:text-3xl font-bold py-2 text-center border border-b-2">
-        {response.firstName} {response.lastName}
-      </h1>
-
-      <div className="ml-5 text-sm space-y-3 my-5">
-        <div className="flex items-center  text-gray-400">
-          <span className="w-48 md:w-60 font-semibold">
-            Fecha de nacimiento:
-          </span>
-          <span className="text-gray-200 font-bold">
-            {formatDateToDDMMYYYY(response.dateOfBirth)}
-          </span>
-        </div>
-
-        <div className="flex items-center text-gray-400">
-          <span className="w-48 md:w-60 font-semibold">Género:</span>
-          <span className="text-gray-200 font-bold">{response.gender}</span>
-        </div>
-
-        <div className="flex items-center  text-gray-400">
-          <span className="w-48 md:w-60 font-semibold">Tipo de documento:</span>
-          <span className="text-gray-200 font-bold">
-            {response.documentType}
-          </span>
-        </div>
-
-        <div className="flex items-center  text-gray-400">
-          <span className="w-48 md:w-60 font-semibold">
-            Número de documento:
-          </span>
-          <span className="text-gray-200 font-bold">
-            {response.documentNumber}
-          </span>
-        </div>
-
-        <div className="flex items-center  text-gray-400">
-          <span className="w-48 md:w-60 font-semibold">
-            Proveedor de seguro:
-          </span>
-          <span className="text-gray-200 font-bold">
-            {response.insuranceProvider}
-          </span>
-        </div>
-
-        <div className="flex items-center  text-gray-400">
-          <span className="w-48 md:w-60 font-semibold">Número de seguro:</span>
-          <span className="text-gray-200 font-bold">
-            {response.insuranceNumber}
-          </span>
-        </div>
-
-        <div className="flex items-center font-semibold text-gray-400">
-          <span className="w-48 md:w-60 font-semibold">Código:</span>
-          <span className="text-gray-200 font-bold">{response.code}</span>
-        </div>
-      </div>
+      <ProfileCard profile={response} />
 
       <hr />
 
@@ -170,7 +117,7 @@ const Profile = async ({ params }: ProfilePageProps) => {
               title="Editar historia clínica básica"
               variant="secondary"
               size="xs"
-              href={`/profile/medical-history/edit?profileId=${id}`}
+              href={`/profile/medical-history/${response.medicalHistory?.id}`}
               className="text-gray-400 hover:text-blue-500"
             >
               <Edit size={20} />
@@ -181,38 +128,7 @@ const Profile = async ({ params }: ProfilePageProps) => {
           {!response.medicalHistory ? (
             <p>No tienes historia clínica básica registrada</p>
           ) : (
-            <div className="ml-5 text-sm space-y-3 my-5">
-              <div className="flex items-center text-gray-400">
-                <span className="w-48 md:w-60 font-semibold">Alergias:</span>
-                <span className="text-gray-200 font-bold">
-                  {response.medicalHistory?.allergies || "No especificado"}
-                </span>
-              </div>
-
-              <div className="flex items-center text-gray-400">
-                <span className="w-48 md:w-60 font-semibold">
-                  Grupo y Factor:
-                </span>
-                <span className="text-gray-200 font-bold">
-                  {response.medicalHistory?.bloodType || "No especificado"}
-                </span>
-              </div>
-
-              <div className="flex items-center text-gray-400">
-                <span className="w-48 md:w-60 font-semibold">Cirugías:</span>
-                <span className="text-gray-200 font-bold">
-                  {response.medicalHistory?.surgeries || "No especificado"}
-                </span>
-              </div>
-
-              <div className="flex flex-col sm:flex-row items-start text-gray-400">
-                <span className="w-48 md:w-60 font-semibold">Patologías:</span>
-                <span className="text-gray-200 font-bold w-full mt-2 sm:mt-0 sm:w-[75%]">
-                  {response.medicalHistory?.medicalConditions ||
-                    "No especificado"}
-                </span>
-              </div>
-            </div>
+            <MedicalHistoryCard medicalHistory={response.medicalHistory} />
           )}
         </div>
       </div>
@@ -280,9 +196,3 @@ const Profile = async ({ params }: ProfilePageProps) => {
 };
 
 export default Profile;
-
-// "id": "2ce88b9b-f604-498b-a957-de9ec5b1f474",
-// "medicationName": "Tafirol",
-// "dosage": "1gr",
-// "frequency": " 1  x dia",
-// "medicalHistoryId": "603ee383-b67c-4359-9eaa-0b4606f21e50"

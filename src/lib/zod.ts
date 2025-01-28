@@ -126,6 +126,16 @@ export const createProfileSchema = object({
     .max(15, "La contraseña debe ser de menos de 15 caracteres"),
 });
 
+export const updateProfileSchema = createProfileSchema.extend({
+  id: z.string().nonempty("El ID es obligatorio para actualizar"),
+  age: z.number().optional(),
+  password: z
+    .string()
+    .min(6, "La contraseña debe ser de al menos 6 caracteres")
+    .max(15, "La contraseña debe ser de menos de 15 caracteres")
+    .optional(),
+});
+
 export const createEmergencyContactSchema = z.object({
   contactName: z.string().min(1, {
     message: "El nombre del contacto de emergencia es obligatorio",
@@ -188,6 +198,10 @@ export const createMedicalHistorySchema = z.object({
   profileId: z.string().uuid("Debe ser un UUID válido"),
 });
 
+export const updateMedicalHistorySchema = createMedicalHistorySchema.extend({
+  id: z.string().nonempty("El ID es obligatorio para actualizar"),
+});
+
 export const createMedicationSchema = z.object({
   medicationName: z.string().nonempty("La medicación es requerida"),
   dosage: z.string().nonempty("La dosis es requerida"),
@@ -211,7 +225,6 @@ export type RegisterType = TypeOf<typeof registerSchema>;
 export type ContactType = TypeOf<typeof contactSchema>;
 export type ForgotenType = TypeOf<typeof forgotenSchema>;
 export type ResetPasswordType = TypeOf<typeof resetPasswordSchema>;
-
 export type ResetPasswordTypeWithOutConfirm = Omit<
   ResetPasswordType,
   "confirmPassword"
@@ -220,6 +233,7 @@ export type ResetPasswordTypeWithOutConfirm = Omit<
 export type CreateQrCodeType = TypeOf<typeof createQrCodeSchema>;
 
 export type CreateProfileType = TypeOf<typeof createProfileSchema>;
+export type UpdateProfileType = TypeOf<typeof updateProfileSchema>;
 
 export type CreateEmergencyContactType = TypeOf<
   typeof createEmergencyContactSchema
@@ -239,6 +253,10 @@ export type UpdateReferenceDoctorType = z.infer<
 
 export type CreateMedicalHistoryType = z.infer<
   typeof createMedicalHistorySchema
+>;
+
+export type UpdateMedicalHistoryType = z.infer<
+  typeof updateMedicalHistorySchema
 >;
 
 export type CreateMedicationType = z.infer<typeof createMedicationSchema>;

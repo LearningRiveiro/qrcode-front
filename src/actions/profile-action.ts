@@ -1,13 +1,8 @@
 "use server";
 
-import { getCookie } from "@/lib/helpers";
-import { CreateProfileType } from "@/lib/zod";
+import { getCookie } from "../lib/helpers"; // Changed to relative path
+import { CreateProfileType, UpdateProfileType } from "../lib/zod"; // Changed to relative path
 import { revalidatePath } from "next/cache";
-
-interface VerifyPasswordData {
-  code: string;
-  password: string;
-}
 
 const BACK_URL = process.env.NEXT_PUBLIC_BACK_URL;
 
@@ -18,9 +13,9 @@ export async function fetchProfiles() {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
-      Cookie: `accessToken=${token}`, // Pass the token manually
+      Cookie: `accessToken=${token}`,
     },
-    credentials: "include", // Ensure cookies are sent
+    credentials: "include",
   });
 
   const data = await response.json();
@@ -32,6 +27,24 @@ export async function fetchProfiles() {
   return data;
 }
 
+export const findProfileById = async (id: string) => {
+  const token = await getCookie("accessToken"); // Changed to await
+  const response = await fetch(`${BACK_URL}/profile/${id}`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      Cookie: `accessToken=${token}`,
+    },
+    credentials: "include",
+  }); // Removed credentials: "include"
+  const data = await response.json();
+  if (data.error) {
+    return { error: data.message };
+  }
+
+  return data;
+};
+
 export const createProfile = async (values: CreateProfileType) => {
   const token = await getCookie("accessToken");
 
@@ -42,7 +55,7 @@ export const createProfile = async (values: CreateProfileType) => {
       Cookie: `accessToken=${token}`,
     },
     body: JSON.stringify(values),
-    credentials: "include", // Ensure cookies are sent
+    credentials: "include",
   });
 
   const data = await response.json();
@@ -55,16 +68,17 @@ export const createProfile = async (values: CreateProfileType) => {
   return data;
 };
 
-export const findProfileById = async (id: string) => {
+export const updateProfile = async (values: UpdateProfileType) => {
   const token = await getCookie("accessToken");
 
-  const response = await fetch(`${BACK_URL}/profile/${id}`, {
-    method: "GET",
+  const response = await fetch(`${BACK_URL}/profile`, {
+    method: "PUT", // Use PUT method for updates
     headers: {
       "Content-Type": "application/json",
       Cookie: `accessToken=${token}`,
     },
-    credentials: "include", // Ensure cookies are sent
+    body: JSON.stringify(values),
+    credentials: "include",
   });
 
   const data = await response.json();
@@ -73,32 +87,6 @@ export const findProfileById = async (id: string) => {
     return { error: data.message };
   }
 
-  return data;
-};
-
-export const verifyProfilePassword = async ({
-  code,
-  password,
-}: VerifyPasswordData) => {
-  return { code, password };
-
-  return true;
-};
-
-export const findProfileByCode = async (code: string) => {
-  const response = await fetch(`${BACK_URL}/profile/code/${code}`, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    credentials: "include", // Ensure cookies are sent
-  });
-
-  const data = await response.json();
-
-  if (data.error) {
-    return { error: data.message };
-  }
-
+  revalidatePath("/profile/");
   return data;
 };

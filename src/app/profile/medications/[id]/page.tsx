@@ -2,11 +2,11 @@ import { findMedicationById } from "@/actions/medication-actions";
 import { EditMedicationForm } from "@/components/profile/edit-medication-form";
 import React from "react";
 
-interface ProfilePageProps {
+interface EditMedicationsPageProps {
   params: { id: string };
 }
 
-const EditMedicationsPage = async ({ params }: ProfilePageProps) => {
+const EditMedicationsPage = async ({ params }: EditMedicationsPageProps) => {
   const { id } = await params;
 
   const response = await findMedicationById(id);

@@ -1,4 +1,6 @@
+"use server";
 // import Swal, { SweetAlertIcon, SweetAlertResult } from "sweetalert2";
+import moment from "moment";
 
 import { cookies } from "next/headers";
 
@@ -9,16 +11,41 @@ export const getCookie = async (name: string) => {
   return data?.value;
 };
 
-export const formatDateToDDMMYYYY = (dateString: string | Date): string => {
-  const date = new Date(dateString);
-  if (isNaN(date.getTime())) {
-    return "Fecha inválida";
+// export const formatDateToDDMMYYYY = (dateString: string | Date): string => {
+//   const date = new Date(dateString);
+//   if (isNaN(date.getTime())) {
+//     return "Fecha inválida";
+//   }
+//   return date.toLocaleDateString("es-ES", {
+//     day: "2-digit",
+//     month: "2-digit",
+//     year: "numeric",
+//   });
+// };
+
+export const convertToDDMMYYYY = async (
+  isoDateString: string
+): Promise<string> => {
+  const date = await moment(isoDateString);
+
+  // Verificamos si la fecha es válida
+  if (!date.isValid()) {
+    throw new Error("Fecha no válida");
   }
-  return date.toLocaleDateString("es-ES", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  });
+
+  return date.format("YYYY-MM-DD"); // Devuelve la fecha en formato dd/mm/aaaa
+};
+
+export const convertToISO = async (dateString: string): Promise<string> => {
+  // Suponemos que dateString está en formato dd/mm/aaaa
+  const date = await moment(dateString, "YYYY-MM-DD");
+
+  // Verificamos si la fecha es válida
+  if (!date.isValid()) {
+    throw new Error("Fecha no válida");
+  }
+
+  return date.toISOString(); // Devuelve la fecha en formato ISO 8601
 };
 
 // interface AlertOptions {

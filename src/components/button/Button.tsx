@@ -3,7 +3,7 @@ import React, { CSSProperties, MouseEventHandler, ReactNode } from "react";
 
 interface ButtonProps {
   title?: string;
-  href?: string; // Hacer opcional si es submit
+  href?: string; // Optional if it's a submit button
   variant?:
     | "success"
     | "danger"
@@ -12,9 +12,9 @@ interface ButtonProps {
     | "secondary"
     | "disabled";
   size?: "xs" | "sm" | "md" | "lg" | "full";
-  type?: "button" | "submit"; // Tipo de botón (submit o button)
+  type?: "button" | "submit"; // Button type (submit or button)
   onClick?: MouseEventHandler<HTMLButtonElement>;
-  disabled?: boolean; // Acción opcional
+  disabled?: boolean; // Optional action
   children?: ReactNode;
   className?: string;
   style?: CSSProperties;
@@ -42,14 +42,12 @@ const Button: React.FC<ButtonProps> = ({
   href,
   variant = "primary",
   size = "md",
-  type = "button", // Predeterminado como "button"
+  type = "button", // Default to "button"
   onClick,
   disabled = false,
   children,
   className = "",
   style,
-
-  // Accepting style as prop
 }) => {
   const baseClasses = "text-white font-bold rounded my-3";
   const variantClass = variantClasses[variant] || "";
@@ -65,6 +63,8 @@ const Button: React.FC<ButtonProps> = ({
           className={`${baseClasses} ${variantClass} ${sizeClass} ${disabledClass} ${className}`}
           style={style}
           title={title}
+          aria-disabled={disabled} // Accessibility improvement
+          onClick={!disabled ? onClick : undefined} // Prevent click if disabled
         >
           {content}
         </button>
@@ -76,10 +76,11 @@ const Button: React.FC<ButtonProps> = ({
     <button
       type={type}
       className={`${baseClasses} ${variantClass} ${sizeClass} ${disabledClass} ${className}`}
-      onClick={onClick}
+      onClick={!disabled ? onClick : undefined} // Prevent click if disabled
       disabled={disabled}
       style={style}
       title={title}
+      aria-disabled={disabled} // Accessibility improvement
     >
       {content}
     </button>

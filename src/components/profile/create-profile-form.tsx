@@ -14,6 +14,7 @@ import {
   DocumentType,
   Gender,
 } from "@/lib/zod";
+import { convertToISO } from "@/lib/helpers";
 
 export const CreateProfileForm = () => {
   const router = useRouter();
@@ -42,7 +43,8 @@ export const CreateProfileForm = () => {
     setIsPending(true);
     setError(null);
 
-    values.dateOfBirth = values.dateOfBirth + "T00:00:00.000Z";
+    // values.dateOfBirth = values.dateOfBirth + "T00:00:00.000Z";
+    values.dateOfBirth = await convertToISO(values.dateOfBirth);
 
     const response = await createProfile({
       ...values,
