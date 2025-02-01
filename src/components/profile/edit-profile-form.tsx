@@ -30,43 +30,55 @@ export const EditProfileForm = ({
   const form = useForm<UpdateProfileType>({
     resolver: zodResolver(updateProfileSchema),
     defaultValues: {
-      firstName: profile.firstName,
-      lastName: profile.lastName,
-      dateOfBirth: profile.dateOfBirth,
-      gender: profile.gender,
-      documentType: profile.documentType,
-      documentNumber: profile.documentNumber,
-      insuranceProvider: profile.insuranceProvider,
-      insuranceNumber: profile.insuranceNumber,
-      code: profile.code,
-      password: "",
+      // id: profile.id,
+      // firstName: profile.firstName,
+      // lastName: profile.lastName,
+      // dateOfBirth: profile.dateOfBirth,
+      // gender: profile.gender,
+      // documentType: profile.documentType,
+      // documentNumber: profile.documentNumber,
+      // insuranceProvider: profile.insuranceProvider,
+      // insuranceNumber: profile.insuranceNumber,
+      // // code: profile.code,
+      // password: undefined,
+
+      id: profile.id,
+      firstName: profile.firstName ?? "",
+      lastName: profile.lastName ?? "",
+      dateOfBirth: profile.dateOfBirth ?? "",
+      gender: profile.gender ?? "",
+      documentType: profile.documentType ?? "",
+      documentNumber: profile.documentNumber ?? "",
+      insuranceProvider: profile.insuranceProvider ?? "",
+      insuranceNumber: profile.insuranceNumber ?? "",
+      password: "", // Ahora es un string vacío en lugar de undefinedar de undefined
     },
   });
 
   const onSubmit = async (values: UpdateProfileType) => {
-    setMessage("cualquiera");
     setIsPending(true);
     setError(null);
 
-    values.dateOfBirth = await convertToISO(values.dateOfBirth);
+    values.dateOfBirth = await convertToISO(values.dateOfBirth!);
+    if (!values.password) {
+      delete values.password; // Remove password if not provided
+    }
 
     const response = await updateProfile({
       ...values,
     });
 
-    // if (response.error) {
-    //   setError(response.error);
-    //   setIsPending(false);
-    // } else {
-    //   setMessage("Perfil creado exitosamente");
-    //   setIsPending(false);
-    //   // Redirigir o realizar otra acción después de crear el perfil
-    //   setTimeout(() => {
-    //     router.replace("/profile"); // Cambia la ruta según sea necesario
-    //   }, 3000);
-    // }
-
-    console.log({ response, message: "perfil actualizado exitosamente" });
+    if (response.error) {
+      setError(response.error);
+      setIsPending(false);
+    } else {
+      setMessage("Perfil actualizado exitosamente");
+      setIsPending(false);
+      // Redirigir o realizar otra acción después de crear el perfil
+      setTimeout(() => {
+        router.replace(`/profile/${response.id}`); // Cambia la ruta según sea necesario
+      }, 3000);
+    }
   };
 
   return (
@@ -110,9 +122,8 @@ export const EditProfileForm = ({
             </label>
             <input
               type="date"
-              value={profile.dateOfBirth}
               {...form.register("dateOfBirth")}
-              className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              className="mt-1 bg-slate-200 text-black block w-full p-2 border border-gray-300 rounded-md shadow-sm sm:text-sm"
             />
             {form.formState.errors.dateOfBirth && (
               <p className="mt-2 text-sm text-red-600">
@@ -206,24 +217,6 @@ export const EditProfileForm = ({
 
           <div>
             <label className="mt-3 block text-sm font-medium">
-              Código (QR)
-            </label>
-            <input
-              type="text"
-              placeholder="Código único"
-              {...form.register("code")}
-              disabled
-              className="mt-1 bg-slate-400 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-            />
-            {form.formState.errors.code && (
-              <p className="mt-2 text-sm text-red-600">
-                {form.formState.errors.code?.message}
-              </p>
-            )}
-          </div>
-
-          <div>
-            <label className="mt-3 block text-sm font-medium">
               Password (se utiliza para proteger datos sensibles)
             </label>
             <input
@@ -238,7 +231,9 @@ export const EditProfileForm = ({
               </p>
             )}
           </div>
+        </div>
 
+        <div>
           {error && (
             <p className="mt-5 text-center p-2 rounded border border-red-600 text-red-600">
               {error}

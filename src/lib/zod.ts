@@ -1,4 +1,4 @@
-import { TypeOf, object, string, z } from "zod";
+import { TypeOf, literal, object, string, z } from "zod";
 
 export enum Gender {
   FEMENINO = "Femenino",
@@ -126,14 +126,13 @@ export const createProfileSchema = object({
     .max(15, "La contraseña debe ser de menos de 15 caracteres"),
 });
 
-export const updateProfileSchema = createProfileSchema.extend({
-  id: z.string().nonempty("El ID es obligatorio para actualizar"),
-  age: z.number().optional(),
-  password: z
-    .string()
-    .min(6, "La contraseña debe ser de al menos 6 caracteres")
-    .max(15, "La contraseña debe ser de menos de 15 caracteres")
-    .optional(),
+export const updateProfileSchema = createProfileSchema.partial().extend({
+  id: z.string().uuid({ message: "El ID es obligatorio para actualizar" }),
+  password: string()
+    .min(6, "La contraseña debe ser de al menos 6 caracteres")
+    .max(15, "La contraseña debe ser de menos de 15 caracteres")
+    .optional()
+    .or(literal("")), // Allows empty string as valid input
 });
 
 export const createEmergencyContactSchema = z.object({
@@ -217,11 +216,49 @@ export const updateReferenceDoctorSchema = createReferenceDoctorSchema.extend({
   id: z.string().nonempty("El ID es obligatorio para actualizar"),
 });
 
+export const userSchema = object({
+  id: z
+    .string()
+    .uuid({ message: "El ID es obligatorio para actualizar" })
+    .optional(),
+  email: string({ required_error: "El email es requerido" }).email(
+    "Ingrese un email válido"
+  ),
+  password: string({ required_error: "La contraseña es requerida" })
+    .min(6, "La contraseña debe ser de al menos 6 caracteres")
+    .max(50, "La contraseña debe ser de menos de 50 caracteres"),
+  firstName: string({ required_error: "El nombre es requerido" })
+    .min(2, "El nombre debe ser de al menos 2 caracteres")
+    .max(50, "el nombre debe ser de menos de 50 caracteres"),
+  lastName: string({ required_error: "El apellido es requerido" })
+    .min(2, "El apellido debe ser de al menos 2 caracteres")
+    .max(50, "El apellido debe ser de menos de 50 caracteres"),
+});
+
+export const updateUserSchema = userSchema
+  .partial()
+  .extend({
+    id: z.string().uuid({ message: "El ID es obligatorio para actualizar" }),
+    password: string()
+      .min(6, "La contraseña debe ser de al menos 6 caracteres")
+      .max(15, "La contraseña debe ser de menos de 15 caracteres")
+      .optional()
+      .or(literal("")), // Allows empty string as valid input
+    confirmPassword: string().optional(),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Las contraseñas no coinciden",
+    path: ["confirmPassword"],
+  });
 // TYPES
 
 export type LoginType = TypeOf<typeof loginSchema>;
 export type ExtendedDataType = TypeOf<typeof extendedDataSchema>;
 export type RegisterType = TypeOf<typeof registerSchema>;
+
+export type UserType = TypeOf<typeof userSchema>;
+export type UpdateUserType = TypeOf<typeof updateUserSchema>;
+
 export type ContactType = TypeOf<typeof contactSchema>;
 export type ForgotenType = TypeOf<typeof forgotenSchema>;
 export type ResetPasswordType = TypeOf<typeof resetPasswordSchema>;

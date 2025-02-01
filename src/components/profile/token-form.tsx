@@ -8,16 +8,12 @@ import { useForm } from "react-hook-form";
 import Button from "../button/Button";
 //
 import { extendedDataSchema, ExtendedDataType } from "@/lib/zod";
-import { verifyProfilePassword } from "@/actions/profile-action";
-//import { redirect } from "next/navigation";
+import { getExtendedProfileByCode } from "@/actions/profile-action";
+import { useState } from "react";
 
-interface ExtendedDataFormProps {
-  code: string;
-}
-
-export const ExtendedDataForm: React.FC<ExtendedDataFormProps> = ({ code }) => {
-  //   const [error, setError] = useState<string | null>(null);
-  //   const [isPending, startTransition] = useTransition();
+export const TokenForm = ({ code }: { code: string }) => {
+  const [error, setError] = useState<string | null>(null);
+  const [isPending, setIsPending] = useState<boolean>(false);
 
   const form = useForm<ExtendedDataType>({
     resolver: zodResolver(extendedDataSchema),
@@ -27,12 +23,18 @@ export const ExtendedDataForm: React.FC<ExtendedDataFormProps> = ({ code }) => {
   });
 
   async function onSubmit(values: ExtendedDataType) {
-    const response = await verifyProfilePassword({
-      code,
-      password: values.password,
-    });
+    setError(null);
+    setIsPending(true);
 
-    return response;
+    const response = await getExtendedProfileByCode(code, values.password);
+    if (response.error) {
+      console.log(response.error);
+      setError(response.error);
+      setIsPending(false);
+    }
+
+    console.log(response.data);
+    setIsPending(false);
   }
 
   return (
@@ -54,11 +56,11 @@ export const ExtendedDataForm: React.FC<ExtendedDataFormProps> = ({ code }) => {
         </div>
 
         <div>
-          {/* {error && (
+          {error && (
             <p className="text-center p-2 rounded border border-red-600 text-red-600">
               {error}
             </p>
-          )} */}
+          )}
         </div>
 
         <Button
@@ -66,7 +68,7 @@ export const ExtendedDataForm: React.FC<ExtendedDataFormProps> = ({ code }) => {
           title="Enviar"
           variant="primary"
           size="full"
-          //   disabled={isPending}
+          disabled={isPending}
         />
       </form>
     </div>

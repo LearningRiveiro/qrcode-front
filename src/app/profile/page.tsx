@@ -1,21 +1,28 @@
 import { fetchProfiles } from "@/actions/profile-action";
+import { getUser } from "@/actions/users-actions";
+
 import Button from "@/components/button/Button";
+import UserCard from "@/components/profile/ui/user-card";
+
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import React from "react";
 
 const ProfilePage = async () => {
-  const response = await fetchProfiles();
+  const response = await getUser();
+  const user = response.data;
 
-  if (response.error) {
+  const profiles = await fetchProfiles();
+
+  if (profiles.error) {
     redirect("/login");
   }
 
-  const profiles = response;
-
   return (
     <div className="flex flex-col justify-start items-start gap-5 container mx-auto">
+      <UserCard user={user} />
+
       <h1 className="text-3xl font-bold">Profile</h1>
 
       <Button

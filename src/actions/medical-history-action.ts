@@ -8,10 +8,12 @@ const BACK_URL = process.env.NEXT_PUBLIC_BACK_URL;
 export const createMedicalHistory = async (
   values: CreateMedicalHistoryType
 ) => {
+  const token = await getCookie("accessToken");
   const response = await fetch(`${BACK_URL}/medical-histories`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      Cookie: `accessToken=${token}`,
     },
     body: JSON.stringify(values),
     credentials: "include",

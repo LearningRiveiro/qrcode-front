@@ -71,8 +71,8 @@ export const createProfile = async (values: CreateProfileType) => {
 export const updateProfile = async (values: UpdateProfileType) => {
   const token = await getCookie("accessToken");
 
-  const response = await fetch(`${BACK_URL}/profile`, {
-    method: "PUT", // Use PUT method for updates
+  const response = await fetch(`${BACK_URL}/profile/${values.id}`, {
+    method: "PATCH", // Use PUT method for updates
     headers: {
       "Content-Type": "application/json",
       Cookie: `accessToken=${token}`,
@@ -89,4 +89,43 @@ export const updateProfile = async (values: UpdateProfileType) => {
 
   revalidatePath("/profile/");
   return data;
+};
+
+export const getProfileByCode = async (code: string) => {
+  const response = await fetch(`${BACK_URL}/profile/code/${code}`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+
+  const data = await response.json();
+
+  if (data.error) {
+    return { error: data.message };
+  }
+
+  return data;
+};
+
+export const getExtendedProfileByCode = async (
+  code: string,
+  password: string
+) => {
+  console.log(`${BACK_URL}/profile/code/${code}`);
+  const response = await fetch(`${BACK_URL}/profile/code/${code}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ password }),
+  });
+
+  const data = await response.json();
+
+  if (data.error) {
+    return { error: data.message };
+  }
+
+  return { data };
 };
