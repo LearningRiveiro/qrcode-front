@@ -25,7 +25,7 @@ const EditMedicationsPage = async ({ params }: EditMedicationsPageProps) => {
   const medication = response;
 
   return (
-    <div>
+    <div className="flex flex-col min-h-[calc(100vh-64px)] min-w-screen justify-center items-center">
       <EditMedicationForm medication={medication} />
     </div>
   );

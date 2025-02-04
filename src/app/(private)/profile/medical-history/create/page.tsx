@@ -14,7 +14,11 @@ const MedicalHistoryCreate = async ({
   if (!profileId) {
     return <div>No se ha encontrado el perfil</div>;
   }
-  return <CreateMedicalHistoryForm profileId={profileId} />;
+  return (
+    <div className="flex flex-col min-h-[calc(100vh-64px)] min-w-screen justify-center items-center">
+      <CreateMedicalHistoryForm profileId={profileId} />
+    </div>
+  );
 };
 
 export default MedicalHistoryCreate;

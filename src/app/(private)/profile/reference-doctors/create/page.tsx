@@ -15,7 +15,11 @@ const ReferenceDoctorCreate = async ({
     return <div>No se ha encontrado el perfil</div>;
   }
 
-  return <CreateReferenceDoctorForm profileId={profileId} />;
+  return (
+    <div className="flex flex-col min-h-[calc(100vh-64px)] min-w-screen justify-center items-center">
+      <CreateReferenceDoctorForm profileId={profileId} />;
+    </div>
+  );
 };
 
 export default ReferenceDoctorCreate;

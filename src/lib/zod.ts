@@ -142,6 +142,9 @@ export const createEmergencyContactSchema = z.object({
   relationship: z.string().min(1, {
     message: "La relación con el contacto de emergencia es obligatoria",
   }),
+  areaCode: z.string().min(1, {
+    message: "El código de área del contacto de emergencia es obligatorio",
+  }),
   phoneNumber: z.string().min(1, {
     message: "El número de teléfono del contacto de emergencia es obligatorio",
   }),
@@ -299,11 +302,20 @@ export type UpdateMedicalHistoryType = z.infer<
 export type CreateMedicationType = z.infer<typeof createMedicationSchema>;
 export type UpdateMedicationType = z.infer<typeof updateMedicationSchema>;
 
+export type Country = {
+  id: string;
+  name: string;
+  code: string;
+  active: boolean;
+  phoneCode: string;
+};
+
 // revisar estos
 
 export type EmergencyContact = {
   id: string;
   contactName: string;
+  areaCode: string;
   phoneNumber: string;
   relationship: string;
   primary: boolean;

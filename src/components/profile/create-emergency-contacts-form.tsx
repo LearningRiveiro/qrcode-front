@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 
 import {
+  Country,
   createEmergencyContactSchema,
   CreateEmergencyContactType,
 } from "@/lib/zod";
@@ -15,11 +16,14 @@ import {
 import Button from "../button/Button";
 import { createEmergencyContact } from "@/actions/emergency-contact-action";
 
-export const CreateEmergencyContactForm = ({
-  profileId,
-}: {
+export interface CreateEmergencyContactProps {
   profileId: string;
-}) => {
+  countries: Country[];
+}
+
+export const CreateEmergencyContactForm: React.FC<
+  CreateEmergencyContactProps
+> = ({ profileId, countries }) => {
   const router = useRouter();
 
   const [error, setError] = useState<string | null>(null);
@@ -33,6 +37,7 @@ export const CreateEmergencyContactForm = ({
       relationship: undefined,
       phoneNumber: undefined,
       primary: false,
+      areaCode: undefined,
       // profileId: undefined,
     },
   });
@@ -93,6 +98,28 @@ export const CreateEmergencyContactForm = ({
           {form.formState.errors.relationship && (
             <p className="mt-2 text-sm text-red-600">
               {form.formState.errors.relationship?.message}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label className="mt-3 block text-sm font-medium">Código País</label>
+
+          <select
+            {...form.register("areaCode")}
+            className="mt-1 block w-full p-2 border border-gray-300 bg-slate-700 text-white rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+          >
+            <option value="">Seleccione País</option>
+            {countries &&
+              countries.map((country: Country) => (
+                <option key={country.id} value={country.phoneCode}>
+                  {country.name}
+                </option>
+              ))}
+          </select>
+          {form.formState.errors.areaCode && (
+            <p className="mt-2 text-sm text-red-600">
+              {form.formState.errors.areaCode?.message}
             </p>
           )}
         </div>

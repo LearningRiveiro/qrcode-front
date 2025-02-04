@@ -157,7 +157,7 @@ export const CreateReferenceDoctorForm = ({
             title="Cancelar"
             variant="secondary"
             size="md"
-            onClick={() => router.push(`/profile/$`)}
+            onClick={() => router.push(`/profile/${profileId}`)}
           />
 
           <Button

@@ -1,3 +1,4 @@
+import { fetchActiveCountries } from "@/actions/countries-actions";
 import { findEmergencyContactById } from "@/actions/emergency-contact-action";
 import { EditEmergencyContactForm } from "@/components/profile/edit-emergency-contact-form";
 
@@ -11,6 +12,8 @@ const EditEmergencyContactsPage = async ({ params }: ProfilePageProps) => {
   const { id } = await params;
 
   const response = await findEmergencyContactById(id);
+
+  const countries = await fetchActiveCountries();
 
   if (response.error) {
     console.log(response.error);
@@ -26,8 +29,8 @@ const EditEmergencyContactsPage = async ({ params }: ProfilePageProps) => {
   const contact = response;
 
   return (
-    <div>
-      <EditEmergencyContactForm contact={contact} />
+    <div className="flex flex-col min-h-[calc(100vh-64px)] min-w-screen justify-center items-center">
+      <EditEmergencyContactForm contact={contact} countries={countries} />
     </div>
   );
 };

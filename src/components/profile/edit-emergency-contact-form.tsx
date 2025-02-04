@@ -9,15 +9,20 @@ import { useRouter } from "next/navigation";
 
 import Button from "../button/Button";
 import {
+  Country,
   updateEmergencyContactSchema,
   UpdateEmergencyContactType,
 } from "@/lib/zod";
 import { updateEmergencyContact } from "@/actions/emergency-contact-action";
 
-export const EditEmergencyContactForm = ({
-  contact,
-}: {
+export interface EditEmergencyContactProps {
+  countries: Country[];
   contact: UpdateEmergencyContactType;
+}
+
+export const EditEmergencyContactForm: React.FC<EditEmergencyContactProps> = ({
+  contact,
+  countries,
 }) => {
   const router = useRouter();
 
@@ -31,6 +36,7 @@ export const EditEmergencyContactForm = ({
       id: contact.id,
       contactName: contact.contactName,
       relationship: contact.relationship,
+      areaCode: contact.areaCode,
       phoneNumber: contact.phoneNumber,
       primary: contact.primary,
       profileId: contact.profileId,
@@ -78,6 +84,7 @@ export const EditEmergencyContactForm = ({
             </p>
           )}
         </div>
+
         <div>
           <label className="mt-3 block text-sm font-medium">Relación</label>
           <input
@@ -89,6 +96,28 @@ export const EditEmergencyContactForm = ({
           {form.formState.errors.relationship && (
             <p className="mt-2 text-sm text-red-600">
               {form.formState.errors.relationship?.message}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label className="mt-3 block text-sm font-medium">Código País</label>
+
+          <select
+            {...form.register("areaCode")}
+            className="mt-1 block w-full p-2 border border-gray-300 bg-slate-700 text-white rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+          >
+            <option value="">Seleccione País</option>
+            {countries &&
+              countries.map((country: Country) => (
+                <option key={country.id} value={country.phoneCode}>
+                  {country.name}
+                </option>
+              ))}
+          </select>
+          {form.formState.errors.areaCode && (
+            <p className="mt-2 text-sm text-red-600">
+              {form.formState.errors.areaCode?.message}
             </p>
           )}
         </div>

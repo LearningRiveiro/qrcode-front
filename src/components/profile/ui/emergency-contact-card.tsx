@@ -11,11 +11,14 @@ interface Contact {
   id: string;
   contactName: string;
   relationship: string;
+  areaCode: string;
   phoneNumber: string;
   primary: boolean;
 }
 
 const EmergencyContactCard = ({ contact }: { contact: Contact }) => {
+  console.log(contact);
+
   const onEdit = (id: string) => {
     redirect(`/profile/emergency-contacts/${id}`);
   };
@@ -95,7 +98,9 @@ const EmergencyContactCard = ({ contact }: { contact: Contact }) => {
         </div>
         <div className="flex justify-between">
           <span className="font-medium text-gray-300">Teléfono:</span>
-          <span className="text-gray-400">{contact.phoneNumber}</span>
+          <span className="text-gray-400">
+            {`${contact.areaCode} ${contact.phoneNumber}`}
+          </span>
         </div>
         <div className="flex justify-between ">
           <span className="font-medium text-gray-300">Prioridad:</span>

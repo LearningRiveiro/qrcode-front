@@ -20,6 +20,7 @@ interface ProfileComponentProps {
 type EmergencyContact = {
   id: string;
   contactName: string;
+  areaCode: string;
   phoneNumber: string;
   relationship: string;
   primary: boolean;
@@ -29,13 +30,14 @@ const ProfileComponent: React.FC<ProfileComponentProps> = ({ profile }) => {
   const [data] = useState(profile);
   const [phone, setPhone] = useState<string>(
     data && data.emergencyContacts && data.emergencyContacts.length > 0
-      ? data.emergencyContacts[0].phoneNumber
+      ? data.emergencyContacts[0].areaCode +
+          data.emergencyContacts[0].phoneNumber
       : ""
-  ); // Safely access phone number
+  );
 
   const { firstName, lastName, age, emergencyContacts, code } = data || {}; // Default to empty object
 
-  const message = `Hola, me conecto con usted por que es contacto de emergencia de:  ${firstName} ${lastName}`;
+  const message = `Hola, me conecto con usted porque es contacto de emergencia de:  ${firstName} ${lastName}`;
 
   return (
     <div className="mx-auto bg-slate-800 text-white">
@@ -55,7 +57,7 @@ const ProfileComponent: React.FC<ProfileComponentProps> = ({ profile }) => {
                 <option
                   className="w-[300px] py-2 px-4 text-white font-bold rounded bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
                   key={contact.id}
-                  value={contact.phoneNumber}
+                  value={`${contact.areaCode} ${contact.phoneNumber}`}
                 >
                   {`Contacto ${index + 1}`}
                 </option>
