@@ -2,6 +2,43 @@
 
 // import React, { useState, useTransition } from "react";
 
+export interface ExtendedProfile {
+  age: number;
+  id: string;
+  firstName: string;
+  lastName: string;
+  gender: string;
+  dateOfBirth: Date;
+  documentType: string;
+  documentNumber: string;
+  insuranceProvider: string;
+  insuranceNumber: string;
+  medicalHistory: MedicalHistory;
+  medications: Medication[];
+  referenceDoctors: ReferenceDoctor[];
+}
+
+export interface MedicalHistory {
+  allergies: string;
+  bloodType: string;
+  surgeries: string;
+  medicalConditions: string;
+}
+
+export interface Medication {
+  id: string;
+  medicationName: string;
+  dosage: string;
+  frequency: string;
+}
+
+export interface ReferenceDoctor {
+  id: string;
+  doctorName: string;
+  specialty: string;
+  phoneNumber: string;
+}
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
@@ -10,10 +47,12 @@ import Button from "../button/Button";
 import { extendedDataSchema, ExtendedDataType } from "@/lib/zod";
 import { getExtendedProfileByCode } from "@/actions/profile-action";
 import { useState } from "react";
+import ProfileExtendedCard from "./ui/profile-extended-card";
 
 export const TokenForm = ({ code }: { code: string }) => {
   const [error, setError] = useState<string | null>(null);
   const [isPending, setIsPending] = useState<boolean>(false);
+  const [profile, setProfile] = useState<ExtendedProfile | null>(null);
 
   const form = useForm<ExtendedDataType>({
     resolver: zodResolver(extendedDataSchema),
@@ -33,44 +72,68 @@ export const TokenForm = ({ code }: { code: string }) => {
       setIsPending(false);
     }
 
-    console.log(response.data);
+    setProfile(response.data);
     setIsPending(false);
+
+    form.reset();
   }
 
   return (
-    <div className="w-full border border-slate-700 shadow-lg rounded p-5 sm:max-w-[400px] mx-auto bg-slate-800 text-white">
-      <h1 className="text-2xl font-bold text-center mb-5">Token</h1>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="">
-        <div>
-          <input
-            type="password"
-            placeholder="********"
-            {...form.register("password")}
-            className="mt-1 text-slate-600 mb-3 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-          />
-          {form.formState.errors.password && (
-            <p className="mt-2 text-sm text-red-600">
-              {form.formState.errors.password.message}
-            </p>
-          )}
-        </div>
+    <div className="w-screen mx-auto bg-slate-800 text-white">
+      {!profile ? (
+        <div className="w-screen border border-slate-700 shadow-lg rounded p-5 sm:max-w-[400px] mx-auto bg-slate-800 text-white">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="">
+            <h1 className="text-2xl font-bold text-center mb-5">Token</h1>
+            <div>
+              <input
+                type="password"
+                placeholder="********"
+                {...form.register("password")}
+                className="mt-1 text-slate-600 mb-3 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              />
+              {form.formState.errors.password && (
+                <p className="mt-2 text-sm text-red-600">
+                  {form.formState.errors.password.message}
+                </p>
+              )}
+            </div>
 
-        <div>
-          {error && (
-            <p className="text-center p-2 rounded border border-red-600 text-red-600">
-              {error}
-            </p>
-          )}
-        </div>
+            <div>
+              {error && (
+                <p className="text-center p-2 rounded border border-red-600 text-red-600">
+                  {error}
+                </p>
+              )}
+            </div>
 
-        <Button
-          type="submit"
-          title="Enviar"
-          variant="primary"
-          size="full"
-          disabled={isPending}
-        />
-      </form>
+            <div className="flex justify-between items-center gap-5 mt-5">
+              <Button
+                type="button"
+                title="Cancelar"
+                variant="secondary"
+                size="md"
+                href={`/helpme/${code}`}
+              />
+              <Button
+                type="submit"
+                title="Enviar"
+                variant="primary"
+                size="md"
+                disabled={isPending}
+              />
+            </div>
+          </form>
+        </div>
+      ) : null}
+
+      {profile && (
+        <div className="mt-5">
+          {/* <pre className="bg-gray-700 p-3 rounded">
+            {JSON.stringify(profile, null, 2)}
+          </pre> */}
+          <ProfileExtendedCard profile={profile} />
+        </div>
+      )}
     </div>
   );
 };
