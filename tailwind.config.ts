@@ -12,6 +12,10 @@ export default {
         background: "var(--background)",
         foreground: "var(--foreground)",
       },
+      spacing: {
+        "1/6": "16.666667%", // 1/6
+        "1/8": "12.5%", // 1/8
+      },
     },
   },
   plugins: [],
