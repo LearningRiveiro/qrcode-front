@@ -5,15 +5,25 @@ import { CircleCheck, CircleMinus } from "lucide-react";
 
 import Button from "../button/Button";
 import { Country } from "@/lib/zod";
-import { toggleCountry } from "@/actions/countries-actions";
+import { fetchAllCountries, toggleCountry } from "@/actions/countries-actions";
 
-const CountryTable = ({ countries }: { countries: Country[] }) => {
+const CountryTable = () => {
+  const [countries, setCountries] = useState<Country[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [filteredCountries, setFilteredCountries] =
     useState<Country[]>(countries);
 
   const [currentPage, setCurrentPage] = useState(1);
   const countriesPerPage = 10;
+
+  useEffect(() => {
+    const fetchCountries = async () => {
+      const data = await fetchAllCountries();
+      setCountries(data);
+    };
+
+    fetchCountries();
+  }, []);
 
   // const handleToggle = async (id: string) => {
   //   console.log("click");
@@ -47,17 +57,6 @@ const CountryTable = ({ countries }: { countries: Country[] }) => {
 
       const updatedCountry = response.country;
 
-      console.log("*****************");
-      console.log(updatedCountry);
-
-      // Update the local state to reflect the change
-      // setFilteredCountries((prev) =>
-      //   prev.map((country) =>
-      //     country.id === id
-      //       ? { ...country, active: updatedCountry.active }
-      //       : country
-      //   )
-      // );
       countries.map((country) =>
         country.id === id
           ? (country.active = updatedCountry.active)

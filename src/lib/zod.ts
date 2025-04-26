@@ -335,3 +335,10 @@ export type Medication = {
   dosage: string;
   frequency: string;
 };
+
+export interface Escaneo {
+  coordinates: number[];
+  createdAt: string;
+  id: string;
+  profileId: string;
+}

@@ -23,10 +23,10 @@ const ProfilePage = async () => {
     <div className="flex flex-col justify-start items-start gap-5 container mx-auto">
       <UserCard user={user} />
 
-      <h1 className="text-3xl font-bold">Profile</h1>
+      <h1 className="text-3xl font-bold">Perfiles</h1>
 
       <Button
-        title="Create Profile"
+        title="Crear un perfil"
         variant="primary"
         size="md"
         href="/profile/create"
@@ -35,12 +35,6 @@ const ProfilePage = async () => {
       {profiles.length === 0 && (
         <div className="text-center">
           <p className="text-lg font-medium">No tenes aun ningun perfil</p>
-          <Button
-            title="Create Profile"
-            variant="primary"
-            size="lg"
-            href="/profile/create"
-          />
         </div>
       )}
 

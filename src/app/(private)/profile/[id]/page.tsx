@@ -1,15 +1,25 @@
 import { findProfileById } from "@/actions/profile-action";
 import Button from "@/components/button/Button";
+import Image from "next/image";
+
+import EscaneosCard from "@/components/escaneos/escaneos-card";
+
 import EmergencyContactCard from "@/components/profile/ui/emergency-contact-card";
 import MedicalHistoryCard from "@/components/profile/ui/medical-history-card";
 import MedicationCard from "@/components/profile/ui/medication-card";
 import ProfileCard from "@/components/profile/ui/profile-card";
 import ReferenceDoctorCard from "@/components/profile/ui/reference-doctor-card";
 
-import { EmergencyContact, Medication, ReferenceDoctor } from "@/lib/zod";
+import {
+  EmergencyContact,
+  Escaneo,
+  Medication,
+  ReferenceDoctor,
+} from "@/lib/zod";
 import { Edit, PlusIcon } from "lucide-react";
 
 import React from "react";
+import QrCard from "@/components/profile/ui/qr-card";
 
 export const revalidate = 10; // Para habilitar ISR
 
@@ -20,7 +30,17 @@ interface ProfilePageProps {
 const Profile = async ({ params }: ProfilePageProps) => {
   const { id } = await params; // Asegúrate de extraer `id` correctamente
 
-  const response = await findProfileById(id); // Usa `id` aquí sin problemas
+  const response = await findProfileById(id);
+
+  const {
+    firstName,
+    lastName,
+    documentType,
+    documentNumber,
+    insuranceProvider,
+    qrcode,
+    age,
+  } = response;
 
   if (response.error) {
     return (
@@ -34,7 +54,38 @@ const Profile = async ({ params }: ProfilePageProps) => {
 
   return (
     <div className="container mx-auto min-w-[400px]">
-      <ProfileCard profile={response} />
+      <div className="flex flex-col  items-start gap-5 py-5 px-5 w-full">
+        <ProfileCard profile={response} />
+        <div className="flex justify-between items-center flex-wrap gap-5 py-5 px-5">
+          <div className="flex flex-col items-center">
+            <Image
+              src={response.qrcode.url}
+              alt="profile-image"
+              width={205}
+              height={205}
+            />
+            <Button
+              title="Descarga tu código QR"
+              variant="primary"
+              size="md"
+              href={response.qrcode.url}
+              className="mt-4 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+              // className="text-gray-400 hover:text-blue-500"
+            />
+          </div>
+          <div className="flex flex-col items-center">
+            <QrCard
+              firstName={firstName}
+              lastName={lastName}
+              url={qrcode.url}
+              documentType={documentType}
+              documentNumber={documentNumber}
+              insuranceProvider={insuranceProvider}
+              age={age}
+            />
+          </div>
+        </div>
+      </div>
 
       <hr />
 
@@ -191,6 +242,30 @@ const Profile = async ({ params }: ProfilePageProps) => {
       </div>
 
       <hr />
+
+      {/* Escaneos */}
+      <div className="container mx-auto py-2">
+        <div className="flex justify-between items-center gap-5 py-5 px-5">
+          <h1 className="text-xl font-bold">Historial de Escaneos</h1>
+          {/* <Button
+            variant="secondary"
+            size="xs"
+            href={`/profile/reference-doctors/create?profileId=${id}`}
+            title="Agregar médico de referencia"
+            className="text-gray-400 hover:text-blue-500"
+          >
+            <PlusIcon size={20} />
+          </Button> */}
+        </div>
+        {response.escaneos.length == 0 && <p>No tienes escaneos registrados</p>}
+
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 py-5">
+          {response.escaneos.length !== 0 &&
+            response.escaneos.map((escaneo: Escaneo) => {
+              return <EscaneosCard key={escaneo.id} escaneo={escaneo} />;
+            })}
+        </div>
+      </div>
     </div>
   );
 };

@@ -23,7 +23,7 @@ const AdminLayout = ({ children }: { children: React.ReactNode }) => {
             </Link>
           </li>
           <li>
-            <Link href="/admin/qrs" className="block py-2">
+            <Link href="/admin/qrcode" className="block py-2">
               QRs
             </Link>
           </li>

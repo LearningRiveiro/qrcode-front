@@ -17,8 +17,6 @@ const ProfileExtendedCard = ({ profile }: { profile: ExtendedProfile }) => {
     referenceDoctors,
   } = profile;
 
-  console.log({ medications, medicalHistory, referenceDoctors });
-
   return (
     <div>
       <div className="grid grid-cols-1  py-5 bg-gray-800 p-6 pt-4 rounded-lg shadow-lg shadow-black max-w-sm mx-auto transform hover:scale-105 transition-transform duration-300 w-full gap-2">
@@ -77,25 +75,25 @@ const ProfileExtendedCard = ({ profile }: { profile: ExtendedProfile }) => {
         <div className="flex flex-col text-gray-400">
           <span className="font-semibold">Alergias:</span>
           <span className="text-gray-200 font-bold">
-            {medicalHistory.allergies || "No especificado"}
+            {medicalHistory?.allergies || "No especificado"}
           </span>
         </div>
         <div className="flex flex-col text-gray-400">
           <span className="font-semibold">Grupo y Factor:</span>
           <span className="text-gray-200 font-bold">
-            {medicalHistory.bloodType || "No especificado"}
+            {medicalHistory?.bloodType || "No especificado"}
           </span>
         </div>
         <div className="flex flex-col text-gray-400">
           <span className="font-semibold">Cirugías:</span>
           <span className="text-gray-200 font-bold">
-            {medicalHistory.surgeries || "No especificado"}
+            {medicalHistory?.surgeries || "No especificado"}
           </span>
         </div>
         <div className="flex flex-col text-gray-400">
           <span className="font-semibold">Patologías:</span>
           <span className="text-gray-200 font-bold">
-            {medicalHistory.medicalConditions || "No especificado"}
+            {medicalHistory?.medicalConditions || "No especificado"}
           </span>
         </div>
       </div>

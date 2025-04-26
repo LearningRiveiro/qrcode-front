@@ -67,7 +67,6 @@ export const TokenForm = ({ code }: { code: string }) => {
 
     const response = await getExtendedProfileByCode(code, values.password);
     if (response.error) {
-      console.log(response.error);
       setError(response.error);
       setIsPending(false);
     }
@@ -128,10 +127,7 @@ export const TokenForm = ({ code }: { code: string }) => {
 
       {profile && (
         <div className="mt-5">
-          {/* <pre className="bg-gray-700 p-3 rounded">
-            {JSON.stringify(profile, null, 2)}
-          </pre> */}
-          <ProfileExtendedCard profile={profile} />
+          <ProfileExtendedCard key={profile.id} profile={profile} />
         </div>
       )}
     </div>

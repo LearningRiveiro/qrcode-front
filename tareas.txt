@@ -1,0 +1,12 @@
+
+
+1. Refresh Token en el backend
+2. login con google
+3. foto del usuario y de los perfiles
+4. envio de mail cuando escanea
+5. hacer la Home page
+6. hacer que los paises al activarlos se reordenen
+8. hacer el admin de users en el frontend
+9. crear para poder bloquear al perfil por falta de pago
+10. generar factura a cada perfil
+

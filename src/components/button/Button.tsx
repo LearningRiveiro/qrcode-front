@@ -49,7 +49,7 @@ const Button: React.FC<ButtonProps> = ({
   className = "",
   style,
 }) => {
-  const baseClasses = "text-white font-bold rounded my-3";
+  const baseClasses = "text-white  rounded my-3";
   const variantClass = variantClasses[variant] || "";
   const sizeClass = sizeClasses[size] || "";
   const disabledClass = disabled ? "opacity-50 cursor-not-allowed" : "";
