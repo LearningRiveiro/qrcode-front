@@ -7,7 +7,7 @@ import Image from "next/image";
 
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { FaUserNurse } from "react-icons/fa6";
+import { FaUserPlus } from "react-icons/fa6";
 
 import React from "react";
 
@@ -47,6 +47,7 @@ const ProfilePage = async () => {
             firstName: string;
             lastName: string;
             image: string;
+            emergencyContacts: [];
           }) => (
             <div
               key={profile.id}
@@ -58,9 +59,9 @@ const ProfilePage = async () => {
               >
                 <div className=" flex flex-col min-w-[300px] justify-between items-center gap-2 p-5 rounded-md">
                   {!profile.image && (
-                    <FaUserNurse
+                    <FaUserPlus
                       fontSize={100}
-                      className="w-32 h-32 object-cover rounded-full mx-auto"
+                      className="w-32 h-32 object-cover rounded-full mx-auto text-gray-500"
                     />
                   )}
                   {profile.image && (
@@ -73,6 +74,15 @@ const ProfilePage = async () => {
                     />
                   )}
                   <p className="text-lg font-medium">{`${profile.firstName} ${profile.lastName}`}</p>
+                  {profile.emergencyContacts.length === 0 ? (
+                    <p className="text-sm text-white bg-green-700 hover:bg-green-500 text-bold px-2 py-1 rounded-md">
+                      Agregar contacto de emergencia
+                    </p>
+                  ) : (
+                    <p className="text-sm text-red-700 text-bold  invisible">
+                      .
+                    </p>
+                  )}
                   {/* <p className="text-lg font-medium">{profile.lastName}</p> */}
                 </div>
               </Link>
