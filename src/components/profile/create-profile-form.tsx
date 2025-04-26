@@ -15,6 +15,7 @@ import {
   Gender,
 } from "@/lib/zod";
 import { convertToISO } from "@/lib/helpers";
+import Image from "next/image";
 
 export const CreateProfileForm = () => {
   const router = useRouter();
@@ -22,6 +23,7 @@ export const CreateProfileForm = () => {
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
   const form = useForm<CreateProfileType>({
     resolver: zodResolver(createProfileSchema),
@@ -32,10 +34,11 @@ export const CreateProfileForm = () => {
       gender: undefined,
       documentType: undefined,
       documentNumber: undefined,
-      insuranceProvider: undefined,
-      insuranceNumber: undefined,
+      insuranceProvider: "",
+      insuranceNumber: "",
       code: undefined,
       password: undefined,
+      file: undefined,
     },
   });
 
@@ -45,10 +48,24 @@ export const CreateProfileForm = () => {
 
     // values.dateOfBirth = values.dateOfBirth + "T00:00:00.000Z";
     values.dateOfBirth = await convertToISO(values.dateOfBirth);
+    const formData = new FormData();
+    formData.append("file", values.file as File);
+    formData.append("firstName", values.firstName);
+    formData.append("lastName", values.lastName);
+    formData.append("dateOfBirth", values.dateOfBirth);
+    formData.append("gender", values.gender);
+    formData.append("documentType", values.documentType);
+    formData.append("documentNumber", values.documentNumber);
+    formData.append("insuranceProvider", values.insuranceProvider || "");
+    formData.append("insuranceNumber", values.insuranceNumber || "");
+    formData.append("code", values.code);
+    formData.append("password", values.password);
 
-    const response = await createProfile({
-      ...values,
-    });
+    // for (const pair of formData.entries()) {
+    //   console.log(`${pair[0]}:`, pair[1]);
+    // }
+
+    const response = await createProfile(formData);
 
     if (response.error) {
       setError(response.error);
@@ -66,7 +83,10 @@ export const CreateProfileForm = () => {
   return (
     <div className="w-full border border-slate-700 shadow-lg rounded p-5 sm:max-w-[400px]  md:max-w-[800px] mx-auto bg-slate-800 text-white">
       <h1 className="text-2xl font-bold text-center mb-5">Crear Perfil</h1>
-      <form onSubmit={form.handleSubmit(onSubmit)}>
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        encType="multipart/form-data"
+      >
         <div className="grid grid-cols-1  gap-5 md:grid-cols-2 ">
           <div>
             <label className="mt-3 block text-sm font-medium">Nombre</label>
@@ -231,8 +251,41 @@ export const CreateProfileForm = () => {
             )}
           </div>
 
+          <div className="col-span-2">
+            <label className="mt-3 block text-sm font-medium">
+              Imagen de perfil (opcional)
+            </label>
+            <input
+              type="file"
+              accept="image/*"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) {
+                  form.setValue("file", file); // Guarda el file en el formulario
+                  const previewUrl = URL.createObjectURL(file);
+                  setPreviewUrl(previewUrl); // Muestra la preview
+                }
+              }}
+              className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            />
+            {previewUrl && (
+              <Image
+                width={100}
+                height={100}
+                src={previewUrl}
+                alt="Vista previa de la imagen"
+                className="mt-3 w-32 h-32 object-cover rounded-full mx-auto"
+              />
+            )}
+            {form.formState.errors.file && (
+              <p className="mt-2 text-sm text-red-600">
+                {form.formState.errors.file.message as string}
+              </p>
+            )}
+          </div>
+
           {error && (
-            <p className="mt-5 text-center p-2 rounded border border-red-600 text-red-600">
+            <p className="w mt-5 text-center p-2 rounded border border-red-600 text-red-600">
               {error}
             </p>
           )}

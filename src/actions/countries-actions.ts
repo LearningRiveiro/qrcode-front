@@ -40,7 +40,5 @@ export const toggleCountry = async (id: string) => {
 
   revalidatePath("/admin/countries", "page");
 
-  console.log(data);
-
   return data;
 };

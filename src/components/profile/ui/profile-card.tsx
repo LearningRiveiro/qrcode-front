@@ -2,6 +2,7 @@ import Button from "@/components/button/Button";
 import { convertToDDMMYYYY } from "@/lib/helpers";
 import { UpdateProfileType } from "@/lib/zod";
 import { Edit } from "lucide-react";
+import Image from "next/image";
 import React from "react";
 
 const ProfileCard = ({ profile }: { profile: UpdateProfileType }) => {
@@ -10,7 +11,7 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileType }) => {
     firstName = "N/A",
     lastName = "N/A",
     dateOfBirth,
-    age = "N/A",
+    age = "",
     gender = "N/A",
     documentType = "N/A",
     documentNumber = "N/A",
@@ -25,6 +26,16 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileType }) => {
         <h1 className="text-xl font-bold">
           {firstName} {lastName}
         </h1>
+        {profile.image && (
+          <Image
+            src={profile.image}
+            alt="profile-image"
+            width={205}
+            height={205}
+            className="mt-3 w-32 h-32 object-cover rounded-full mx-auto"
+            priority={true}
+          />
+        )}
 
         <Button
           title="Editar perfil"

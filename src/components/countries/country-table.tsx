@@ -25,11 +25,6 @@ const CountryTable = () => {
     fetchCountries();
   }, []);
 
-  // const handleToggle = async (id: string) => {
-  //   console.log("click");
-  //   await toggleCountry(id);
-  // };
-
   const handleSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
     const term = event.target.value;
     setSearchTerm(term);
@@ -51,7 +46,6 @@ const CountryTable = () => {
   }, [searchTerm, countries]);
 
   const handleToggle = async (id: string) => {
-    console.log("click");
     try {
       const response = await toggleCountry(id);
 

@@ -41,8 +41,6 @@ export const CreateReferenceDoctorForm = ({
     setIsPending(true);
     setError(null);
 
-    console.log(values);
-
     const response = await createReferenceDoctor({
       ...values,
       profileId: profileId,

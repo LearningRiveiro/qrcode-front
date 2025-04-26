@@ -16,9 +16,8 @@ export const generateCode = async (quantity: number) => {
   const data = await response.json();
 
   if (data.error) {
-    console.log(data.message);
     return { error: data.message };
   }
-  console.log(data);
+
   return data;
 };

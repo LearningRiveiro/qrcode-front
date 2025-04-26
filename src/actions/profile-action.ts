@@ -1,7 +1,6 @@
 "use server";
 
-import { getCookie } from "../lib/helpers"; // Changed to relative path
-import { CreateProfileType, UpdateProfileType } from "../lib/zod"; // Changed to relative path
+import { getCookie } from "../lib/helpers"; // Changed to relative pathto relative path
 import { revalidatePath } from "next/cache";
 
 const BACK_URL = process.env.NEXT_PUBLIC_BACK_URL;
@@ -45,16 +44,15 @@ export const findProfileById = async (id: string) => {
   return data;
 };
 
-export const createProfile = async (values: CreateProfileType) => {
+export const createProfile = async (formData: FormData) => {
   const token = await getCookie("accessToken");
 
   const response = await fetch(`${BACK_URL}/profile`, {
     method: "POST",
     headers: {
-      "Content-Type": "application/json",
       Cookie: `accessToken=${token}`,
     },
-    body: JSON.stringify(values),
+    body: formData,
     credentials: "include",
   });
 
@@ -68,16 +66,15 @@ export const createProfile = async (values: CreateProfileType) => {
   return data;
 };
 
-export const updateProfile = async (values: UpdateProfileType) => {
+export const updateProfile = async (formData: FormData, id: string) => {
   const token = await getCookie("accessToken");
 
-  const response = await fetch(`${BACK_URL}/profile/${values.id}`, {
+  const response = await fetch(`${BACK_URL}/profile/${id}`, {
     method: "PATCH", // Use PUT method for updates
     headers: {
-      "Content-Type": "application/json",
       Cookie: `accessToken=${token}`,
     },
-    body: JSON.stringify(values),
+    body: formData,
     credentials: "include",
   });
 
@@ -112,7 +109,6 @@ export const getExtendedProfileByCode = async (
   code: string,
   password: string
 ) => {
-  console.log(`${BACK_URL}/profile/code/${code}`);
   const response = await fetch(`${BACK_URL}/profile/code/${code}`, {
     method: "POST",
     headers: {

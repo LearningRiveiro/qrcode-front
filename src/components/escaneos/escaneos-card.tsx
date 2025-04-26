@@ -10,7 +10,6 @@ import { redirect } from "next/navigation";
 import { Trash } from "lucide-react";
 
 const EscaneosCard = ({ escaneo }: { escaneo: Escaneo }) => {
-  console.log("escaneo", escaneo);
   const coordinates: [number, number] = [
     Number(escaneo.coordinates[0]),
     Number(escaneo.coordinates[1]),
@@ -45,7 +44,6 @@ const EscaneosCard = ({ escaneo }: { escaneo: Escaneo }) => {
           icon: "success",
         });
 
-        console.log("response", response);
         redirect(`/profile/${escaneo.profileId}`);
       }
     }

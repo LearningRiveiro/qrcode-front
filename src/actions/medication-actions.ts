@@ -19,7 +19,6 @@ export const createMedication = async (values: CreateMedicationType) => {
   const data = await response.json();
 
   if (data.error) {
-    console.log(data.message);
     return { error: data.message };
   }
 

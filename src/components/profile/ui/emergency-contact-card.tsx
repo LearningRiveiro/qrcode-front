@@ -17,8 +17,6 @@ interface Contact {
 }
 
 const EmergencyContactCard = ({ contact }: { contact: Contact }) => {
-  console.log(contact);
-
   const onEdit = (id: string) => {
     redirect(`/profile/emergency-contacts/${id}`);
   };

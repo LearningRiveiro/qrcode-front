@@ -3,9 +3,11 @@ import { getUser } from "@/actions/users-actions";
 
 import Button from "@/components/button/Button";
 import UserCard from "@/components/profile/ui/user-card";
+import Image from "next/image";
 
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { FaUserNurse } from "react-icons/fa6";
 
 import React from "react";
 
@@ -40,7 +42,12 @@ const ProfilePage = async () => {
 
       <div className=" flex flex-row  justify-start items-center gap-5 w-full  flex-wrap py-2 ">
         {profiles.map(
-          (profile: { id: string; firstName: string; lastName: string }) => (
+          (profile: {
+            id: string;
+            firstName: string;
+            lastName: string;
+            image: string;
+          }) => (
             <div
               key={profile.id}
               className="border border-gray-400 rounded-md hover:border-slate-200 hover:shadow-lg"
@@ -49,7 +56,22 @@ const ProfilePage = async () => {
                 className="hover:text-slate-200"
                 href={`/profile/${profile.id}`}
               >
-                <div className=" flex flex-row justify-between items-center gap-2 p-5 rounded-md">
+                <div className=" flex flex-col min-w-[300px] justify-between items-center gap-2 p-5 rounded-md">
+                  {!profile.image && (
+                    <FaUserNurse
+                      fontSize={100}
+                      className="w-32 h-32 object-cover rounded-full mx-auto"
+                    />
+                  )}
+                  {profile.image && (
+                    <Image
+                      width={100}
+                      height={100}
+                      src={profile.image}
+                      alt="Perfil"
+                      className="w-32 h-32 object-cover rounded-full mx-auto"
+                    />
+                  )}
                   <p className="text-lg font-medium">{`${profile.firstName} ${profile.lastName}`}</p>
                   {/* <p className="text-lg font-medium">{profile.lastName}</p> */}
                 </div>

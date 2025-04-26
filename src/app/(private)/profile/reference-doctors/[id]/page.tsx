@@ -13,7 +13,7 @@ const EditReferenceDoctorPage = async ({ params }: ProfilePageProps) => {
   const response = await findReferenceDoctorById(id);
 
   if (response.error) {
-    console.log(response.error);
+    console.error(response.error);
     return (
       <div className="p-5 flex flex-col justify-center items-center gap-5 min-h-screen">
         <h1 className="text-3xl font-bold">Error</h1>

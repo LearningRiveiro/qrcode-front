@@ -79,6 +79,6 @@ export const updateUser = async (values: UpdateUserType) => {
   }
 
   revalidatePath("/profile/");
-  console.log(data);
+
   return data;
 };

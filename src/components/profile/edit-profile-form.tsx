@@ -15,6 +15,7 @@ import {
   UpdateProfileType,
 } from "@/lib/zod";
 import { convertToISO } from "@/lib/helpers";
+import Image from "next/image";
 
 export const EditProfileForm = ({
   profile,
@@ -26,6 +27,9 @@ export const EditProfileForm = ({
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(
+    profile.image || null
+  );
 
   const form = useForm<UpdateProfileType>({
     resolver: zodResolver(updateProfileSchema),
@@ -52,6 +56,7 @@ export const EditProfileForm = ({
       insuranceProvider: profile.insuranceProvider ?? "",
       insuranceNumber: profile.insuranceNumber ?? "",
       password: "", // Ahora es un string vacío en lugar de undefinedar de undefined
+      file: null,
     },
   });
 
@@ -64,9 +69,30 @@ export const EditProfileForm = ({
       delete values.password; // Remove password if not provided
     }
 
-    const response = await updateProfile({
-      ...values,
-    });
+    const formData = new FormData();
+    formData.append("id", values.id.trim());
+
+    formData.append("firstName", values.firstName || "");
+    formData.append("lastName", values.lastName || "");
+    formData.append("dateOfBirth", values.dateOfBirth || "");
+    formData.append("gender", values.gender || "");
+    formData.append("documentType", values.documentType || "");
+    formData.append("documentNumber", values.documentNumber || "");
+    formData.append("insuranceProvider", values.insuranceProvider || "");
+    formData.append("insuranceNumber", values.insuranceNumber || "");
+    formData.append("code", values.code || profile.code || "");
+    if (values.password) {
+      formData.append("password", values.password);
+    }
+    if (values.file) {
+      formData.append("file", values.file as File);
+    }
+
+    // for (const pair of formData.entries()) {
+    //   console.log(`${pair[0]}:`, pair[1]);
+    // }
+
+    const response = await updateProfile(formData, profile.id);
 
     if (response.error) {
       setError(response.error);
@@ -84,7 +110,11 @@ export const EditProfileForm = ({
   return (
     <div className="w-full border border-slate-700 shadow-lg rounded p-5 sm:max-w-[400px]  md:max-w-[800px] mx-auto bg-slate-800 text-white">
       <h1 className="text-2xl font-bold text-center mb-5">Actualizar Perfil</h1>
-      <form onSubmit={form.handleSubmit(onSubmit)}>
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        encType="multipart/form-data"
+      >
+        <input type="text" {...form.register("id")} hidden />
         <div className="grid grid-cols-1  gap-5 md:grid-cols-2 ">
           <div>
             <label className="mt-3 block text-sm font-medium">Nombre</label>
@@ -228,6 +258,39 @@ export const EditProfileForm = ({
             {form.formState.errors.password && (
               <p className="mt-2 text-sm text-red-600">
                 {form.formState.errors.password?.message}
+              </p>
+            )}
+          </div>
+          <div className="col-span-2">
+            <label className="mt-3 block text-sm font-medium">
+              Imagen de perfil (opcional)
+            </label>
+            <input
+              type="file"
+              accept="image/*"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) {
+                  form.setValue("file", file); // Guarda el file en el formulario
+                  const previewUrl = URL.createObjectURL(file);
+                  setPreviewUrl(previewUrl); // Muestra la preview
+                }
+              }}
+              className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            />
+            {previewUrl && (
+              <Image
+                width={100}
+                height={100}
+                src={previewUrl}
+                alt="Vista previa de la imagen"
+                className="mt-3 w-32 h-32 object-cover rounded-full mx-auto"
+                priority={true}
+              />
+            )}
+            {form.formState.errors.file && (
+              <p className="mt-2 text-sm text-red-600">
+                {form.formState.errors.file.message as string}
               </p>
             )}
           </div>

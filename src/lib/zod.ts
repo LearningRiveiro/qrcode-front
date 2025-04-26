@@ -124,15 +124,33 @@ export const createProfileSchema = object({
   password: string({ required_error: "La contraseña es requerida" })
     .min(6, "La contraseña debe ser de al menos 6 caracteres")
     .max(15, "La contraseña debe ser de menos de 15 caracteres"),
+
+  file: z
+    .any()
+    .optional()
+    .refine((file) => file instanceof File || file === undefined, {
+      message: "Debe ser un archivo válido",
+    }),
 });
 
 export const updateProfileSchema = createProfileSchema.partial().extend({
-  id: z.string().uuid({ message: "El ID es obligatorio para actualizar" }),
+  id: z.string(),
   password: string()
     .min(6, "La contraseña debe ser de al menos 6 caracteres")
     .max(15, "La contraseña debe ser de menos de 15 caracteres")
     .optional()
-    .or(literal("")), // Allows empty string as valid input
+    .or(literal("")),
+  image: string().optional(),
+  file: z
+    .any()
+    .optional()
+    .refine(
+      (file) => file instanceof File || file === undefined || file === null,
+      {
+        message: "Debe ser un archivo válido",
+      }
+    ),
+  age: z.string().optional(),
 });
 
 export const createEmergencyContactSchema = z.object({
