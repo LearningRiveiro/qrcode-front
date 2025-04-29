@@ -12,6 +12,7 @@ interface QrCardProps {
   insuranceProvider: string;
   url: string;
   age: number;
+  logo: string;
 }
 
 export default function QrCard({
@@ -22,6 +23,7 @@ export default function QrCard({
   insuranceProvider,
   url,
   age,
+  logo,
 }: QrCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
 
@@ -108,7 +110,7 @@ export default function QrCard({
       >
         <div className="flex justify-start">
           <img
-            src="https://res.cloudinary.com/duuhrzvua/image/upload/c_thumb,w_200,g_face/v1744819286/LogoSosVida_ljnxsg.png"
+            src={logo || "/sosvidaqr-logo.png"}
             alt="Logo"
             className="w-[150px] h-[38px]"
             crossOrigin="anonymous"

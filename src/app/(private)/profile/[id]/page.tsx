@@ -9,6 +9,7 @@ import MedicalHistoryCard from "@/components/profile/ui/medical-history-card";
 import MedicationCard from "@/components/profile/ui/medication-card";
 import ProfileCard from "@/components/profile/ui/profile-card";
 import ReferenceDoctorCard from "@/components/profile/ui/reference-doctor-card";
+import { PiKeyReturn } from "react-icons/pi";
 
 import {
   EmergencyContact,
@@ -20,6 +21,7 @@ import { Edit, PlusIcon } from "lucide-react";
 
 import React from "react";
 import QrCard from "@/components/profile/ui/qr-card";
+import Link from "next/link";
 
 export const revalidate = 10; // Para habilitar ISR
 
@@ -55,6 +57,10 @@ const Profile = async ({ params }: ProfilePageProps) => {
   return (
     <div className="container mx-auto min-w-[400px]">
       <div className="flex flex-col  items-start gap-5 py-5 px-5 w-full">
+        <Link href="/profile">
+          <PiKeyReturn size={50} color="white" />
+        </Link>
+
         <ProfileCard profile={response} />
         <div className="flex justify-between items-center flex-wrap gap-5 py-5 px-5">
           <div className="flex flex-col items-center">
@@ -82,6 +88,7 @@ const Profile = async ({ params }: ProfilePageProps) => {
               documentNumber={documentNumber}
               insuranceProvider={insuranceProvider}
               age={age}
+              logo={qrcode.company?.logoUrl}
             />
           </div>
         </div>

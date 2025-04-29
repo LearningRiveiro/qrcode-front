@@ -1,5 +1,4 @@
 import { TypeOf, literal, object, string, z } from "zod";
-
 export enum Gender {
   FEMENINO = "Femenino",
   MASCULINO = "Masculino",
@@ -89,6 +88,8 @@ export const createQrCodeSchema = object({
     (val) => Number(val),
     z.number().min(1, "Quantity must be at least 1")
   ),
+  type: z.string().optional(),
+  concept: z.string().optional(),
 });
 
 export const createProfileSchema = object({

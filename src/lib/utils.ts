@@ -21,3 +21,6 @@ export const capitalizeFirstLetterOfEachWord = (text: string) => {
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
 };
+
+export const normalizeToBoolean = (value: string) =>
+  value.trim().toLowerCase() === "true";
