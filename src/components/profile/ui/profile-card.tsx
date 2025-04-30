@@ -4,6 +4,10 @@ import { UpdateProfileType } from "@/lib/zod";
 import { Edit } from "lucide-react";
 import Image from "next/image";
 import React from "react";
+import {
+  capitalizeFirstLetter,
+  capitalizeFirstLetterOfEachWord,
+} from "../../../lib/utils";
 
 const ProfileCard = ({ profile }: { profile: UpdateProfileType }) => {
   // Validate profile properties
@@ -24,7 +28,7 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileType }) => {
     <div className="pb-3">
       <div className="flex justify-between items-center gap-5 py-2 px-5">
         <h1 className="text-xl font-bold">
-          {firstName} {lastName}
+          {capitalizeFirstLetter(firstName)} {capitalizeFirstLetter(lastName)}
         </h1>
         {profile.image && (
           <Image
@@ -81,7 +85,9 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileType }) => {
           <span className="w-48 md:w-60 font-semibold">
             Proveedor de seguro:
           </span>
-          <span className="text-gray-200 font-bold">{insuranceProvider}</span>
+          <span className="text-gray-200 font-bold">
+            {capitalizeFirstLetterOfEachWord(insuranceProvider)}
+          </span>
         </div>
 
         <div className="flex items-center text-gray-400">

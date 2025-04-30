@@ -95,15 +95,15 @@ export default function QrCard({
       {/* Tarjeta - Añadido border-radius directamente como respaldo */}
       <div
         ref={cardRef}
-        className="relative w-[325px] h-[205px] bg-white shadow-lg rounded-xl px-4 py-4"
+        className="relative w-[325px] h-[205px] bg-white shadow-lg rounded-xl px-4 py-4 "
         style={{
-          borderRadius: "16px",
+          borderRadius: "12px",
           background: `
           linear-gradient(135deg, #f5f5f5 0%, #fafafa 50%, #f0f0f0 100%),
           url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNjAwIiBvcGFjaXR5PSIwLjAzIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iIzAwMCIvPjxwYXRoIGQ9Ik0wIDBoNjB2NjBIMHoiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+")
         `,
           backgroundBlendMode: "overlay",
-          border: "1px solid rgba(209, 213, 219, 0.3)",
+          // border: "1px solid rgba(209, 213, 219, 0.3)",
           filter: "brightness(1.02)",
           backdropFilter: "blur(2px)", // Respaldo en estilo inline
         }}
@@ -139,6 +139,11 @@ export default function QrCard({
               crossOrigin="anonymous"
             />
           </div>
+        </div>
+        <div className="absolute bottom-0 left-0 right-0 flex  justify-center items-center py-1 ">
+          <p className="text-blue-800  text-xs  text-center  ">
+            SosVidaQr.com.ar
+          </p>
         </div>
       </div>
 

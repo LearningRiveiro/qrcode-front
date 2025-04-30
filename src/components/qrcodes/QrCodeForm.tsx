@@ -11,14 +11,20 @@ import { createQrCodeSchema } from "@/lib/zod";
 
 import { useRouter } from "next/navigation";
 import Button from "../button/Button";
-import { generateCode } from "@/actions/qrcode-actions";
+import { Company, generateCode, getCompanies } from "@/actions/qrcode-actions";
+import { useEffect } from "react";
 
 export const QrCodeForm = () => {
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [companies, setCompanies] = useState<Company[]>([]);
 
   const router = useRouter();
+
+  useEffect(() => {
+    getCompanies().then(setCompanies);
+  }, []);
 
   const form = useForm<z.infer<typeof createQrCodeSchema>>({
     resolver: zodResolver(createQrCodeSchema),
@@ -26,6 +32,7 @@ export const QrCodeForm = () => {
       quantity: 1,
       type: "fisico",
       concept: "",
+      companyId: "",
     },
   });
 
@@ -44,18 +51,27 @@ export const QrCodeForm = () => {
     const savedCodes = await generateCode(
       values.quantity,
       isVirtual,
-      values.concept?.toUpperCase() || ""
+      values.concept?.toUpperCase() || "",
+      values.companyId || ""
     );
 
     if (savedCodes.ok) {
       form.reset();
       setIsLoading(false);
       setMessage("Codigos generados exitosamente");
-      setTimeout(() => router.replace("/admin/qrcode/list"), 2000);
+      setTimeout(() => router.replace("/admin/qrcode"), 2000);
     } else {
       setError(savedCodes.error);
       setIsLoading(false);
     }
+
+    // console.log({
+    //   quantity: values.quantity,
+    //   isVirtual,
+    //   concept: values.concept?.toUpperCase() || "",
+    //   companyId: values.companyId,
+    // });
+    // setIsLoading(false);
   }
 
   return (
@@ -105,6 +121,28 @@ export const QrCodeForm = () => {
           {form.formState.errors.concept && (
             <p className="mt-2 text-sm text-red-600">
               {form.formState.errors.concept.message}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label className="mt-3 block text-sm font-medium">Institución</label>
+          <select
+            {...form.register("companyId")}
+            className="mt-1 block w-full p-2 border border-gray-300 bg-slate-700 text-white rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+          >
+            <option value="">Seleccione una Compañia</option>
+            {/* Asegúrate de agregar las opciones correspondientes a DocumentType */}
+            {/* Ejemplo: */}
+            {companies.map((company: Company) => (
+              <option key={company.id} value={company.id}>
+                {company.name}
+              </option>
+            ))}
+          </select>
+          {form.formState.errors.companyId && (
+            <p className="mt-2 text-sm text-red-600">
+              {form.formState.errors.companyId?.message}
             </p>
           )}
         </div>

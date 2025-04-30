@@ -10,6 +10,7 @@ import { redirect } from "next/navigation";
 import { FaUserPlus } from "react-icons/fa6";
 
 import React from "react";
+import { capitalizeFirstLetter } from "@/lib/utils";
 
 const ProfilePage = async () => {
   const response = await getUser();
@@ -73,17 +74,9 @@ const ProfilePage = async () => {
                       className="w-32 h-32 object-cover rounded-full mx-auto"
                     />
                   )}
-                  <p className="text-lg font-medium">{`${profile.firstName} ${profile.lastName}`}</p>
-                  {profile.emergencyContacts.length === 0 ? (
-                    <p className="text-sm text-white bg-green-700 hover:bg-green-500 text-bold px-2 py-1 rounded-md">
-                      Agregar contacto de emergencia
-                    </p>
-                  ) : (
-                    <p className="text-sm text-red-700 text-bold  invisible">
-                      .
-                    </p>
-                  )}
-                  {/* <p className="text-lg font-medium">{profile.lastName}</p> */}
+                  <p className="text-lg font-medium">{`${capitalizeFirstLetter(
+                    profile.firstName
+                  )} ${capitalizeFirstLetter(profile.lastName)}`}</p>
                 </div>
               </Link>
             </div>

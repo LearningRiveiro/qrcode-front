@@ -3,23 +3,41 @@ import moment from "moment";
 
 const BACK_URL = process.env.NEXT_PUBLIC_BACK_URL;
 
+export interface Company {
+  id: string;
+  name: string;
+  address: string;
+  phone: string;
+  email: string;
+  logoUrl: string;
+  imagePublicId: string;
+  createdAt: string;
+  updatedAt: string;
+  contacts: string;
+}
+
 export const generateCode = async (
   quantity: number,
   isVirtual: boolean,
-  concept: string
+  concept: string,
+  companyId: string
 ) => {
   const token = await getCookie("accessToken");
   const today = moment().format("DD/MM/YYYY");
   concept = `${concept} - ${today}`;
   try {
     const response = await fetch(
-      `${BACK_URL}/qrcode/${quantity}?isVirtual=${isVirtual}&concept=${concept}`,
+      `${BACK_URL}/qrcode/${quantity}?isVirtual=${isVirtual}`,
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Cookie: `accessToken=${token}`,
         },
+        body: JSON.stringify({
+          concept,
+          companyId,
+        }),
 
         credentials: "include",
       }
@@ -79,5 +97,24 @@ export const getDistinctGroups = async () => {
     return data;
   } catch (error) {
     return { error: error, message: "Error al generar código" };
+  }
+};
+
+export const getCompanies = async () => {
+  const token = await getCookie("accessToken");
+  try {
+    const response = await fetch(`${BACK_URL}/company`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: `accessToken=${token}`,
+      },
+      credentials: "include",
+    });
+    const companies = await response.json();
+
+    return companies;
+  } catch (error) {
+    console.log(error);
   }
 };
