@@ -101,7 +101,7 @@ const ProfileExtendedCard = ({ profile }: { profile: ExtendedProfile }) => {
       {medications.length > 0 && (
         <div className="text-sm space-y-3 p-5 border-b border-slate-700">
           <h1 className="text-xl text-center font-bold pt-3">Medicamentos</h1>
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 py-5">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 py-5 ">
             {medications &&
               medications.map((medication) => {
                 return (

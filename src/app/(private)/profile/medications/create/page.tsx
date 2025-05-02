@@ -14,7 +14,7 @@ const MedicationCreate = async ({ searchParams }: MedicationCreateProps) => {
   }
   return (
     <div className="flex flex-col min-h-[calc(100vh-64px)] min-w-screen justify-center items-center">
-      <CreateMedicationForm profileId={profileId} />;
+      <CreateMedicationForm profileId={profileId} />
     </div>
   );
 };

@@ -51,33 +51,47 @@ const ProfilePage = async () => {
           }) => (
             <div
               key={profile.id}
-              className="border border-gray-400 rounded-md hover:border-slate-200 hover:shadow-lg"
+              className="flex flex-col justify-between gap-3 items center min-w-[300px]"
             >
-              <Link
-                className="hover:text-slate-200"
-                href={`/profile/${profile.id}`}
-              >
-                <div className=" flex flex-col min-w-[300px] justify-between items-center gap-2 p-5 rounded-md">
-                  {!profile.image && (
-                    <FaUserPlus
-                      fontSize={100}
-                      className="w-32 h-32 object-cover rounded-full mx-auto text-gray-500"
-                    />
-                  )}
-                  {profile.image && (
-                    <Image
-                      width={100}
-                      height={100}
-                      src={profile.image}
-                      alt="Perfil"
-                      className="w-32 h-32 object-cover rounded-full mx-auto"
-                    />
-                  )}
-                  <p className="text-lg font-medium">{`${capitalizeFirstLetter(
-                    profile.firstName
-                  )} ${capitalizeFirstLetter(profile.lastName)}`}</p>
-                </div>
-              </Link>
+              <div className="border border-gray-400 rounded-md hover:border-slate-200 hover:shadow-lg">
+                <Link
+                  className="hover:text-slate-200"
+                  href={`/profile/${profile.id}`}
+                >
+                  <div className=" flex  flex-col min-w-[300px] justify-between items-center gap-2 p-5 rounded-md">
+                    {!profile.image && (
+                      <FaUserPlus
+                        fontSize={100}
+                        className="w-32 h-32 object-cover rounded-full mx-auto text-gray-500"
+                      />
+                    )}
+                    {profile.image && (
+                      <Image
+                        width={100}
+                        height={100}
+                        src={profile.image}
+                        alt="Perfil"
+                        className="w-32 h-32 object-cover rounded-full mx-auto"
+                      />
+                    )}
+                    <p className="text-lg font-medium">{`${capitalizeFirstLetter(
+                      profile.firstName
+                    )} ${capitalizeFirstLetter(profile.lastName)}`}</p>
+                  </div>
+                </Link>
+              </div>
+              <div className="w-full flex justify-center items-center  h-[30px]">
+                {profile.emergencyContacts.length < 1 && (
+                  <Button
+                    title="Agregar contacto de emergencia"
+                    variant="primary"
+                    size="sm"
+                    type="button"
+                    href={`/profile/emergency-contacts/create?profileId=${profile.id}`}
+                    className="text-gray-400 hover:text-blue-500 "
+                  />
+                )}
+              </div>
             </div>
           )
         )}
