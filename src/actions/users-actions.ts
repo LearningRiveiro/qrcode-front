@@ -2,7 +2,6 @@
 
 import { getCookie } from "@/lib/helpers";
 import { UpdateUserType } from "@/lib/zod";
-import { revalidatePath } from "next/cache";
 
 const BACK_URL = process.env.NEXT_PUBLIC_BACK_URL;
 
@@ -77,8 +76,6 @@ export const updateUser = async (values: UpdateUserType) => {
   if (data.error) {
     return { error: data.message };
   }
-
-  revalidatePath("/profile/");
 
   return data;
 };

@@ -1,9 +1,10 @@
+import { CreateCompanyForm } from "@/components/companies/create-company-form";
 import React from "react";
 
 const CompanyCreate = () => {
   return (
     <div>
-      <h1>Create Company</h1>
+      <CreateCompanyForm />
     </div>
   );
 };

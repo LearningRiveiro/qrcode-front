@@ -24,6 +24,12 @@ export enum BloodType {
   O_Negativo = "O_Negativo",
 }
 
+export enum PlanType {
+  ANUAL = "ANUAL",
+  BIANUAL = "BIANUAL",
+  SEMESTRAL = "SEMESTRAL",
+}
+
 export const loginSchema = object({
   email: string({ required_error: "El email es requerido" })
     .min(1, "El email es requerido")
@@ -83,6 +89,47 @@ export const resetPasswordSchema = object({
     .max(32, "La contraseña debe ser de menos de 32 caracteres"),
 });
 
+export const createPlanSchema = z.object({
+  type: z
+    .string()
+    .min(1, { message: "El tipo es obligatorio" })
+    .max(50, { message: "El tipo no debe superar los 50 caracteres" }),
+  price: z
+    .string()
+    .refine((val) => /^\d+(\.\d{1,2})?$/.test(val), {
+      message: "El precio debe ser un número con hasta 2 decimales",
+    })
+    .transform((val) => parseFloat(val)),
+  expires: z
+    .number({
+      required_error: "El campo expira es obligatorio",
+      invalid_type_error: "Expira debe ser un número entero",
+    })
+    .int()
+    .positive({ message: "Expira debe ser un número positivo" }),
+});
+
+export const updatePlanSchema = z.object({
+  type: z
+    .string()
+    .max(50, { message: "El tipo no debe superar los 50 caracteres" })
+    .optional(),
+  price: z
+    .string()
+    .refine((val) => val === undefined || /^\d+(\.\d{1,2})?$/.test(val), {
+      message: "El precio debe ser un número con hasta 2 decimales",
+    })
+    .transform((val) => (val !== undefined ? parseFloat(val) : undefined))
+    .optional(),
+  expires: z
+    .number({
+      invalid_type_error: "Expira debe ser un número entero",
+    })
+    .int()
+    .positive({ message: "Expira debe ser un número positivo" })
+    .optional(),
+});
+
 export const createQrCodeSchema = object({
   quantity: z.preprocess(
     (val) => Number(val),
@@ -133,6 +180,45 @@ export const createProfileSchema = object({
     .refine((file) => file instanceof File || file === undefined, {
       message: "Debe ser un archivo válido",
     }),
+});
+
+export const createCompanySchema = object({
+  name: string({ required_error: "El nombre es obligatorio" })
+    .min(2, "El nombre debe tener al menos 2 caracteres")
+    .max(50, "El nombre no puede tener más de 50 caracteres"),
+
+  address: string({ required_error: "El apellido es obligatorio" })
+    .min(2, "El apellido debe tener al menos 2 caracteres")
+    .max(50, "El apellido no puede tener más de 50 caracteres"),
+
+  phone: string({ required_error: "El número de teléfono es obligatorio" }),
+
+  email: string({ message: "El email es requerido" }).email(
+    "Ingrese un email válido"
+  ),
+
+  contacts: string().optional(),
+
+  file: z
+    .any()
+    .optional()
+    .refine((file) => file instanceof File || file === undefined, {
+      message: "Debe ser un archivo válido",
+    }),
+});
+
+export const updateCompanySchema = createCompanySchema.partial().extend({
+  id: z.string(),
+  logoUrl: string().optional(),
+  file: z
+    .any()
+    .optional()
+    .refine(
+      (file) => file instanceof File || file === undefined || file === null,
+      {
+        message: "Debe ser un archivo válido",
+      }
+    ),
 });
 
 export const updateProfileSchema = createProfileSchema.partial().extend({
@@ -289,11 +375,16 @@ export type ResetPasswordTypeWithOutConfirm = Omit<
   ResetPasswordType,
   "confirmPassword"
 >;
+export type CreatePlanType = TypeOf<typeof createPlanSchema>;
+export type UpdatePlanType = TypeOf<typeof updatePlanSchema>;
 
 export type CreateQrCodeType = TypeOf<typeof createQrCodeSchema>;
 
 export type CreateProfileType = TypeOf<typeof createProfileSchema>;
 export type UpdateProfileType = TypeOf<typeof updateProfileSchema>;
+
+export type CreateCompanyType = TypeOf<typeof createCompanySchema>;
+export type UpdateCompanyType = TypeOf<typeof updateCompanySchema>;
 
 export type CreateEmergencyContactType = TypeOf<
   typeof createEmergencyContactSchema
@@ -362,3 +453,21 @@ export interface Escaneo {
   id: string;
   profileId: string;
 }
+
+export type Company = {
+  id: string;
+  name: string;
+  address: string;
+  phone: string;
+  email: string;
+  contacts?: string;
+  logoUrl?: string;
+  imagePublicId?: string;
+};
+
+export type Plan = {
+  id: string;
+  type: string;
+  price: string;
+  expires: string;
+};

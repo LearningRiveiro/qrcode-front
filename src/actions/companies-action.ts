@@ -1,22 +1,103 @@
 "use server";
+import { revalidatePath } from "next/cache";
+import { getCookie } from "../lib/helpers"; // Changed to relative pathto
 
-import { getCookie } from "@/lib/helpers";
+//
 
 const BACK_URL = process.env.NEXT_PUBLIC_BACK_URL;
-console.log(`${BACK_URL}/companies`);
 
-export const fetchAllCompanies = async () => {
+export async function fetchAllCompanies() {
   const token = await getCookie("accessToken");
-  const response = await fetch(`${BACK_URL}/companies`, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-      Cookie: `accessToken=${token}`,
-    },
-  });
-  const companies = await response.json();
 
-  console.log(companies);
+  try {
+    const response = await fetch(`${BACK_URL}/companies`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: `accessToken=${token}`,
+      },
+      credentials: "include",
+    });
 
-  return "ok";
-};
+    const data = await response.json();
+
+    if (data.error) {
+      return { ok: false, error: data.message };
+    }
+    const companies = data;
+
+    return { ok: true, companies };
+  } catch (error) {
+    console.log(error);
+    return { ok: false, error: "Halgo salio mal" };
+  }
+}
+
+export async function createCompany(formData: FormData) {
+  const token = await getCookie("accessToken");
+  try {
+    const response = await fetch(`${BACK_URL}/companies`, {
+      method: "POST",
+      headers: {
+        // "Content-Type": "application/json",
+        Cookie: `accessToken=${token}`,
+      },
+      body: formData,
+      credentials: "include",
+    });
+
+    const company = await response.json();
+
+    return company;
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+export async function findCompanyById(id: string) {
+  const token = await getCookie("accessToken");
+  try {
+    const response = await fetch(`${BACK_URL}/companies/${id}`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: `accessToken=${token}`,
+      },
+      credentials: "include",
+    });
+
+    const data = await response.json();
+
+    if (data.error) {
+      return { ok: false, error: data.message };
+    }
+    const company = data;
+
+    return { ok: true, company };
+  } catch (error) {
+    console.log(error);
+    return { ok: false, error: "Halgo salio mal" };
+  }
+}
+
+export async function updateCompany(formData: FormData, id: string) {
+  const token = await getCookie("accessToken");
+  try {
+    const response = await fetch(`${BACK_URL}/companies/${id}`, {
+      method: "PATCH",
+      headers: {
+        Cookie: `accessToken=${token}`,
+      },
+      body: formData,
+      credentials: "include",
+    });
+
+    const company = await response.json();
+
+    revalidatePath("/admin/companies");
+
+    return company;
+  } catch (error) {
+    console.error(error);
+  }
+}

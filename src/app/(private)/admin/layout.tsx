@@ -3,8 +3,8 @@ import Link from "next/link";
 
 const AdminLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="flex w-screen">
-      <aside className="w-1/8 bg-slate-600 text-white p-4 h-screen ">
+    <div className="flex w-screen h-[calc(100vh-64px)]">
+      <aside className="w-[200px] bg-slate-700 text-white p-4 )">
         {/* <h2 className="text-lg font-bold">Admin Menu</h2> */}
         <ul>
           <li>
@@ -28,13 +28,18 @@ const AdminLayout = ({ children }: { children: React.ReactNode }) => {
             </Link>
           </li>
           <li>
+            <Link href="/admin/plans" className="block py-2">
+              Plans
+            </Link>
+          </li>
+          <li>
             <Link href="/admin/qrcode" className="block py-2">
               QRs
             </Link>
           </li>
         </ul>
       </aside>
-      <main className="w-7/8 p-4">{children}</main>
+      <main className="flex-1 overflow-auto p-4 ">{children}</main>
     </div>
   );
 };

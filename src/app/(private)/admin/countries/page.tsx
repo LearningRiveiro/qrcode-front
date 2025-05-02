@@ -3,7 +3,7 @@ import CountryTable from "@/components/countries/country-table";
 
 const CountriesPage = () => {
   return (
-    <div className="w- flex flex-col items-center bg-slate-300">
+    <div className="w-full flex flex-col items-center ">
       <CountryTable />
     </div>
   );

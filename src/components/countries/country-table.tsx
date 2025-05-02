@@ -76,22 +76,25 @@ const CountryTable = () => {
 
   return (
     <div className="flex flex-col items-center max-w-lg w-full md:min-width-[400px]">
-      <input
-        type="text"
-        placeholder="Search countries..."
-        value={searchTerm}
-        onChange={handleSearch}
-        className="mt-5 block w-full py-2 px-4 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm text-black mb-5 max-w-sm"
-      />
+      <h1 className="text-3xl font-bold mt-5">Países</h1>
+      <div className="flex  items-center justify-center gap-5 w-full">
+        <input
+          type="text"
+          placeholder="Search countries..."
+          value={searchTerm}
+          onChange={handleSearch}
+          className="mt-5 block w-full py-2 px-4 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm text-black mb-5 max-w-sm"
+        />
 
-      <Button
-        type="button"
-        title="Limpiar"
-        onClick={clearSearch}
-        variant="success"
-        size="md"
-        className="mt-0 mb-4 "
-      />
+        <Button
+          type="button"
+          title="Limpiar"
+          onClick={clearSearch}
+          variant="success"
+          size="md"
+          className=""
+        />
+      </div>
 
       <table className="w-full bg-slate-800 shadow-md rounded-lg overflow-auto">
         <thead className="bg-gray-600 ">

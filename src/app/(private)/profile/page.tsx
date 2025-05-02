@@ -14,13 +14,12 @@ import { capitalizeFirstLetter } from "@/lib/utils";
 
 const ProfilePage = async () => {
   const response = await getUser();
+  if (response.error) {
+    redirect("/login");
+  }
   const user = response.data;
 
   const profiles = await fetchProfiles();
-
-  if (profiles.error) {
-    redirect("/login");
-  }
 
   return (
     <div className="flex flex-col justify-start items-start gap-5 container mx-auto">

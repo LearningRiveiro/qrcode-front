@@ -10,11 +10,14 @@ import Link from "next/link";
 import Button from "../button/Button";
 import { loginAction } from "@/actions/login-action";
 import { loginSchema, LoginType } from "@/lib/zod";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
+import { useUser } from "@/context/UserContext";
 
 export const LoginForm = () => {
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+  const router = useRouter();
+  const { refreshUser } = useUser();
 
   const form = useForm<LoginType>({
     resolver: zodResolver(loginSchema),
@@ -39,8 +42,9 @@ export const LoginForm = () => {
           data.data.firstName + " " + data.data.lastName
         );
         localStorage.setItem("id", data.data.id);
-
-        redirect("/profile");
+        await refreshUser(); // si usás contexto (opcional)
+        router.refresh(); // 🔁 refresca layout/server components/navbar
+        router.push("/profile");
       }
       form.reset();
     });
