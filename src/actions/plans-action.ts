@@ -19,8 +19,6 @@ export const fetchAllPlans = async () => {
 
   const plans = await response.json();
 
-  console.log(plans);
-
   if (plans.error) {
     return { error: plans.message };
   }

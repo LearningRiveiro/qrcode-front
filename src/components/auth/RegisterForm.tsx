@@ -72,7 +72,7 @@ export const RegisterForm = () => {
           )}
         </div>
         <div>
-          <label className="mt-3 block text-sm font-medium">Nombre</label>
+          <label className="mt-3 block text-sm font-medium">Apellido</label>
           <input
             type="text"
             placeholder="Juan Perez"

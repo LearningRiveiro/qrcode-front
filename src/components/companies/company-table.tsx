@@ -120,7 +120,7 @@ const CompanyTable = ({ companies }: { companies: Company[] }) => {
                   height={32}
                   src={company.logoUrl || ""}
                   alt="Logo"
-                  className="w-[100px] h-[32px]   mx-left bg-slate-100"
+                  className=" h-[32px] w-auto mx-left bg-slate-100"
                 />
               </td>
               <td>
