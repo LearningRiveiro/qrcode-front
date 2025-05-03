@@ -16,6 +16,7 @@ import {
 } from "@/lib/zod";
 import { convertToISO } from "@/lib/helpers";
 import Image from "next/image";
+import { Eye, EyeOff } from "lucide-react";
 
 export const CreateProfileForm = () => {
   const router = useRouter();
@@ -24,6 +25,7 @@ export const CreateProfileForm = () => {
   const [message, setMessage] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [show, setShow] = useState(false);
 
   const form = useForm<CreateProfileType>({
     resolver: zodResolver(createProfileSchema),
@@ -238,12 +240,21 @@ export const CreateProfileForm = () => {
             <label className="mt-3 block text-sm font-medium">
               Password (se utiliza para proteger datos sensibles)
             </label>
-            <input
-              type="password"
-              placeholder="*******"
-              {...form.register("password")}
-              className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-            />
+            <div className="relative">
+              <input
+                type={show ? "text" : "password"}
+                placeholder="*******"
+                {...form.register("password")}
+                className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              />
+              <button
+                type="button"
+                onClick={() => setShow(!show)}
+                className="absolute top-2 right-3  text-white hover:text-gray-500 focus:outline-none"
+              >
+                {show ? <EyeOff size={20} /> : <Eye size={20} />}
+              </button>
+            </div>
             {form.formState.errors.password && (
               <p className="mt-2 text-sm text-red-600">
                 {form.formState.errors.password?.message}

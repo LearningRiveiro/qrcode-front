@@ -10,6 +10,7 @@ import Button from "../button/Button";
 //import { updateProfile } from "@/actions/profile-action";
 import { updateUserSchema, UpdateUserType } from "@/lib/zod";
 import { updateUser } from "@/actions/users-actions";
+import { Eye, EyeOff } from "lucide-react";
 
 export const EditUserForm = ({ user }: { user: UpdateUserType }) => {
   const router = useRouter();
@@ -17,6 +18,8 @@ export const EditUserForm = ({ user }: { user: UpdateUserType }) => {
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
+  const [show, setShow] = useState(false);
+  const [show1, setShow1] = useState(false);
 
   const form = useForm<UpdateUserType>({
     resolver: zodResolver(updateUserSchema),
@@ -31,6 +34,10 @@ export const EditUserForm = ({ user }: { user: UpdateUserType }) => {
   const onSubmit = async (values: UpdateUserType) => {
     setIsPending(true);
     setError(null);
+    if (!values.password) {
+      delete values.password;
+    }
+
     const response = await updateUser({
       ...values,
     });
@@ -100,12 +107,21 @@ export const EditUserForm = ({ user }: { user: UpdateUserType }) => {
 
           <div>
             <label className="mt-3 block text-sm font-medium">password</label>
-            <input
-              type="password"
-              placeholder="********"
-              {...form.register("password")}
-              className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-            />
+            <div className="relative">
+              <input
+                type={show ? "text" : "password"}
+                placeholder="********"
+                {...form.register("password")}
+                className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              />
+              <button
+                type="button"
+                onClick={() => setShow(!show)}
+                className="absolute top-2 right-3  text-white hover:text-gray-500 focus:outline-none"
+              >
+                {show ? <EyeOff size={20} /> : <Eye size={20} />}
+              </button>
+            </div>
             {form.formState.errors.password && (
               <p className="mt-2 text-sm text-red-600">
                 {form.formState.errors.password?.message}
@@ -117,12 +133,21 @@ export const EditUserForm = ({ user }: { user: UpdateUserType }) => {
             <label className="mt-3 block text-sm font-medium">
               confirma password
             </label>
-            <input
-              type="password"
-              placeholder="********"
-              {...form.register("confirmPassword")}
-              className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-            />
+            <div className="relative">
+              <input
+                type={show1 ? "text" : "password"}
+                placeholder="********"
+                {...form.register("confirmPassword")}
+                className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              />
+              <button
+                type="button"
+                onClick={() => setShow1(!show1)}
+                className="absolute top-2 right-3  text-white hover:text-gray-500 focus:outline-none"
+              >
+                {show1 ? <EyeOff size={20} /> : <Eye size={20} />}
+              </button>
+            </div>
             {form.formState.errors.confirmPassword && (
               <p className="mt-2 text-sm text-red-600">
                 {form.formState.errors.confirmPassword?.message}

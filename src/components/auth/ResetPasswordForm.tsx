@@ -9,10 +9,14 @@ import { resetPasswordSchema, ResetPasswordType } from "@/lib/zod";
 import Button from "../button/Button";
 import { resetPasswordAction } from "@/actions/reset-password-action";
 
+import { Eye, EyeOff } from "lucide-react";
+
 export const ResetPasswordForm = () => {
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+  const [show, setShow] = useState(false);
+  const [show1, setShow1] = useState(false);
 
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -63,12 +67,21 @@ export const ResetPasswordForm = () => {
       <form onSubmit={form.handleSubmit(onSubmit)} className="">
         <div>
           <label className="block text-sm font-medium">Contraseña</label>
-          <input
-            type="password"
-            placeholder="********"
-            {...form.register("password")}
-            className="mt-1 mb-5 text-slate-600 selection:mb-3 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-          />
+          <div className="relative">
+            <input
+              type={show ? "text" : "password"}
+              placeholder="********"
+              {...form.register("password")}
+              className="mt-1 mb-5 text-slate-600 selection:mb-3 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            />
+            <button
+              type="button"
+              onClick={() => setShow(!show)}
+              className="absolute top-2 right-3  text-gray-800 hover:text-gray-500 focus:outline-none"
+            >
+              {show ? <EyeOff size={20} /> : <Eye size={20} />}
+            </button>
+          </div>
           {form.formState.errors.password && (
             <p className="mt-2 text-sm text-red-600">
               {form.formState.errors.password.message}
@@ -78,12 +91,21 @@ export const ResetPasswordForm = () => {
 
         <div>
           <label className="block text-sm font-medium ">Confirmar</label>
-          <input
-            type="password"
-            placeholder="********"
-            {...form.register("confirmPassword")}
-            className="mt-1 text-slate-600 mb-3 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-          />
+          <div className="relative">
+            <input
+              type={show1 ? "text" : "password"}
+              placeholder="********"
+              {...form.register("confirmPassword")}
+              className="mt-1 text-slate-600 mb-3 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            />
+            <button
+              type="button"
+              onClick={() => setShow1(!show1)}
+              className="absolute top-2 right-3  text-gray-800 hover:text-gray-500 focus:outline-none"
+            >
+              {show1 ? <EyeOff size={20} /> : <Eye size={20} />}
+            </button>
+          </div>
           {form.formState.errors.confirmPassword && (
             <p className="mt-2 text-sm text-red-600">
               {form.formState.errors.confirmPassword.message}

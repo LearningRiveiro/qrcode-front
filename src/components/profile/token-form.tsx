@@ -1,6 +1,7 @@
 "use client";
 
 // import React, { useState, useTransition } from "react";
+import { Eye, EyeOff } from "lucide-react";
 
 export interface ExtendedProfile {
   age: number;
@@ -53,6 +54,7 @@ export const TokenForm = ({ code }: { code: string }) => {
   const [error, setError] = useState<string | null>(null);
   const [isPending, setIsPending] = useState<boolean>(false);
   const [profile, setProfile] = useState<ExtendedProfile | null>(null);
+  const [show, setShow] = useState(false);
 
   const form = useForm<ExtendedDataType>({
     resolver: zodResolver(extendedDataSchema),
@@ -84,12 +86,21 @@ export const TokenForm = ({ code }: { code: string }) => {
           <form onSubmit={form.handleSubmit(onSubmit)} className="">
             <h1 className="text-2xl font-bold text-center mb-5">Token</h1>
             <div>
-              <input
-                type="password"
-                placeholder="********"
-                {...form.register("password")}
-                className="mt-1 text-slate-600 mb-3 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-              />
+              <div className="relative">
+                <input
+                  type={show ? "text" : "password"}
+                  placeholder="********"
+                  {...form.register("password")}
+                  className="mt-1 text-slate-600 mb-3 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShow(!show)}
+                  className="absolute top-2 right-3  text-gray-800 hover:text-gray-500 focus:outline-none"
+                >
+                  {show ? <EyeOff size={20} /> : <Eye size={20} />}
+                </button>
+              </div>
               {form.formState.errors.password && (
                 <p className="mt-2 text-sm text-red-600">
                   {form.formState.errors.password.message}

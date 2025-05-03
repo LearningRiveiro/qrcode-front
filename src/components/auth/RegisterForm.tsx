@@ -10,6 +10,7 @@ import Link from "next/link";
 import { registerSchema, RegisterType } from "@/lib/zod";
 import { registerAction } from "@/actions/register-action";
 import Button from "../button/Button";
+import { Eye, EyeOff } from "lucide-react";
 
 export const RegisterForm = () => {
   const router = useRouter();
@@ -17,6 +18,8 @@ export const RegisterForm = () => {
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
+  const [show, setShow] = useState(false);
+  const [show1, setShow1] = useState(false);
 
   const form = useForm<RegisterType>({
     resolver: zodResolver(registerSchema),
@@ -103,12 +106,21 @@ export const RegisterForm = () => {
 
         <div>
           <label className="mt-3 block text-sm font-medium">Contraseña</label>
-          <input
-            type="password"
-            placeholder="********"
-            {...form.register("password")}
-            className="mt-1 text-slate-600 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-          />
+          <div className="relative">
+            <input
+              type={show ? "text" : "password"}
+              placeholder="********"
+              {...form.register("password")}
+              className="mt-1 text-slate-600 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            />
+            <button
+              type="button"
+              onClick={() => setShow(!show)}
+              className="absolute top-2 right-3  text-gray-800 hover:text-gray-500 focus:outline-none"
+            >
+              {show ? <EyeOff size={20} /> : <Eye size={20} />}
+            </button>
+          </div>
           {form.formState.errors.password && (
             <p className="mt-2 text-sm text-red-600">
               {form.formState.errors.password?.message}
@@ -120,12 +132,21 @@ export const RegisterForm = () => {
           <label className="mt-3 block text-sm font-medium">
             Confirma la contraseña
           </label>
-          <input
-            type="password"
-            placeholder="********"
-            {...form.register("confirmPassword")}
-            className="mt-1 text-slate-600 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-          />
+          <div className="relative">
+            <input
+              type={show1 ? "text" : "password"}
+              placeholder="********"
+              {...form.register("confirmPassword")}
+              className="mt-1 text-slate-600 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            />
+            <button
+              type="button"
+              onClick={() => setShow1(!show1)}
+              className="absolute top-2 right-3  text-gray-800 hover:text-gray-500 focus:outline-none"
+            >
+              {show1 ? <EyeOff size={20} /> : <Eye size={20} />}
+            </button>
+          </div>
           {form.formState.errors.confirmPassword && (
             <p className="mt-2 text-sm text-red-600">
               {form.formState.errors.confirmPassword?.message}
