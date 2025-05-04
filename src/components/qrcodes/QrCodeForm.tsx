@@ -5,26 +5,28 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
-import { createQrCodeSchema } from "@/lib/zod";
+import { createQrCodeSchema, Plan } from "@/lib/zod";
 // import { customAlphabet } from "nanoid";
 // import { generateCode } from "@/actions/qrCode-actions";
 
 import { useRouter } from "next/navigation";
 import Button from "../button/Button";
-import { Company, generateCode, getCompanies } from "@/actions/qrcode-actions";
-import { useEffect } from "react";
+import { Company, generateCode } from "@/actions/qrcode-actions";
 
-export const QrCodeForm = () => {
+export const QrCodeForm = ({
+  companies,
+  plans,
+  defaultPlan,
+}: {
+  companies: Company[];
+  plans: Plan[];
+  defaultPlan: Plan;
+}) => {
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [companies, setCompanies] = useState<Company[]>([]);
 
   const router = useRouter();
-
-  useEffect(() => {
-    getCompanies().then(setCompanies);
-  }, []);
 
   const form = useForm<z.infer<typeof createQrCodeSchema>>({
     resolver: zodResolver(createQrCodeSchema),
@@ -32,13 +34,16 @@ export const QrCodeForm = () => {
       quantity: 1,
       type: "fisico",
       concept: "",
-      companyId: "",
+      companyId: null,
+      planId: defaultPlan?.id,
     },
   });
 
   async function onSubmit(values: z.infer<typeof createQrCodeSchema>) {
     // const nanoid = customAlphabet("1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ", 10);
     // const codigo = nanoid().toUpperCase();
+
+    console.log(values);
     let isVirtual = false;
     if (values.type === "virtual") {
       isVirtual = true;
@@ -48,11 +53,16 @@ export const QrCodeForm = () => {
     //const grupo = new Date().getTime().toString();
     setIsLoading(true);
     setError(null);
+
+    const companyId =
+      values.companyId && values.companyId !== "" ? values.companyId : null;
+
     const savedCodes = await generateCode(
       values.quantity,
       isVirtual,
       values.concept?.toUpperCase() || "",
-      values.companyId || ""
+      values.planId,
+      companyId
     );
 
     if (savedCodes.ok) {
@@ -61,6 +71,7 @@ export const QrCodeForm = () => {
       setMessage("Codigos generados exitosamente");
       setTimeout(() => router.replace("/admin/qrcode"), 2000);
     } else {
+      console.log(savedCodes.error);
       setError(savedCodes.error);
       setIsLoading(false);
     }
@@ -70,6 +81,7 @@ export const QrCodeForm = () => {
     //   isVirtual,
     //   concept: values.concept?.toUpperCase() || "",
     //   companyId: values.companyId,
+    //   planId: values.planId,
     // });
     // setIsLoading(false);
   }
@@ -143,6 +155,27 @@ export const QrCodeForm = () => {
           {form.formState.errors.companyId && (
             <p className="mt-2 text-sm text-red-600">
               {form.formState.errors.companyId?.message}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label className="mt-3 block text-sm font-medium">Plan</label>
+          <select
+            {...form.register("planId")}
+            className="mt-1 block w-full p-2 border border-gray-300 bg-slate-700 text-white rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+          >
+            {/* Asegúrate de agregar las opciones correspondientes a DocumentType */}
+            {/* Ejemplo: */}
+            {plans.map((plan: Plan) => (
+              <option key={plan.id} value={plan.id}>
+                {plan.type}
+              </option>
+            ))}
+          </select>
+          {form.formState.errors.planId && (
+            <p className="mt-2 text-sm text-red-600">
+              {form.formState.errors.planId?.message}
             </p>
           )}
         </div>

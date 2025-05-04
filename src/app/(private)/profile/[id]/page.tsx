@@ -22,6 +22,8 @@ import { Edit, PlusIcon } from "lucide-react";
 import React from "react";
 import QrCard from "@/components/profile/ui/qr-card";
 import Link from "next/link";
+import { getUser } from "@/actions/users-actions";
+import { redirect } from "next/navigation";
 
 export const revalidate = 10; // Para habilitar ISR
 
@@ -31,6 +33,13 @@ interface ProfilePageProps {
 
 const Profile = async ({ params }: ProfilePageProps) => {
   const { id } = await params; // Asegúrate de extraer `id` correctamente
+
+  const url = `profile/${id}`;
+
+  const res = await getUser();
+  if (res.error) {
+    redirect("/login?url=" + url);
+  }
 
   const response = await findProfileById(id);
 
@@ -47,9 +56,15 @@ const Profile = async ({ params }: ProfilePageProps) => {
   if (response.error) {
     return (
       <div className="p-5 flex flex-col justify-center items-center gap-5 min-h-screen">
-        <h1 className="text-3xl font-bold">Error</h1>
-
-        <h3 className="text-lg font-medium">{response.message}</h3>
+        <h1 className="text-3xl font-bold">{response.error}</h1>
+        <h3>{response.message}</h3>
+        <Button
+          title="Volver a loguearte"
+          variant="primary"
+          size="full"
+          href={`/login?url=${url}`}
+          className="text-gray-400 hover:text-blue-500"
+        />
       </div>
     );
   }

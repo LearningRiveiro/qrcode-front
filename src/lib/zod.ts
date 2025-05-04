@@ -137,7 +137,8 @@ export const createQrCodeSchema = object({
   ),
   type: z.string().optional(),
   concept: z.string().optional(),
-  companyId: z.string().optional(),
+  companyId: z.string().optional().nullable(),
+  planId: z.string(),
 });
 
 export const createProfileSchema = object({

@@ -13,7 +13,7 @@ import { loginSchema, LoginType } from "@/lib/zod";
 import { useRouter } from "next/navigation";
 import { useUser } from "@/context/UserContext";
 
-export const LoginForm = () => {
+export const LoginForm = ({ returnUrl }: { returnUrl: string }) => {
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
@@ -44,7 +44,7 @@ export const LoginForm = () => {
         localStorage.setItem("id", data.data.id);
         await refreshUser(); // si usás contexto (opcional)
         router.refresh(); // 🔁 refresca layout/server components/navbar
-        router.push("/profile");
+        router.push(returnUrl);
       }
       form.reset();
     });

@@ -20,11 +20,14 @@ export const generateCode = async (
   quantity: number,
   isVirtual: boolean,
   concept: string,
-  companyId: string
+  planId: string,
+  companyId: string | null
 ) => {
   const token = await getCookie("accessToken");
   const today = moment().format("DD/MM/YYYY");
   concept = `${concept} - ${today}`;
+
+  console.log({ concept, planId, companyId });
   try {
     const response = await fetch(
       `${BACK_URL}/qrcode/${quantity}?isVirtual=${isVirtual}`,
@@ -36,6 +39,7 @@ export const generateCode = async (
         },
         body: JSON.stringify({
           concept,
+          planId,
           companyId,
         }),
 
@@ -103,7 +107,7 @@ export const getDistinctGroups = async () => {
 export const getCompanies = async () => {
   const token = await getCookie("accessToken");
   try {
-    const response = await fetch(`${BACK_URL}/company`, {
+    const response = await fetch(`${BACK_URL}/companies`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",

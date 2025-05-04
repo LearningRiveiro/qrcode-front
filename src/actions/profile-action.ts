@@ -38,8 +38,13 @@ export const findProfileById = async (id: string) => {
   }); // Removed credentials: "include"
   const data = await response.json();
 
+  console.log(data);
+
   if (data.error) {
-    return { error: data.message };
+    return {
+      error: data.message,
+      message: "El Perfil no corresponde al usuario que ingresaste",
+    };
   }
 
   return data;
