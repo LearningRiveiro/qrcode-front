@@ -25,9 +25,9 @@ export const generateCode = async (
 ) => {
   const token = await getCookie("accessToken");
   const today = moment().format("DD/MM/YYYY");
-  concept = `${concept} - ${today}`;
 
-  console.log({ concept, planId, companyId });
+  concept = concept ? `${concept} - ${today}` : "";
+
   try {
     const response = await fetch(
       `${BACK_URL}/qrcode/${quantity}?isVirtual=${isVirtual}`,
@@ -119,6 +119,6 @@ export const getCompanies = async () => {
 
     return companies;
   } catch (error) {
-    console.log(error);
+    console.error(error);
   }
 };

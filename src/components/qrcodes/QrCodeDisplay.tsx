@@ -18,6 +18,9 @@ interface QrCode {
 interface DistinctGroup {
   group: string;
   createdAt: Date;
+  company: {
+    name: string;
+  };
 }
 
 interface QrCodeDisplayProps {
@@ -88,13 +91,17 @@ const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({
         >
           <option value="">All Groups</option>
           {distinctGroups.map((group, index) => {
-            // Agregar formato de fecha
             const createdAt = moment(group.createdAt).format(
               "DD/MM/YYYY - hh:mm:ss"
             );
+            // Agregar formato de fecha
+            const texto = group.company?.name
+              ? `${group.group} - ${group.company.name} - ${createdAt}`
+              : `${group.group} - ${createdAt}`;
+
             return (
               <option key={index} value={group.group}>
-                {`${group.group} - ${createdAt}`}
+                {texto}
               </option>
             );
           })}

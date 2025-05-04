@@ -6,8 +6,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
 import { createQrCodeSchema, Plan } from "@/lib/zod";
-// import { customAlphabet } from "nanoid";
-// import { generateCode } from "@/actions/qrCode-actions";
 
 import { useRouter } from "next/navigation";
 import Button from "../button/Button";
@@ -40,17 +38,12 @@ export const QrCodeForm = ({
   });
 
   async function onSubmit(values: z.infer<typeof createQrCodeSchema>) {
-    // const nanoid = customAlphabet("1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ", 10);
-    // const codigo = nanoid().toUpperCase();
-
-    console.log(values);
     let isVirtual = false;
     if (values.type === "virtual") {
       isVirtual = true;
     }
 
     setMessage(null);
-    //const grupo = new Date().getTime().toString();
     setIsLoading(true);
     setError(null);
 
@@ -71,19 +64,10 @@ export const QrCodeForm = ({
       setMessage("Codigos generados exitosamente");
       setTimeout(() => router.replace("/admin/qrcode"), 2000);
     } else {
-      console.log(savedCodes.error);
+      console.error(savedCodes.error);
       setError(savedCodes.error);
       setIsLoading(false);
     }
-
-    // console.log({
-    //   quantity: values.quantity,
-    //   isVirtual,
-    //   concept: values.concept?.toUpperCase() || "",
-    //   companyId: values.companyId,
-    //   planId: values.planId,
-    // });
-    // setIsLoading(false);
   }
 
   return (
@@ -144,8 +128,7 @@ export const QrCodeForm = ({
             className="mt-1 block w-full p-2 border border-gray-300 bg-slate-700 text-white rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
           >
             <option value="">Seleccione una Compañia</option>
-            {/* Asegúrate de agregar las opciones correspondientes a DocumentType */}
-            {/* Ejemplo: */}
+
             {companies.map((company: Company) => (
               <option key={company.id} value={company.id}>
                 {company.name}
@@ -165,8 +148,6 @@ export const QrCodeForm = ({
             {...form.register("planId")}
             className="mt-1 block w-full p-2 border border-gray-300 bg-slate-700 text-white rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
           >
-            {/* Asegúrate de agregar las opciones correspondientes a DocumentType */}
-            {/* Ejemplo: */}
             {plans.map((plan: Plan) => (
               <option key={plan.id} value={plan.id}>
                 {plan.type}
