@@ -1,7 +1,15 @@
 import React from "react";
 import { ExtendedProfile } from "../token-form";
+import { PiKeyReturn } from "react-icons/pi";
+import Link from "next/link";
 
-const ProfileExtendedCard = ({ profile }: { profile: ExtendedProfile }) => {
+const ProfileExtendedCard = ({
+  profile,
+  code,
+}: {
+  profile: ExtendedProfile;
+  code: string;
+}) => {
   // Validate profile properties
   const {
     firstName = "N/A",
@@ -18,7 +26,10 @@ const ProfileExtendedCard = ({ profile }: { profile: ExtendedProfile }) => {
   } = profile;
 
   return (
-    <div>
+    <div className="container mx-auto min-w-[400px]">
+      <Link href={`/helpme/${code}`}>
+        <PiKeyReturn size={40} color="white" />
+      </Link>
       <div className="grid grid-cols-1  py-5 bg-gray-800 p-6 pt-4 rounded-lg shadow-lg shadow-black max-w-sm mx-auto transform hover:scale-105 transition-transform duration-300 w-full gap-2">
         <div className=" ">
           <h1 className="text-xl font-bold">

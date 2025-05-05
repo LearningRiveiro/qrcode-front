@@ -14,6 +14,7 @@ import {
 
 import Button from "../button/Button";
 import { updateReferenceDoctor } from "@/actions/reference-doctors.action";
+import { capitalizeFirstLetterOfEachWord } from "@/lib/utils";
 
 export const EditReferenceDoctorForm = ({
   doctor,
@@ -32,8 +33,8 @@ export const EditReferenceDoctorForm = ({
       id: doctor.id,
       doctorName: doctor.doctorName,
       specialty: doctor.specialty,
-      phoneNumber: doctor.phoneNumber,
-      email: doctor.email,
+      phoneNumber: doctor.phoneNumber || "",
+      email: doctor.email || "",
       profileId: doctor.profileId,
     },
   });
@@ -44,6 +45,8 @@ export const EditReferenceDoctorForm = ({
 
     const response = await updateReferenceDoctor({
       ...values,
+      doctorName: capitalizeFirstLetterOfEachWord(values.doctorName),
+      specialty: capitalizeFirstLetterOfEachWord(values.specialty),
     });
 
     if (response.error) {

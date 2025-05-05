@@ -116,11 +116,11 @@ const CompanyTable = ({ companies }: { companies: Company[] }) => {
               <td>{company.contacts}</td>
               <td className="  text-center p-2 rounded-md">
                 <Image
-                  width={100}
-                  height={32}
+                  width={120}
+                  height={40}
                   src={company.logoUrl || ""}
                   alt="Logo"
-                  className=" h-[32px] w-auto mx-left bg-slate-100"
+                  className=" h-[40px] w-auto mx-left bg-slate-100"
                 />
               </td>
               <td>

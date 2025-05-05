@@ -1,11 +1,12 @@
 "use client"; // Make this a client-side component
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import JSZip from "jszip"; // Importar la librería JSZip
 import { saveAs } from "file-saver";
-import { Download } from "lucide-react";
+import { Download, Sheet } from "lucide-react";
 import Button from "../button/Button";
 import moment from "moment";
+import { createQrExcel, getQrCodesByGroup } from "@/actions/qrcode-actions";
 
 interface QrCode {
   code: string;
@@ -13,6 +14,7 @@ interface QrCode {
   url: string | null;
   activatedAt: Date | null;
   isActive: boolean;
+  company?: { name: string };
 }
 
 interface DistinctGroup {
@@ -24,22 +26,30 @@ interface DistinctGroup {
 }
 
 interface QrCodeDisplayProps {
-  qrs: QrCode[]; // List of QR codes
   distinctGroups: DistinctGroup[]; // List of distinct groups
 }
 
 // Define the props to receive from the server-side component
-const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({
-  qrs,
-  distinctGroups,
-}) => {
+const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({ distinctGroups }) => {
   const [selectedGroup, setSelectedGroup] = useState<string | null>(null);
+  const [filteredQrs, setFilteredQrs] = useState<QrCode[]>([]);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchQrs = async () => {
+      const qrs = await getQrCodesByGroup(selectedGroup || "");
+      console.log(selectedGroup);
+      setFilteredQrs(qrs);
+    };
+    if (selectedGroup) {
+      fetchQrs();
+    }
+  }, [selectedGroup]);
 
   // Function to handle group selection change
   const handleGroupChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     setSelectedGroup(event.target.value);
   };
-
   // Función para generar y descargar el ZIP
   const handleDownloadZip = async () => {
     const zip = new JSZip();
@@ -62,17 +72,31 @@ const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({
     });
   };
 
-  // Filter QR codes based on the selected group
-  const filteredQrs = selectedGroup
-    ? qrs.filter((qr) => qr.group === selectedGroup)
-    : qrs;
+  const handleCreateExcel = async () => {
+    const response = await createQrExcel(selectedGroup!);
 
-  if (qrs.length < 1)
-    return (
-      <div className="flex flex-col min-h-[80%] justify-center p-4 items-center">
-        <h2 className="text-3xl text-center">No Hay Qrs Generados</h2>
-      </div>
-    );
+    if (response.error) {
+      setError(response.message!);
+      return;
+    }
+    // // Ya lo
+
+    const blob = await response.data!.blob();
+
+    //👉 Crear un enlace temporal y forzar la descarga
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", `${selectedGroup}.xlsx`); // Nombre del archivo
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    // Limpieza
+    window.URL.revokeObjectURL(url);
+  };
+
+  // Filter QR codes based on the selected group
 
   return (
     // <div>
@@ -108,38 +132,59 @@ const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({
         </select>
 
         {selectedGroup && filteredQrs.length > 0 && (
-          <Button
-            type="button"
-            title="Descargar ZIP"
-            onClick={handleDownloadZip}
-            variant="primary"
-            size="sm"
-          >
-            <Download size={20} />
-          </Button>
+          <div>
+            <Button
+              type="button"
+              title="Descargar ZIP"
+              onClick={handleDownloadZip}
+              variant="primary"
+              size="sm"
+            >
+              <Download size={20} />
+            </Button>
+            <Button
+              type="button"
+              title="Descargar Excel"
+              onClick={handleCreateExcel}
+              variant="primary"
+              size="sm"
+              className="ml-2"
+            >
+              <Sheet size={20} color="white" />
+            </Button>
+          </div>
         )}
       </div>
 
-      {/* Display filtered QR codes */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 w-full gap-4 p-4">
-        {filteredQrs.map((qr) => (
-          <div
-            key={qr.code}
-            className="flex flex-col items-center justify-center"
-          >
-            <Image src={qr.url!} alt={qr.code} width={180} height={180} />
+      {error && (
+        <p className=" text-center p-2 rounded border border-red-600 text-red-600">
+          {error}
+        </p>
+      )}
 
-            <div
-              className={`flex justify-center items-center w-[180px] py-2 ${
-                qr.isActive ? "text-green-500" : "text-red-500"
-              }`}
-            >
-              <div>{qr.code}</div>
-              {/* {qr.isActive && <div className="text-green-500">active</div>} */}
-            </div>
-          </div>
-        ))}
-      </div>
+      {/* Display filtered QR codes */}
+      {!error && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 w-full gap-4 p-4">
+          {filteredQrs.length > 0 &&
+            filteredQrs.map((qr) => (
+              <div
+                key={qr.code}
+                className="flex flex-col items-center justify-center"
+              >
+                <Image src={qr.url!} alt={qr.code} width={180} height={180} />
+
+                <div
+                  className={`flex justify-center items-center w-[180px] py-2 ${
+                    qr.isActive ? "text-green-500" : "text-red-500"
+                  }`}
+                >
+                  <div>{qr.code}</div>
+                  {/* {qr.isActive && <div className="text-green-500">active</div>} */}
+                </div>
+              </div>
+            ))}
+        </div>
+      )}
     </div>
   );
 };

@@ -281,14 +281,19 @@ export const createReferenceDoctorSchema = object({
     }),
 
   phoneNumber: string()
+    .transform((value) => (value === "" ? undefined : value))
     .optional()
     .refine((value) => value === undefined || value.length > 0, {
       message: "El número de teléfono no puede estar vacío",
     }),
 
   email: string()
-    .email({ message: "El correo electrónico no es válido" })
-    .optional(),
+    .transform((val) => (val?.trim() === "" ? undefined : val?.trim()))
+    .optional()
+    .refine(
+      (val) => val === undefined || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val),
+      { message: "El correo electrónico no es válido" }
+    ),
 
   profileId: string().uuid({
     message: "El ID del perfil asociado debe ser un UUID válido",
@@ -334,9 +339,9 @@ export const userSchema = object({
   email: string({ required_error: "El email es requerido" }).email(
     "Ingrese un email válido"
   ),
-  password: string({ required_error: "La contraseña es requerida" })
-    .min(6, "La contraseña debe ser de al menos 6 caracteres")
-    .max(50, "La contraseña debe ser de menos de 50 caracteres"),
+  // password: string({ required_error: "La contraseña es requerida" })
+  //   .min(6, "La contraseña debe ser de al menos 6 caracteres")
+  //   .max(50, "La contraseña debe ser de menos de 50 caracteres"),
   firstName: string({ required_error: "El nombre es requerido" })
     .min(2, "El nombre debe ser de al menos 2 caracteres")
     .max(50, "el nombre debe ser de menos de 50 caracteres"),

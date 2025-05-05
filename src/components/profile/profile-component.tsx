@@ -4,6 +4,7 @@ import { useState } from "react";
 import WhatsappButton from "../button/whatsapp-button";
 import PhoneButton from "../button/phone-button";
 import Button from "../button/Button";
+import Image from "next/image";
 
 interface Profile {
   firstName: string;
@@ -11,6 +12,7 @@ interface Profile {
   age: number;
   code: string;
   emergencyContacts: EmergencyContact[];
+  image: string;
 }
 
 interface ProfileComponentProps {
@@ -35,12 +37,23 @@ const ProfileComponent: React.FC<ProfileComponentProps> = ({ profile }) => {
       : ""
   );
 
-  const { firstName, lastName, age, emergencyContacts, code } = data || {}; // Default to empty object
+  const { firstName, lastName, age, emergencyContacts, code, image } =
+    data || {}; // Default to empty object
 
   const message = `Hola, me conecto con usted porque es contacto de emergencia de:  ${firstName} ${lastName}`;
 
   return (
-    <div className="mx-auto bg-slate-800 text-white">
+    <div className="mx-auto bg-slate-800 text-white flex flex-col items-center justify-center p-10">
+      {image && (
+        <Image
+          src={image}
+          alt="profile"
+          width={200}
+          height={200}
+          className="rounded-full"
+        />
+      )}
+
       <h1 className="text-center text-3xl font-bold py-5">{`${firstName} ${lastName}`}</h1>
       <h3 className="text-center text-2xl text-slate-300 py-5">{age} años</h3>
       <p>Por favor comunicate para avisar que está aconteciendo</p>

@@ -73,7 +73,7 @@ const Profile = async ({ params }: ProfilePageProps) => {
     <div className="container mx-auto min-w-[400px]">
       <div className="flex flex-col  items-start gap-5 py-5 px-5 w-full">
         <Link href="/profile">
-          <PiKeyReturn size={50} color="white" />
+          <PiKeyReturn size={40} color="white" />
         </Link>
 
         <ProfileCard profile={response} />

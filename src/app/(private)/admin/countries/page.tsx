@@ -1,4 +1,3 @@
-"use client";
 import CountryTable from "@/components/countries/country-table";
 
 const CountriesPage = () => {

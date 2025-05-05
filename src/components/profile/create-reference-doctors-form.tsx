@@ -14,6 +14,7 @@ import {
 
 import Button from "../button/Button";
 import { createReferenceDoctor } from "@/actions/reference-doctors.action";
+import { capitalizeFirstLetterOfEachWord } from "@/lib/utils";
 
 export const CreateReferenceDoctorForm = ({
   profileId,
@@ -43,6 +44,8 @@ export const CreateReferenceDoctorForm = ({
 
     const response = await createReferenceDoctor({
       ...values,
+      doctorName: capitalizeFirstLetterOfEachWord(values.doctorName),
+      specialty: capitalizeFirstLetterOfEachWord(values.specialty),
       profileId: profileId,
     });
 

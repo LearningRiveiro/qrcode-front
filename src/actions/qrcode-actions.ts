@@ -16,6 +16,19 @@ export interface Company {
   contacts: string;
 }
 
+interface CompanyName {
+  name: string;
+}
+
+export interface QrCode {
+  code: string;
+  group: string;
+  url: string | null;
+  activatedAt: Date | null;
+  isActive: boolean;
+  company?: CompanyName;
+}
+
 export const generateCode = async (
   quantity: number,
   isVirtual: boolean,
@@ -81,6 +94,29 @@ export const getQrCodes = async () => {
   }
 };
 
+export const getQrCodesByGroup = async (group: string) => {
+  const token = await getCookie("accessToken");
+  try {
+    const response = await fetch(`${BACK_URL}/qrcode/group/${group}`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: `accessToken=${token}`,
+      },
+      credentials: "include",
+    });
+    const data = await response.json();
+
+    if (data.error) {
+      return { error: data.message };
+    }
+
+    return data;
+  } catch (error) {
+    return { error: error, message: "Error al generar código" };
+  }
+};
+
 export const getDistinctGroups = async () => {
   const token = await getCookie("accessToken");
   try {
@@ -120,5 +156,42 @@ export const getCompanies = async () => {
     return companies;
   } catch (error) {
     console.error(error);
+  }
+};
+
+export const createQrExcel = async (groupId: string) => {
+  const token = await getCookie("accessToken");
+  try {
+    const response = await fetch(`${BACK_URL}/reports/qrexcel/${groupId}`, {
+      method: "Get",
+      headers: {
+        Cookie: `accessToken=${token}`,
+      },
+
+      credentials: "include",
+    });
+
+    // console.log("Content-Type:", response.headers.get("Content-Type"));
+    // console.log(
+    //   "Content-Disposition:",
+    //   response.headers.get("Content-Disposition")
+    // );
+
+    // ✅ NO json()
+
+    if (response.status === 400) {
+      return {
+        error: response.statusText,
+        message: "No existe el grupo indicado",
+      };
+    }
+
+    return {
+      data: response,
+      ok: true,
+    };
+  } catch (error) {
+    console.log(error);
+    return { error: error, message: "Error al generar código" };
   }
 };

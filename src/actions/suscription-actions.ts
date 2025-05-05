@@ -1,0 +1,33 @@
+import { getCookie } from "@/lib/helpers";
+
+const BACK_URL = process.env.NEXT_PUBLIC_BACK_URL;
+
+export async function fetchAllSuscriptions(take = 10, skip = 0) {
+  const token = await getCookie("accessToken");
+
+  try {
+    const response = await fetch(
+      `${BACK_URL}/suscriptions?take=${take}&skip=${skip}`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Cookie: `accessToken=${token}`,
+        },
+        credentials: "include",
+      }
+    );
+
+    const data = await response.json();
+
+    if (data.error) {
+      return { ok: false, error: data.message };
+    }
+    const suscriptions = data;
+
+    return { ok: true, suscriptions };
+  } catch (error) {
+    console.log(error);
+    return { ok: false, error: "Halgo salio mal" };
+  }
+}

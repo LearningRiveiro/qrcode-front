@@ -138,7 +138,7 @@ export const TokenForm = ({ code }: { code: string }) => {
 
       {profile && (
         <div className="mt-5">
-          <ProfileExtendedCard key={profile.id} profile={profile} />
+          <ProfileExtendedCard key={profile.id} profile={profile} code={code} />
         </div>
       )}
     </div>
