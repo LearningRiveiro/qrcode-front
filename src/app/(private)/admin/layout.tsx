@@ -14,22 +14,27 @@ const AdminLayout = ({ children }: { children: React.ReactNode }) => {
           </li>
           <li>
             <Link href="/admin/countries" className="block py-2">
-              Countries
+              Paises
             </Link>
           </li>
           <li>
             <Link href="/admin/users" className="block py-2">
-              Users
+              Usuarios
             </Link>
           </li>
           <li>
             <Link href="/admin/companies" className="block py-2">
-              Companies
+              Instituciones
+            </Link>
+          </li>
+          <li>
+            <Link href="/admin/suscriptions" className="block py-2">
+              Suscripciones
             </Link>
           </li>
           <li>
             <Link href="/admin/plans" className="block py-2">
-              Plans
+              Planes
             </Link>
           </li>
           <li>

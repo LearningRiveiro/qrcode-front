@@ -2,7 +2,7 @@ import { fetchAllSuscriptions } from "@/actions/suscription-actions";
 import React from "react";
 
 const SuscriptionsPage = async () => {
-  const response = await fetchAllSuscriptions(3, 0);
+  const response = await fetchAllSuscriptions(4, 0);
   console.log(response);
   return (
     <div className="w-full h-full flex flex-col justify-center items-center">

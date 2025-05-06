@@ -2,7 +2,7 @@ import { getCookie } from "@/lib/helpers";
 
 const BACK_URL = process.env.NEXT_PUBLIC_BACK_URL;
 
-export async function fetchAllSuscriptions(take = 10, skip = 0) {
+export async function fetchAllSuscriptions(take = 5, skip = 0) {
   const token = await getCookie("accessToken");
 
   try {
