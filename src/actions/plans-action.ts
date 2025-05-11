@@ -61,7 +61,7 @@ export const createPlan = async (data: CreatePlanType) => {
 
 export const updatePlan = async (data: UpdatePlanType, id: string) => {
   const cookie = await getCookie("accessToken");
-  console.log(data);
+
   const response = await fetch(`${BACK_URL}/suscription-plan/${id}`, {
     method: "PATCH",
     headers: {

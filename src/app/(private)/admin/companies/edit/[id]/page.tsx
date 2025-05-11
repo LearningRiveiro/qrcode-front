@@ -22,9 +22,6 @@ const CompanyEdit = async ({ params }: EditCompanyPageProps) => {
   return (
     <div>
       <EditCompanyForm company={response.company} />
-
-      {/* <h1>Edit Companies</h1>
-      {JSON.stringify(response.company)} */}
     </div>
   );
 };

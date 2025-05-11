@@ -22,13 +22,14 @@ export async function fetchAllCompanies() {
     const data = await response.json();
 
     if (data.error) {
+      console.error(data.message);
       return { ok: false, error: data.message };
     }
     const companies = data;
 
     return { ok: true, companies };
   } catch (error) {
-    console.log(error);
+    console.error(error);
     return { ok: false, error: "Halgo salio mal" };
   }
 }
@@ -75,7 +76,7 @@ export async function findCompanyById(id: string) {
 
     return { ok: true, company };
   } catch (error) {
-    console.log(error);
+    console.error(error);
     return { ok: false, error: "Halgo salio mal" };
   }
 }
@@ -94,9 +95,13 @@ export async function updateCompany(formData: FormData, id: string) {
 
     const company = await response.json();
 
-    revalidatePath("/admin/companies");
+    revalidatePath(`/admin/companies/${company.id}`);
+    revalidatePath("/admin/companies", "page");
 
-    return company;
+    return {
+      success: true,
+      company,
+    };
   } catch (error) {
     console.error(error);
   }

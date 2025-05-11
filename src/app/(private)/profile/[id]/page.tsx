@@ -70,14 +70,13 @@ const Profile = async ({ params }: ProfilePageProps) => {
   }
 
   return (
-    <div className="container mx-auto min-w-[400px]">
-      <div className="flex flex-col  items-start gap-5 py-5 px-5 w-full">
-        <Link href="/profile">
-          <PiKeyReturn size={40} color="white" />
-        </Link>
-
+    <div className="container mx-auto min-w-[400px] px-2 ">
+      <Link href="/profile">
+        <PiKeyReturn size={40} color="white" />
+      </Link>
+      <div className="flex flex-col  justify-start items-center gap-5 py-5 px-5 w-full ">
         <ProfileCard profile={response} />
-        <div className="flex justify-between items-center flex-wrap gap-5 py-5 px-5">
+        <div className="flex justify-center items-center flex-wrap gap-5 py-5 px-5">
           <div className="flex flex-col items-center">
             <Image
               src={response.qrcode.url}
@@ -112,8 +111,8 @@ const Profile = async ({ params }: ProfilePageProps) => {
       <hr />
 
       {/* Contactos de Emergencia */}
-      <div className="container mx-auto py-2">
-        <div className="flex justify-between items-center gap-5 py-5 px-5">
+      <div className="container mx-auto py-2 flex flex-col justify-start items-center gap-5  ">
+        <div className="  w-full flex justify-between items-center gap-5 py-5 px-5">
           <h1 className="text-xl font-bold">Contactos de Emergencia</h1>
           {response.emergencyContacts.length < 3 && (
             <Button
@@ -131,39 +130,15 @@ const Profile = async ({ params }: ProfilePageProps) => {
         {response.emergencyContacts.length == 0 && (
           <p>No tienes contactos de emergencia registrados</p>
         )}
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 py-5">
-          {response.emergencyContacts.map((contact: EmergencyContact) => (
-            // <div
-            //   key={contact.id}
-            //   className="bg-gray-800 p-6 rounded-lg shadow-lg shadow-black max-w-sm mx-auto transform hover:scale-105 transition-transform duration-300"
-            // >
-            //   <h3 className="text-xl font-semibold text-white mb-4">
-            //     Contacto
-            //   </h3>
+        <div className="w-full flex  justify-center items-center py-5 ">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2  py-5 ">
+            {/* <div className="w-full flex flex-wrap  justify-center items-center py-5 gap-2"> */}
+            {response.emergencyContacts.map((contact: EmergencyContact) => (
+              // <div
 
-            //   <div className="space-y-2">
-            //     <div className="flex justify-between text-sm">
-            //       <span className="w-36 font-medium text-gray-300">
-            //         Nombre:
-            //       </span>
-            //       <span className="text-gray-400">{contact.contactName}</span>
-            //     </div>
-            //     <div className="flex justify-between">
-            //       <span className="font-medium text-gray-300">Relación:</span>
-            //       <span className="text-gray-400">{contact.relationship}</span>
-            //     </div>
-            //     <div className="flex justify-between">
-            //       <span className="font-medium text-gray-300">Teléfono:</span>
-            //       <span className="text-gray-400">{contact.phoneNumber}</span>
-            //     </div>
-            //     <div className="flex justify-between">
-            //       <span className="font-medium text-gray-300">Prioridad:</span>
-            //       <span className="text-gray-400">{contact.ranking}</span>
-            //     </div>
-            //   </div>
-            // </div>
-            <EmergencyContactCard key={contact.id} contact={contact} />
-          ))}
+              <EmergencyContactCard key={contact.id} contact={contact} />
+            ))}
+          </div>
         </div>
       </div>
 

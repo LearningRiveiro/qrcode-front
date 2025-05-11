@@ -61,7 +61,7 @@ const EmergencyContactCard = ({ contact }: { contact: Contact }) => {
     <div
       key={contact.id}
       className={`bg-gray-800 p-6 rounded-lg shadow-lg shadow-black max-w-sm mx-auto transform hover:scale-105 transition-transform duration-300 ${
-        contact.primary ? "border border-green-500" : "border-gray-800"
+        contact.primary ? "border border-blue-500" : "border border-gray-200"
       } `}
     >
       <div className="flex justify-between items-center mb-5 ">

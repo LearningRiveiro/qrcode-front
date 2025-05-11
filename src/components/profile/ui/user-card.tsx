@@ -12,8 +12,8 @@ const ProfileCard = ({ user }: { user: UserType }) => {
 
   return (
     <div className="pb-3">
-      <div className="flex justify-between items-center gap-5 py-2 px-5 w-full">
-        <h1 className="text-xl font-bold">Usuario</h1>
+      <div className="flex justify-between items-center gap-5 py-2 px-5 w-full min-w-[400px]">
+        <h1 className="text-3xl font-bold">Usuario</h1>
 
         <Button
           title="Editar perfil"
@@ -27,21 +27,21 @@ const ProfileCard = ({ user }: { user: UserType }) => {
       </div>
       <div className="ml-5 text-sm space-y-3 my-5">
         <div className="flex items-center text-gray-400">
-          <span className="w-48 md:w-60 font-semibold">Nombre:</span>
+          <span className="w-32 md:w-60 font-semibold">Nombre:</span>
           <span className="text-gray-200 font-bold">
             {capitalizeFirstLetter(firstName)}
           </span>
         </div>
 
         <div className="flex items-center text-gray-400">
-          <span className="w-48 md:w-60 font-semibold">Apellido:</span>
+          <span className="w-32 md:w-60 font-semibold">Apellido:</span>
           <span className="text-gray-200 font-bold">
             {capitalizeFirstLetter(lastName)}
           </span>
         </div>
 
         <div className="flex items-center text-gray-400">
-          <span className="w-48 md:w-60 font-semibold">Email:</span>
+          <span className="w-32 md:w-60 font-semibold">Email:</span>
           <span className="text-gray-200 font-bold">{email.toLowerCase()}</span>
         </div>
       </div>

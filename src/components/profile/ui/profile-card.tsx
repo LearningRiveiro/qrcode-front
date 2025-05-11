@@ -25,22 +25,8 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileType }) => {
   } = profile;
 
   return (
-    <div className="pb-3">
-      <div className="flex justify-between items-center gap-5 py-2 px-5">
-        <h1 className="text-xl font-bold">
-          {capitalizeFirstLetter(firstName)} {capitalizeFirstLetter(lastName)}
-        </h1>
-        {profile.image && (
-          <Image
-            src={profile.image}
-            alt="profile-image"
-            width={205}
-            height={205}
-            className="mt-3 w-32 h-32 object-cover rounded-full mx-auto"
-            priority={true}
-          />
-        )}
-
+    <div className="w-full md:max-w-[600px]  p-5 border border-gray-400 rounded-md shadow-lg shadow-black">
+      <div className="w-full flex justify-end">
         <Button
           title="Editar perfil"
           variant="secondary"
@@ -51,9 +37,24 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileType }) => {
           <Edit size={20} />
         </Button>
       </div>
-      <div className="ml-5 text-sm space-y-3 my-5">
-        <div className="flex items-center text-gray-400">
-          <span className="w-48 md:w-60 font-semibold">
+      <div className="flex flex-col justify-between items-center gap-5 py-2 px-5">
+        {profile.image && (
+          <Image
+            src={profile.image}
+            alt="profile-image"
+            width={205}
+            height={205}
+            className="mt-3 w-32 h-32 object-cover rounded-full mx-auto"
+            priority={true}
+          />
+        )}
+        <h1 className="text-xl font-bold">
+          {capitalizeFirstLetter(firstName)} {capitalizeFirstLetter(lastName)}
+        </h1>
+      </div>
+      <div className=" text-sm space-y-3 my-5">
+        <div className="flex justify-between items-center text-gray-400">
+          <span className="w-32 md:w-60 font-semibold">
             Fecha de nacimiento:
           </span>
           <span className="text-gray-200 font-bold">
@@ -61,28 +62,28 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileType }) => {
               ? convertToDDMMYYYY(dateOfBirth)
               : "Fecha no disponible"}
           </span>
-          <span className="ml-10 text-gray-200 font-bold">{age} años</span>
+          <span className="ml-5 text-gray-200 font-bold">{age} años</span>
         </div>
 
         <div className="flex items-center text-gray-400">
-          <span className="w-48 md:w-60 font-semibold">Género:</span>
+          <span className="w-32 md:w-60 font-semibold">Género:</span>
           <span className="text-gray-200 font-bold">{gender}</span>
         </div>
 
         <div className="flex items-center text-gray-400">
-          <span className="w-48 md:w-60 font-semibold">Tipo de documento:</span>
+          <span className="w-32 md:w-60 font-semibold">Tipo de documento:</span>
           <span className="text-gray-200 font-bold">{documentType}</span>
         </div>
 
         <div className="flex items-center text-gray-400">
-          <span className="w-48 md:w-60 font-semibold">
+          <span className="w-32 md:w-60 font-semibold">
             Número de documento:
           </span>
           <span className="text-gray-200 font-bold">{documentNumber}</span>
         </div>
 
         <div className="flex items-center text-gray-400">
-          <span className="w-48 md:w-60 font-semibold">
+          <span className="w-32 md:w-60 font-semibold">
             Proveedor de seguro:
           </span>
           <span className="text-gray-200 font-bold">
@@ -91,12 +92,12 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileType }) => {
         </div>
 
         <div className="flex items-center text-gray-400">
-          <span className="w-48 md:w-60 font-semibold">Número de seguro:</span>
+          <span className="w-32 md:w-60 font-semibold">Número de seguro:</span>
           <span className="text-gray-200 font-bold">{insuranceNumber}</span>
         </div>
 
         <div className="flex items-center font-semibold text-gray-400">
-          <span className="w-48 md:w-60 font-semibold">Código:</span>
+          <span className="w-32 md:w-60 font-semibold">Código:</span>
           <span className="text-gray-200 font-bold">{code}</span>
         </div>
       </div>

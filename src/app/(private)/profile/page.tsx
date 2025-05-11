@@ -22,7 +22,7 @@ const ProfilePage = async () => {
   const profiles = await fetchProfiles();
 
   return (
-    <div className="flex flex-col justify-start items-start gap-5 container mx-auto">
+    <div className="flex flex-col justify-start items-center gap-5 container mx-auto mt-10 ">
       <UserCard user={user} />
 
       <h1 className="text-3xl font-bold">Perfiles</h1>
@@ -40,7 +40,7 @@ const ProfilePage = async () => {
         </div>
       )}
 
-      <div className=" flex flex-row  justify-start items-center gap-5 w-full  flex-wrap py-2 ">
+      <div className=" flex flex-row  justify-center items-center gap-5 w-full  flex-wrap py-2 ">
         {profiles.map(
           (profile: {
             id: string;

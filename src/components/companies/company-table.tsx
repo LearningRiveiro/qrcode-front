@@ -8,13 +8,19 @@ import { Company } from "@/lib/zod";
 import Image from "next/image";
 import { Edit } from "lucide-react";
 import Link from "next/link";
+import { MdClose } from "react-icons/md";
+import ContactTable from "./contact-table";
 
 const CompanyTable = ({ companies }: { companies: Company[] }) => {
-  // const [companies, setCompanies] = useState<Company[]>([]);
-
   const [searchTerm, setSearchTerm] = useState("");
   const [filteredCompanies, setFilteredCompanies] =
     useState<Company[]>(companies);
+
+  const [openCompanyId, setOpenCompanyId] = useState<string | null>(null);
+
+  const handleShow = (companyId: string) => {
+    setOpenCompanyId(openCompanyId === companyId ? null : companyId);
+  };
 
   const [currentPage, setCurrentPage] = useState(1);
   const companiesPerPage = 10;
@@ -100,41 +106,101 @@ const CompanyTable = ({ companies }: { companies: Company[] }) => {
           </tr>
         </thead>
         <tbody className=" ">
-          {currentCompanies.map((company, index) => (
-            <tr
-              key={company.id}
-              className={`${
-                index % 2 === 0 ? "bg-slate-800" : "bg-slate-700"
-              } py-2`}
-            >
-              <td className="pl-4 py-3 whitespace-nowrap w-[220px]">
-                {company.name}
-              </td>
-              <td>{company.address}</td>
-              <td>{company.phone}</td>
-              <td>{company.email}</td>
-              <td>{company.contacts}</td>
-              <td className="  text-center p-2 rounded-md">
-                <Image
-                  width={120}
-                  height={40}
-                  src={company.logoUrl || ""}
-                  alt="Logo"
-                  className=" h-[40px] w-auto mx-left bg-slate-100"
-                />
-              </td>
-              <td>
-                <Link
-                  href={`/admin/companies/edit/${company.id}`}
-                  className="text-gray-400 hover:text-blue-500"
-                >
-                  <Edit size={20} />
-                </Link>
-              </td>
-            </tr>
-          ))}
+          {currentCompanies.map((company, index) => {
+            return (
+              <tr
+                key={company.id}
+                className={`${
+                  index % 2 === 0 ? "bg-slate-800" : "bg-slate-700"
+                } py-2`}
+              >
+                <td className="pl-4 py-3 whitespace-nowrap w-[220px]">
+                  {company.name}
+                </td>
+                <td>{company.address}</td>
+                <td>{company.phone}</td>
+                <td>{company.email}</td>
+                <td>
+                  <Button
+                    title="info"
+                    variant="primary"
+                    onClick={() => handleShow(company.id)}
+                    size="sm"
+                    className="text-gray-400 hover:text-blue-500"
+                  />
+                  {openCompanyId === company.id && (
+                    <div className="  fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                      <div className="bg-slate-800 p-6 rounded-lg shadow-xl max-w-[50%]  max-h-[50%] h-full w-full flex flex-col justify-start items-center relative">
+                        <h2 className="text-xl text-center font-bold mb-4">
+                          Contactos
+                        </h2>
+
+                        {company.contacts && company.contacts.length === 0 && (
+                          <p className="text-center">No hay contactos</p>
+                        )}
+                        {/* {company.contacts &&
+                          company.contacts?.map((contact: CompanyContact) => (
+                            <div key={contact.id} className="flex gap-2 mt-2">
+                              <p>
+                                {contact.name} - {contact.email} -{" "}
+                                {contact.phone}
+                              </p>
+                            </div>
+                          ))} */}
+
+                        {company.contacts && company.contacts.length > 0 && (
+                          <ContactTable
+                            contacts={company.contacts}
+                            // companyId={company.id}
+                          />
+                        )}
+                        <div className="mt-4 flex justify-end space-x-2">
+                          {/* <button
+                            onClick={() => setOpenCompanyId(null)}
+                            className="px-4 py-2 bg-gray-300 rounded"
+                          >
+                            Cerrar
+                          </button> */}
+                          <Button
+                            // title="Volver"
+                            variant="secondary"
+                            onClick={() => setOpenCompanyId(null)}
+                            size="sm"
+                            className="text-gray-400 hover:text-blue-500 absolute top-0 right-4"
+                          >
+                            <MdClose size={20} color="white" />
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </td>
+                {/* <td>{company.contacts}</td> */}
+                <td className="  text-center p-2 rounded-md">
+                  {company.logoUrl && (
+                    <Image
+                      width={120}
+                      height={40}
+                      src={company.logoUrl}
+                      alt="Logo"
+                      className=" h-[40px] w-auto mx-left bg-slate-100"
+                    />
+                  )}
+                </td>
+                <td>
+                  <Link
+                    href={`/admin/companies/edit/${company.id}`}
+                    className="text-gray-400 hover:text-blue-500"
+                  >
+                    <Edit size={20} />
+                  </Link>
+                </td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
+
       <div className="flex justify-center mt-4">
         <Button
           type="button"

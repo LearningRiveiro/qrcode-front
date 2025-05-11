@@ -99,10 +99,6 @@ const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({ distinctGroups }) => {
   // Filter QR codes based on the selected group
 
   return (
-    // <div>
-    //   <h1>Lista de QRs</h1>
-    //   {JSON.stringify(qrs, null, 2)}
-    // </div>
     <div>
       <h1 className="text-center text-3xl mb-5 font-bold">Lista de QRs</h1>
 

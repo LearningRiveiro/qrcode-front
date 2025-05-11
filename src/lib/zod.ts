@@ -183,6 +183,12 @@ export const createProfileSchema = object({
     }),
 });
 
+export const companyContactSchema = z.object({
+  name: z.string().min(1, "El nombre es requerido"),
+  email: z.string().email("Correo inválido"),
+  phone: z.string().optional(),
+});
+
 export const createCompanySchema = object({
   name: string({ required_error: "El nombre es obligatorio" })
     .min(2, "El nombre debe tener al menos 2 caracteres")
@@ -198,7 +204,7 @@ export const createCompanySchema = object({
     "Ingrese un email válido"
   ),
 
-  contacts: string().optional(),
+  contacts: z.array(companyContactSchema).optional(),
 
   file: z
     .any()
@@ -466,7 +472,7 @@ export type Company = {
   address: string;
   phone: string;
   email: string;
-  contacts?: string;
+  contacts?: CompanyContact[];
   logoUrl?: string;
   imagePublicId?: string;
 };
@@ -476,4 +482,11 @@ export type Plan = {
   type: string;
   price: string;
   expires: string;
+};
+
+export type CompanyContact = {
+  id: string;
+  name: string;
+  email: string;
+  phone?: string;
 };

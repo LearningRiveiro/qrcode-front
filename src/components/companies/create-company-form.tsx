@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useFieldArray, useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 // Asegúrate de importar el esquema correcto
 // Importa la acción adecuada para crear el perfil
@@ -10,6 +10,8 @@ import Button from "../button/Button";
 import { createCompanySchema, CreateCompanyType } from "@/lib/zod";
 import Image from "next/image";
 import { createCompany } from "@/actions/companies-action";
+
+import { MdAddBox, MdDeleteForever } from "react-icons/md";
 
 export const CreateCompanyForm = () => {
   const router = useRouter();
@@ -19,16 +21,27 @@ export const CreateCompanyForm = () => {
   const [isPending, setIsPending] = useState(false);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
-  const form = useForm<CreateCompanyType>({
+  const {
+    register,
+    handleSubmit,
+    control,
+    setValue,
+    formState: { errors },
+  } = useForm<CreateCompanyType>({
     resolver: zodResolver(createCompanySchema),
     defaultValues: {
       name: undefined,
       address: undefined,
       phone: undefined,
       email: undefined,
-      contacts: undefined,
+      contacts: [{ name: "", email: "", phone: "" }],
       file: undefined,
     },
+  });
+
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: "contacts",
   });
 
   const onSubmit = async (values: CreateCompanyType) => {
@@ -36,12 +49,18 @@ export const CreateCompanyForm = () => {
     setError(null);
 
     const formData = new FormData();
-    formData.append("file", values.file as File);
+    if (values.file) {
+      formData.append("file", values.file as File);
+    }
+
     formData.append("name", values.name);
     formData.append("address", values.address);
     formData.append("phone", values.phone);
     formData.append("email", values.email);
-    formData.append("contacts", values.contacts || "");
+    formData.append(
+      "contacts",
+      values.contacts ? JSON.stringify(values.contacts) : ""
+    );
 
     // for (const pair of formData.entries()) {
     //   console.log(`${pair[0]}:`, pair[1]);
@@ -57,6 +76,7 @@ export const CreateCompanyForm = () => {
       setIsPending(false);
       // Redirigir o realizar otra acción después de crear el perfil
       setTimeout(() => {
+        router.refresh();
         router.replace("/admin/companies"); // Cambia la ruta según sea necesario
       }, 2000);
     }
@@ -65,22 +85,19 @@ export const CreateCompanyForm = () => {
   return (
     <div className="w-full border border-slate-700 shadow-lg rounded p-5 sm:max-w-[400px]  md:max-w-[800px] mx-auto bg-slate-800 text-white">
       <h1 className="text-2xl font-bold text-center mb-5">Crear Institución</h1>
-      <form
-        onSubmit={form.handleSubmit(onSubmit)}
-        encType="multipart/form-data"
-      >
+      <form onSubmit={handleSubmit(onSubmit)} encType="multipart/form-data">
         <div className="">
           <div>
             <label className="mt-3 block text-sm font-medium">Nombre</label>
             <input
               type="text"
               placeholder="Juan"
-              {...form.register("name")}
+              {...register("name")}
               className="mt-1  block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm bg-slate-700 text-white"
             />
-            {form.formState.errors.name && (
+            {errors.name && (
               <p className="mt-2 text-sm text-red-600">
-                {form.formState.errors.name?.message}
+                {errors.name?.message}
               </p>
             )}
           </div>
@@ -90,12 +107,12 @@ export const CreateCompanyForm = () => {
             <input
               type="text"
               placeholder="Av.Libertador 100"
-              {...form.register("address")}
+              {...register("address")}
               className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
             />
-            {form.formState.errors.address && (
+            {errors.address && (
               <p className="mt-2 text-sm text-red-600">
-                {form.formState.errors.address?.message}
+                {errors.address?.message}
               </p>
             )}
           </div>
@@ -105,12 +122,12 @@ export const CreateCompanyForm = () => {
             <input
               type="text"
               placeholder="11-x-666-6666"
-              {...form.register("phone")}
+              {...register("phone")}
               className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
             />
-            {form.formState.errors.phone && (
+            {errors.phone && (
               <p className="mt-2 text-sm text-red-600">
-                {form.formState.errors.phone?.message}
+                {errors.phone?.message}
               </p>
             )}
           </div>
@@ -120,27 +137,54 @@ export const CreateCompanyForm = () => {
             <input
               type="text"
               placeholder="ejemplo@ejemplo.com"
-              {...form.register("email")}
+              {...register("email")}
               className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
             />
-            {form.formState.errors.email && (
+            {errors.email && (
               <p className="mt-2 text-sm text-red-600">
-                {form.formState.errors.email?.message}
+                {errors.email?.message}
               </p>
             )}
           </div>
 
           <div>
-            <label className="mt-3 block text-sm font-medium">Contactos</label>
-            <input
-              type="text"
-              placeholder="Ingresar contactos separados por comas"
-              {...form.register("contacts")}
-              className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-            />
-            {form.formState.errors.contacts && (
+            <div className="flex justify-between items-end">
+              <label className="mt-3 block text-sm font-medium h-7">
+                Contactos
+              </label>
+              <button
+                type="button"
+                onClick={() => append({ name: "", email: "", phone: "" })}
+              >
+                <MdAddBox size={30} color="#1D4ED8" />
+              </button>
+            </div>
+            {fields.map((field, i) => (
+              <div key={field.id} className="flex gap-2 mt-2">
+                <input
+                  {...register(`contacts.${i}.name`)}
+                  placeholder="Nombre"
+                  className="mt-1  block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm bg-slate-700 text-white"
+                />
+                <input
+                  {...register(`contacts.${i}.email`)}
+                  placeholder="Email"
+                  className="mt-1  block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm bg-slate-700 text-white"
+                />
+                <input
+                  {...register(`contacts.${i}.phone`)}
+                  placeholder="Teléfono"
+                  className="mt-1  block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm bg-slate-700 text-white"
+                />
+                <button type="button" onClick={() => remove(i)}>
+                  <MdDeleteForever size={30} color="red" />
+                </button>
+              </div>
+            ))}
+
+            {errors.contacts && (
               <p className="mt-2 text-sm text-red-600">
-                {form.formState.errors.contacts?.message}
+                {errors.contacts?.message}
               </p>
             )}
           </div>
@@ -155,7 +199,7 @@ export const CreateCompanyForm = () => {
               onChange={(e) => {
                 const file = e.target.files?.[0];
                 if (file) {
-                  form.setValue("file", file); // Guarda el file en el formulario
+                  setValue("file", file); // Guarda el file en el formulario
                   const previewUrl = URL.createObjectURL(file);
                   setPreviewUrl(previewUrl); // Muestra la preview
                 }
@@ -171,9 +215,9 @@ export const CreateCompanyForm = () => {
                 className="mt-3 w-32 h-32 object-cover rounded-full mx-auto"
               />
             )}
-            {form.formState.errors.file && (
+            {errors.file && (
               <p className="mt-2 text-sm text-red-600">
-                {form.formState.errors.file.message as string}
+                {errors.file.message as string}
               </p>
             )}
           </div>

@@ -2,21 +2,19 @@
 
 import React, { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useForm, useFieldArray } from "react-hook-form";
 import { useRouter } from "next/navigation";
-// Asegúrate de importar el esquema correcto
-// Importa la acción adecuada para crear el perfil
 import Button from "../button/Button";
-import { updateCompanySchema, UpdateCompanyType } from "@/lib/zod";
+import { updateCompanySchema, UpdateCompanyType } from "../../lib/zod";
 import Image from "next/image";
-import { updateCompany } from "@/actions/companies-action";
+import { updateCompany } from "../../actions/companies-action";
+import { MdAddBox, MdDeleteForever } from "react-icons/md";
 
 export const EditCompanyForm = ({
   company,
 }: {
   company: UpdateCompanyType;
 }) => {
-  console.log(company);
   const router = useRouter();
 
   const [error, setError] = useState<string | null>(null);
@@ -26,7 +24,13 @@ export const EditCompanyForm = ({
     company.logoUrl || null
   );
 
-  const form = useForm<UpdateCompanyType>({
+  const {
+    register,
+    handleSubmit,
+    control,
+    setValue,
+    formState: { errors },
+  } = useForm<UpdateCompanyType>({
     resolver: zodResolver(updateCompanySchema),
     defaultValues: {
       id: company.id,
@@ -34,67 +38,99 @@ export const EditCompanyForm = ({
       address: company.address,
       phone: company.phone,
       email: company.email,
-      contacts: company.contacts,
+      contacts: company.contacts || [],
       logoUrl: company.logoUrl,
       file: null,
     },
   });
 
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: "contacts",
+  });
+
   const onSubmit = async (values: UpdateCompanyType) => {
+    // 1. Resetear estados y mostrar loading
     setIsPending(true);
     setError(null);
+    setMessage(null);
 
+    try {
+      // 2. Preparar FormData
+      const formData = createFormData(values);
+
+      // console.log("formData contents:");
+      // for (const pair of formData.entries()) {
+      //   console.log(pair[0] + ": " + pair[1]);
+      // }
+
+      // 3. Enviar datos
+      const response = await updateCompany(formData, company.id);
+
+      // 4. Manejar errores de la API
+      if (response && !response.success) {
+        throw new Error("Error al actualizar la institución");
+      }
+
+      // 5. Éxito - mostrar mensaje y redirigir
+      handleSuccess();
+    } catch (err) {
+      // 6. Manejar errores
+      handleError(err);
+    } finally {
+      // 7. Restaurar estado de carga
+      setIsPending(false);
+    }
+  };
+
+  // Funciones auxiliares:
+  const createFormData = (values: UpdateCompanyType): FormData => {
     const formData = new FormData();
 
     formData.append("name", values.name || "");
     formData.append("address", values.address || "");
     formData.append("phone", values.phone || "");
     formData.append("email", values.email || "");
-    formData.append("contacts", values.contacts || "");
+    formData.append("contacts", JSON.stringify(values.contacts || []));
+
     if (values.file) {
       formData.append("file", values.file as File);
     }
 
-    for (const pair of formData.entries()) {
-      console.log(`${pair[0]}:`, pair[1]);
-    }
-
-    const response = await updateCompany(formData, company.id);
-
-    if (response.error) {
-      setError(response.error);
-      setIsPending(false);
-    } else {
-      setMessage("Institución actualizada exitosamente");
-      setIsPending(false);
-      // Redirigir o realizar otra acción después de crear el perfil
-      setTimeout(() => {
-        router.replace(`/admin/companies`); // Cambia la ruta según sea necesario
-      }, 3000);
-    }
+    return formData;
   };
 
+  const handleSuccess = () => {
+    setMessage("Institución actualizada exitosamente");
+    setTimeout(() => {
+      router.push("/admin/companies");
+      router.refresh();
+    }, 2000);
+  };
+
+  const handleError = (error: unknown) => {
+    const errorMessage =
+      error instanceof Error ? error.message : "Ocurrió un error desconocido";
+    setError(errorMessage);
+  };
   return (
-    <div className="w-full border border-slate-700 shadow-lg rounded p-5 sm:max-w-[400px]  md:max-w-[800px] mx-auto bg-slate-800 text-white">
+    <div className="w-full border border-slate-700 shadow-lg rounded p-5 sm:max-w-[400px] md:max-w-[800px] mx-auto bg-slate-800 text-white">
       <h1 className="text-2xl font-bold text-center mb-5">
         Actualizar Institución
       </h1>
-      <form
-        onSubmit={form.handleSubmit(onSubmit)}
-        encType="multipart/form-data"
-      >
+      <form onSubmit={handleSubmit(onSubmit)} encType="multipart/form-data">
         <div className="">
           <div>
             <label className="mt-3 block text-sm font-medium">Nombre</label>
             <input
               type="text"
               placeholder="Juan"
-              {...form.register("name")}
-              className="mt-1  block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm bg-slate-700 text-white"
+              {...register("name")}
+              className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm bg-slate-700 text-white"
             />
-            {form.formState.errors.name && (
+            {errors.name && (
               <p className="mt-2 text-sm text-red-600">
-                {form.formState.errors.name?.message}
+                {errors.name?.message}
               </p>
             )}
           </div>
@@ -104,12 +140,12 @@ export const EditCompanyForm = ({
             <input
               type="text"
               placeholder="Av.Libertador 100"
-              {...form.register("address")}
+              {...register("address")}
               className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
             />
-            {form.formState.errors.address && (
+            {errors.address && (
               <p className="mt-2 text-sm text-red-600">
-                {form.formState.errors.address?.message}
+                {errors.address?.message}
               </p>
             )}
           </div>
@@ -119,42 +155,53 @@ export const EditCompanyForm = ({
             <input
               type="text"
               placeholder="11-x-666-6666"
-              {...form.register("phone")}
+              {...register("phone")}
               className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
             />
-            {form.formState.errors.phone && (
+            {errors.phone && (
               <p className="mt-2 text-sm text-red-600">
-                {form.formState.errors.phone?.message}
+                {errors.phone?.message}
               </p>
             )}
           </div>
 
           <div>
-            <label className="mt-3 block text-sm font-medium">Email</label>
-            <input
-              type="text"
-              placeholder="ejemplo@ejemplo.com"
-              {...form.register("email")}
-              className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-            />
-            {form.formState.errors.email && (
+            <div className="flex justify-between items-end">
+              <label className="mt-3 block text-sm font-medium h-7">
+                Contactos
+              </label>
+              <button
+                type="button"
+                onClick={() => append({ name: "", email: "", phone: "" })}
+              >
+                <MdAddBox size={30} color="#1D4ED8" />
+              </button>
+            </div>
+            {fields.map((field, i) => (
+              <div key={field.id} className="flex gap-2 mt-2">
+                <input
+                  {...register(`contacts.${i}.name`)}
+                  placeholder="Nombre"
+                  className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm bg-slate-700 text-white"
+                />
+                <input
+                  {...register(`contacts.${i}.email`)}
+                  placeholder="Email"
+                  className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm bg-slate-700 text-white"
+                />
+                <input
+                  {...register(`contacts.${i}.phone`)}
+                  placeholder="Teléfono"
+                  className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm bg-slate-700 text-white"
+                />
+                <button type="button" onClick={() => remove(i)}>
+                  <MdDeleteForever size={30} color="red" />
+                </button>
+              </div>
+            ))}
+            {errors.contacts && (
               <p className="mt-2 text-sm text-red-600">
-                {form.formState.errors.email?.message}
-              </p>
-            )}
-          </div>
-
-          <div>
-            <label className="mt-3 block text-sm font-medium">Contactos</label>
-            <input
-              type="text"
-              placeholder="Ingresar contactos separados por comas"
-              {...form.register("contacts")}
-              className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-            />
-            {form.formState.errors.contacts && (
-              <p className="mt-2 text-sm text-red-600">
-                {form.formState.errors.contacts?.message}
+                {errors.contacts?.message}
               </p>
             )}
           </div>
@@ -169,25 +216,25 @@ export const EditCompanyForm = ({
               onChange={(e) => {
                 const file = e.target.files?.[0];
                 if (file) {
-                  form.setValue("file", file); // Guarda el file en el formulario
+                  setValue("file", file);
                   const previewUrl = URL.createObjectURL(file);
-                  setPreviewUrl(previewUrl); // Muestra la preview
+                  setPreviewUrl(previewUrl);
                 }
               }}
               className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
             />
             {previewUrl && (
               <Image
-                width={200}
-                height={64}
+                width={100}
+                height={100}
                 src={previewUrl}
                 alt="Vista previa de la imagen"
-                className="mt-3 w-[200px] h-[64px] bg-white "
+                className="mt-3 w-32 h-32 object-cover rounded-full mx-auto"
               />
             )}
-            {form.formState.errors.file && (
+            {errors.file && (
               <p className="mt-2 text-sm text-red-600">
-                {form.formState.errors.file.message as string}
+                {errors.file.message as string}
               </p>
             )}
           </div>
@@ -210,6 +257,7 @@ export const EditCompanyForm = ({
             variant="secondary"
             size="md"
             onClick={() => router.push(`/admin/companies`)}
+            disabled={isPending}
           />
           <Button
             type="submit"
@@ -220,18 +268,6 @@ export const EditCompanyForm = ({
           />
         </div>
       </form>
-
-      {/* Enlace a otra página si es necesario */}
-      {/* Por ejemplo, si deseas permitir que los usuarios regresen al inicio o a otra sección */}
-      {/* 
-      <div className="text-center text-sm mt-3 text-slate-
-       500">
-        <Link className="hover:text-slate-
-       200" href={"/some-other-page"}>
-           Regresar
-         </Link> 
-       </div> 
-       */}
     </div>
   );
 };
