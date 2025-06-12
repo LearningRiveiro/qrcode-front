@@ -68,7 +68,7 @@ export const CreateMedicalHistoryForm = ({
   return (
     <div className="w-full border border-slate-700 shadow-lg rounded p-5 sm:max-w-[400px] mx-auto bg-slate-800 text-white">
       <h1 className="text-2xl font-bold text-center mb-5">
-        Crear Historia Clínica Básica
+        Crear Datos de Salud Básicos
       </h1>
       <form onSubmit={form.handleSubmit(onSubmit)} className="">
         <div>

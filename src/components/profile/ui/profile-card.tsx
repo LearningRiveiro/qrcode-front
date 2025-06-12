@@ -9,8 +9,17 @@ import {
   capitalizeFirstLetterOfEachWord,
 } from "../../../lib/utils";
 
-const ProfileCard = ({ profile }: { profile: UpdateProfileType }) => {
-  // Validate profile properties
+type UpdateProfileTypeExtended = UpdateProfileType & {
+  qrcode?: {
+    suscription?: {
+      endDate?: string;
+      startDate?: string;
+      status?: string;
+    };
+  };
+};
+
+const ProfileCard = ({ profile }: { profile: UpdateProfileTypeExtended }) => {
   const {
     firstName = "N/A",
     lastName = "N/A",
@@ -22,6 +31,7 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileType }) => {
     insuranceProvider = "N/A",
     insuranceNumber = "N/A",
     code = "N/A",
+    qrcode: { suscription: { status = "Desconocido", endDate = "" } = {} } = {},
   } = profile;
 
   return (
@@ -53,7 +63,7 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileType }) => {
         </h1>
       </div>
       <div className=" text-sm space-y-3 my-5">
-        <div className="flex justify-between items-center text-gray-400">
+        <div className="flex justify-left items-center text-gray-400">
           <span className="w-32 md:w-60 font-semibold">
             Fecha de nacimiento:
           </span>
@@ -100,6 +110,32 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileType }) => {
           <span className="w-32 md:w-60 font-semibold">Código:</span>
           <span className="text-gray-200 font-bold">{code}</span>
         </div>
+
+        {profile.qrcode?.suscription?.endDate && (
+          <div className="flex items-center font-semibold text-gray-400">
+            <span className="w-32 md:w-60 font-semibold">
+              Fin de suscripción:
+            </span>
+            <span className="text-gray-200 font-bold">
+              {convertToDDMMYYYY(endDate)}
+            </span>
+          </div>
+        )}
+
+        {profile.qrcode?.suscription?.status && (
+          <div className="flex items-center font-semibold text-gray-400">
+            <span className="w-32 md:w-60 font-semibold">
+              Estado de suscripción:
+            </span>
+            <span
+              className={`text-gray-200 font-bold px-5 py-2 rounded-md ${
+                status === "EXPIRED" ? "bg-red-500" : "bg-green-500"
+              }`}
+            >
+              {capitalizeFirstLetter(status)}
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );

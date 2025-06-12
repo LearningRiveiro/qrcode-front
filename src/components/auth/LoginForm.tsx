@@ -32,16 +32,17 @@ export const LoginForm = ({ returnUrl }: { returnUrl: string }) => {
 
     startTransition(async () => {
       const data = await loginAction(values);
+      console.log(data);
 
       if (data?.error) {
         setError(data.error || "An unexpected error occurred.");
       }
       if (data?.success) {
-        localStorage.setItem(
-          "user",
-          data.data.firstName + " " + data.data.lastName
-        );
-        localStorage.setItem("id", data.data.id);
+        // localStorage.setItem(
+        //   "user",
+        //   data.data.firstName + " " + data.data.lastName
+        // );
+        // localStorage.setItem("id", data.data.id);
         await refreshUser(); // si usás contexto (opcional)
         router.refresh(); // 🔁 refresca layout/server components/navbar
         router.push(returnUrl);

@@ -81,7 +81,7 @@ const ProfileExtendedCard = ({
 
       <div className="mt-10 grid grid-cols-1 py-5 bg-gray-800 p-8 pt-4 rounded-lg shadow-lg shadow-black max-w-lg mx-auto transform hover:scale-105 transition-transform duration-300 w-full gap-4">
         <h1 className="text-2xl font-bold pt-3 text-center">
-          Historia Clínica Básica
+          Datos de Salud Básicos
         </h1>
         <div className="flex flex-col text-gray-400">
           <span className="font-semibold">Alergias:</span>

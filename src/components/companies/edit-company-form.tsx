@@ -225,11 +225,11 @@ export const EditCompanyForm = ({
             />
             {previewUrl && (
               <Image
-                width={100}
-                height={100}
+                width={150}
+                height={50}
                 src={previewUrl}
                 alt="Vista previa de la imagen"
-                className="mt-3 w-32 h-32 object-cover rounded-full mx-auto"
+                className="mt-3 w-[150px] h-[50px] object-fit bg-white "
               />
             )}
             {errors.file && (

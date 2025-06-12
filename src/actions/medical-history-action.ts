@@ -87,7 +87,7 @@ export const updateMedicalHistory = async (
   }
 
   return {
-    message: "Se ha actualizado la historia clínica exitosamente",
+    message: "Se han actualizado los datos de salud básicosexitosamente",
     data,
   };
 };

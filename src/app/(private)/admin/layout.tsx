@@ -42,6 +42,11 @@ const AdminLayout = ({ children }: { children: React.ReactNode }) => {
               QRs
             </Link>
           </li>
+          <li>
+            <Link href="/admin/products" className="block py-2">
+              Products
+            </Link>
+          </li>
         </ul>
       </aside>
       <main className="flex-1 overflow-auto p-4 ">{children}</main>

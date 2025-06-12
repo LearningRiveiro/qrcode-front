@@ -179,11 +179,11 @@ const CompanyTable = ({ companies }: { companies: Company[] }) => {
                 <td className="  text-center p-2 rounded-md">
                   {company.logoUrl && (
                     <Image
-                      width={120}
-                      height={40}
+                      width={150}
+                      height={50}
                       src={company.logoUrl}
                       alt="Logo"
-                      className=" h-[40px] w-auto mx-left bg-slate-100"
+                      className=" w-[150px] h-[50px] object-fit mx-left bg-slate-100"
                     />
                   )}
                 </td>

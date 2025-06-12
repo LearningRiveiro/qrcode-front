@@ -99,7 +99,7 @@ export const CreateMedicationForm = ({ profileId }: { profileId: string }) => {
 
         <div className="hidden">
           <label className="mt-3 block text-sm font-medium">
-            Historia clínica
+            Datos de Salud
           </label>
           <input
             type="text"

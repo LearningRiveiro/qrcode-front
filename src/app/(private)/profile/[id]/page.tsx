@@ -144,15 +144,15 @@ const Profile = async ({ params }: ProfilePageProps) => {
 
       <hr />
 
-      {/* Historia Clínica Básica */}
+      {/* Datos de Salud */}
 
       <div className="container mx-auto py-2">
         <div className="flex justify-between items-center gap-5 py-5 px-5">
-          <h1 className="text-xl font-bold">Historia Clínica Básica</h1>
+          <h1 className="text-xl font-bold">Datos de Salud Básicos</h1>
 
           {!response.medicalHistory ? (
             <Button
-              title="Agregar historia clínica básica"
+              title="Agregar datos de salud básicos"
               variant="secondary"
               size="xs"
               href={`/profile/medical-history/create?profileId=${id}`}
@@ -162,7 +162,7 @@ const Profile = async ({ params }: ProfilePageProps) => {
             </Button>
           ) : (
             <Button
-              title="Editar historia clínica básica"
+              title="Editar datos de salud básicos"
               variant="secondary"
               size="xs"
               href={`/profile/medical-history/${response.medicalHistory?.id}`}
@@ -174,7 +174,7 @@ const Profile = async ({ params }: ProfilePageProps) => {
         </div>
         <div>
           {!response.medicalHistory ? (
-            <p>No tienes historia clínica básica registrada</p>
+            <p>No tienes datos de salud básicos registrados</p>
           ) : (
             <MedicalHistoryCard medicalHistory={response.medicalHistory} />
           )}

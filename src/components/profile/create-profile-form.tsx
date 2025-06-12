@@ -51,7 +51,10 @@ export const CreateProfileForm = () => {
     // values.dateOfBirth = values.dateOfBirth + "T00:00:00.000Z";
     values.dateOfBirth = await convertToISO(values.dateOfBirth);
     const formData = new FormData();
-    formData.append("file", values.file as File);
+    if (values.file) {
+      formData.append("file", values.file as File);
+    }
+
     formData.append("firstName", values.firstName);
     formData.append("lastName", values.lastName);
     formData.append("dateOfBirth", values.dateOfBirth);
