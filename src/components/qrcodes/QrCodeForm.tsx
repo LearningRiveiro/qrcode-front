@@ -173,13 +173,22 @@ export const QrCodeForm = ({
           </p>
         )}
 
-        <Button
-          type="submit"
-          title={isLoading ? "Generando..." : "Generar"}
-          variant="primary"
-          size="full"
-          disabled={isLoading}
-        />
+        <div className="flex justify-evenly items-center mt-5 gap-5">
+          <Button
+            type="button"
+            title="Cancelar"
+            variant="secondary"
+            size="full"
+            onClick={() => router.push("/admin/qrcode")}
+          />
+          <Button
+            type="submit"
+            title={isLoading ? "Generando..." : "Generar"}
+            variant="primary"
+            size="full"
+            disabled={isLoading}
+          />
+        </div>
       </form>
     </div>
   );

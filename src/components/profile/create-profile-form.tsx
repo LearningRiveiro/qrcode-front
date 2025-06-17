@@ -299,7 +299,7 @@ export const CreateProfileForm = () => {
           </div>
 
           {error && (
-            <p className="w mt-5 text-center p-2 rounded border border-red-600 text-red-600">
+            <p className=" mt-5 text-center p-2 rounded border border-red-600 text-red-600">
               {error}
             </p>
           )}

@@ -234,18 +234,18 @@ export const CreateCompanyForm = () => {
           )}
         </div>
 
-        <div className="flex justify-around items-center gap-5 mt-5">
+        <div className="flex justify-evenly items-center gap-5 mt-5">
           <Button
             title="Cancelar"
             variant="secondary"
-            size="md"
+            size="full"
             onClick={() => router.push(`/admin/companies`)}
           />
           <Button
             type="submit"
             title={isPending ? "Creando..." : "Crear"}
             variant="primary"
-            size="md"
+            size="full"
             disabled={isPending}
           />
         </div>

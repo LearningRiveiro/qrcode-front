@@ -19,6 +19,7 @@ type UpdatePlanFormProps = {
 };
 
 export const EditPlanForm = ({ planId, plan }: UpdatePlanFormProps) => {
+  console.log(planId, plan);
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -62,9 +63,10 @@ export const EditPlanForm = ({ planId, plan }: UpdatePlanFormProps) => {
           <label className="mt-3 block text-sm font-medium">Tipo</label>
           <input
             type="text"
+            disabled
             placeholder="ANUAL"
             {...form.register("type")}
-            className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm bg-slate-700 text-white sm:text-sm"
+            className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm bg-slate-700 text-white sm:text-sm disabled:bg-gray-500"
           />
           {form.formState.errors.type && (
             <p className="mt-2 text-sm text-red-600">

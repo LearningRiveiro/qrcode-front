@@ -32,5 +32,5 @@ export async function middleware(request: NextRequest) {
 
 // Solo aplica a rutas que empiezan con /admin
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: ["/admin/:path*", "/checkout/:path*"],
 };

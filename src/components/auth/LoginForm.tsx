@@ -11,13 +11,14 @@ import Button from "../button/Button";
 import { loginAction } from "@/actions/login-action";
 import { loginSchema, LoginType } from "@/lib/zod";
 import { useRouter } from "next/navigation";
-import { useUser } from "@/context/UserContext";
+
+import { useUserStore } from "@/store/user/user-store";
 
 export const LoginForm = ({ returnUrl }: { returnUrl: string }) => {
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
-  const { refreshUser } = useUser();
+  const setUser = useUserStore((state) => state.setUser);
 
   const form = useForm<LoginType>({
     resolver: zodResolver(loginSchema),
@@ -31,20 +32,25 @@ export const LoginForm = ({ returnUrl }: { returnUrl: string }) => {
     setError(null);
 
     startTransition(async () => {
-      const data = await loginAction(values);
-      console.log(data);
+      const result = await loginAction(values);
 
-      if (data?.error) {
-        setError(data.error || "An unexpected error occurred.");
+      if (result?.error) {
+        setError(result.error || "An unexpected error occurred.");
+        form.reset();
+        return;
       }
-      if (data?.success) {
-        // localStorage.setItem(
-        //   "user",
-        //   data.data.firstName + " " + data.data.lastName
-        // );
-        // localStorage.setItem("id", data.data.id);
-        await refreshUser(); // si usás contexto (opcional)
-        router.refresh(); // 🔁 refresca layout/server components/navbar
+      if (result?.success && result.data?.user) {
+        const user = {
+          id: result.data.user.id,
+          role: result.data.user.role,
+          email: result.data.user.email,
+          firstName: result.data.user.firstName,
+          lastName: result.data.user.lastName,
+        };
+
+        setUser(user); // ✅ Guardamos el usuario en Zustand (y sessionStorage si activaste persist)
+
+        router.refresh();
         router.push(returnUrl);
       }
       form.reset();

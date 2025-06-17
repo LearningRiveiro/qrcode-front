@@ -1,9 +1,14 @@
+"use client";
+
 import { Plan } from "@/lib/zod";
-import { Edit } from "lucide-react";
+import { MdDeleteOutline, MdEditSquare } from "react-icons/md";
 import Link from "next/link";
 import React from "react";
 
 const PlansTable = ({ plans }: { plans: Plan[] }) => {
+  const handleDelete = (id: string) => {
+    console.log(id);
+  };
   return (
     <div className="flex flex-col items-center  w-full sm:min-width-[400px]">
       <table className="w-full bg-slate-800 shadow-md rounded-lg overflow-auto md:min-w-[400px] max-w-lg">
@@ -19,7 +24,7 @@ const PlansTable = ({ plans }: { plans: Plan[] }) => {
               Expires
             </th>
             <th className=" py-3 text-left text-sm font-bold text-gray-100 uppercase tracking-wider">
-              Edit
+              Acciones
             </th>
           </tr>
         </thead>
@@ -36,13 +41,21 @@ const PlansTable = ({ plans }: { plans: Plan[] }) => {
               </td>
               <td>{plan.price}</td>
               <td>{plan.expires}</td>
-              <td>
+              <td className="p-4 flex gap-5 items-center h-full">
                 <Link
                   href={`/admin/plans/edit/${plan.id}`}
                   className="text-gray-400 hover:text-blue-500"
                 >
-                  <Edit size={20} />
+                  <MdEditSquare size={25} />
                 </Link>
+                <button
+                  className="text-gray-400 hover:text-red-500"
+                  //   className="bg-red-500 text-white px-2 py-1 rounded"
+                  onClick={() => handleDelete(plan.id)}
+                  title="Eliminar"
+                >
+                  <MdDeleteOutline size={25} />
+                </button>
               </td>
             </tr>
           ))}

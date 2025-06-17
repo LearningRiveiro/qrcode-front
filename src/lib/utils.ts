@@ -24,3 +24,35 @@ export const capitalizeFirstLetterOfEachWord = (text: string) => {
 
 export const normalizeToBoolean = (value: string) =>
   value.trim().toLowerCase() === "true";
+
+export const elipsisString = (phrase: string, limit: number) => {
+  if (phrase.length > limit) {
+    return phrase.slice(0, limit) + "...";
+  } else {
+    return phrase;
+  }
+};
+
+export const formatNumber = (number: number) => {
+  const str = number.toString();
+  let [integerPart, decimalPart] = str.split(".");
+
+  integerPart = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+  if (decimalPart) {
+    decimalPart = "," + decimalPart;
+  } else {
+    decimalPart = ",00";
+  }
+
+  return integerPart + (decimalPart || "");
+};
+
+export const currencyFormat = (value: number) => {
+  return new Intl.NumberFormat("es-AR", {
+    style: "currency",
+    currency: "ARS",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(value);
+};

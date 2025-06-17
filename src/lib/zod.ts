@@ -490,3 +490,37 @@ export type CompanyContact = {
   email: string;
   phone?: string;
 };
+
+export const addressSchema = z.object({
+  firstName: z.string().min(1, "El nombre es requerido"),
+  lastName: z.string().min(1, "El apellido es requerido"),
+  streetName: z.string().min(1, "La dirección es requerida"),
+  streetNumber: z.string().min(1, "El número de la dirección es requerido"),
+  floor: z.string().optional(),
+  apartment: z.string().optional(),
+  postalCode: z.string().min(1, "El código postal es requerido"),
+  cityName: z.string().min(1, "La ciudad es requerida"),
+  areaCode: z.string(),
+  phone: z.string().min(1, "El teléfono es requerido"),
+  countryId: z.string().min(1, "El país es requerido"),
+  countryName: z.string().min(1, "El país es requerido"),
+});
+
+export type AddressFormValues = z.infer<typeof addressSchema>;
+
+export const shippingAddressSchema = z.object({
+  firstName: z.string().min(1, "El nombre es requerido"),
+  lastName: z.string().min(1, "El apellido es requerido"),
+  streetName: z.string().min(1, "La dirección es requerida"),
+  streetNumber: z.string().min(1, "El número de la dirección es requerido"),
+  floor: z.string().optional(),
+  apartment: z.string().optional(),
+  postalCode: z.string().min(1, "El código postal es requerido"),
+  cityName: z.string().min(1, "La ciudad es requerida"),
+  areaCode: z.string(),
+  phone: z.string().min(1, "El teléfono es requerido"),
+  countryId: z.string().min(1, "El país es requerido"),
+  countryName: z.string().min(1, "El país es requerido"),
+});
+
+export type ShippingAddressFormValues = z.infer<typeof shippingAddressSchema>;

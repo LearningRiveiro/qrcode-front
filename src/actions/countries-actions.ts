@@ -1,6 +1,7 @@
 "use server";
 
 import { getCookie } from "@/lib/helpers";
+import { Country } from "@/lib/interfaces";
 import { revalidatePath } from "next/cache";
 
 const BACK_URL = process.env.NEXT_PUBLIC_BACK_URL;
@@ -45,4 +46,24 @@ export const toggleCountry = async (id: string) => {
   revalidatePath("/admin/countries", "page");
 
   return data;
+};
+
+// *******************************************************
+export const listCountries = async (): Promise<Country[]> => {
+  const response = await fetch(`${BACK_URL}/countries?active=true`);
+  if (!response.ok) {
+    throw new Error("Countries not found");
+  }
+  const countries = await response.json();
+  return countries;
+};
+
+export const getCountryById = async (id: string) => {
+  const response = await fetch(`${BACK_URL}/countries/${id}`);
+  if (!response.ok) {
+    throw new Error("Countries not found");
+  }
+  const country = await response.json();
+
+  return country;
 };

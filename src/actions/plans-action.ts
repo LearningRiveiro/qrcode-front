@@ -27,10 +27,12 @@ export const fetchAllPlans = async () => {
 };
 
 export const fetchPlanById = async (id: string) => {
+  const cookie = await getCookie("accessToken");
   const response = await fetch(`${BACK_URL}/suscription-plan/${id}`, {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
+      Cookie: `accessToken=${cookie}`,
     },
   });
 
