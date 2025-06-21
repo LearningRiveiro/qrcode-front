@@ -8,7 +8,6 @@ import {
   capitalizeFirstLetter,
   capitalizeFirstLetterOfEachWord,
 } from "../../../lib/utils";
-
 type UpdateProfileTypeExtended = UpdateProfileType & {
   qrcode?: {
     suscription?: {
@@ -35,8 +34,8 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileTypeExtended }) => {
   } = profile;
 
   return (
-    <div className="w-full md:max-w-[600px]  p-5 border border-gray-400 rounded-md shadow-lg shadow-black">
-      <div className="w-full flex justify-end">
+    <div className="w-full md:max-w-[600px]  p-3 border border-gray-400 rounded-md shadow-lg shadow-black">
+      <div className="w-full flex justify-end gap-5">
         <Button
           title="Editar perfil"
           variant="secondary"
@@ -135,6 +134,17 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileTypeExtended }) => {
               {capitalizeFirstLetter(status)}
             </span>
           </div>
+        )}
+        {profile.qrcode?.suscription?.status === "EXPIRED" && (
+          <Button
+            title="Renovar suscripción"
+            variant="success"
+            size="full"
+            href={`/profile/qrcode/renew?profileId=${profile.id}`}
+            className="mt-10"
+          >
+            Renovar Suscripción
+          </Button>
         )}
       </div>
     </div>

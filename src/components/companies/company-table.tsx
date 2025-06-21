@@ -185,7 +185,7 @@ const CompanyTable = ({ companies }: { companies: Company[] }) => {
                       height={50}
                       src={company.logoUrl}
                       alt="Logo"
-                      className=" w-[150px] h-[50px] object-fit mx-left bg-slate-100"
+                      className=" w-[150px] h-[50px] object-contain mx-left bg-slate-100"
                     />
                   )}
                 </td>
