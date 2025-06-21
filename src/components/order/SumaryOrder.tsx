@@ -38,19 +38,17 @@ const SumaryOrder = () => {
     }));
 
     delete orderAddress.countryName;
+
     delete shippingAddress.countryName;
 
     const resp = await createOrder({
       items: productsToOrder,
       orderAddress: orderAddress,
-      shippingAddress: shippingAddress,
+      ...(shippingAddress != null && { shippingAddress }),
     });
 
-    console.log("response en sumary", resp);
-    console.log("response.data en sumary", resp.data);
-    console.log("response.data.order en sumary", resp.data.order);
-
     if (!resp.ok) {
+      // console.log("error en sumary", resp.error);
       setErrorMessage(resp.error);
       setIsPlacingOrder(false);
       return;

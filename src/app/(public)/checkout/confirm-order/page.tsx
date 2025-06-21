@@ -4,12 +4,14 @@ import BillingAddressCard from "@/components/address/BillingAddressCard";
 import ShippingAddressCard from "@/components/address/ShippingAddressCard";
 import Button from "@/components/button/Button";
 import SumaryOrder from "@/components/order/SumaryOrder";
+import { useShippingAddressStore } from "@/store/address/shipping-address-store";
 
 import { useCartStore } from "@/store/cart-store";
 import { FaCartShopping } from "react-icons/fa6";
 
-const CartPage = () => {
+const ConfirmOrderPage = () => {
   const { cart } = useCartStore();
+  const shippingAddress = useShippingAddressStore((state) => state.address);
 
   return (
     <div className="container mx-auto flex flex-col w-full min-h-custom justify-start p-4  ">
@@ -30,7 +32,7 @@ const CartPage = () => {
             <div className="grid grid-cols-1 md:grid-cols-6 gap-20 mt-5">
               <div className="md:col-span-3 space-y-8 ">
                 <BillingAddressCard />
-                <ShippingAddressCard />
+                {shippingAddress.firstName && <ShippingAddressCard />}
               </div>
               <div className="md:col-span-3 ">
                 <SumaryOrder />
@@ -43,4 +45,4 @@ const CartPage = () => {
   );
 };
 
-export default CartPage;
+export default ConfirmOrderPage;

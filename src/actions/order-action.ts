@@ -5,7 +5,7 @@ import { getCookie } from "@/lib/helpers";
 export interface CreateOrderType {
   items: Item[];
   orderAddress: Address;
-  shippingAddress: Address;
+  shippingAddress?: Address;
 }
 
 export interface Item {
@@ -75,6 +75,7 @@ export const getOrderById = async (id: string) => {
 };
 
 export const createOrder = async (values: CreateOrderType) => {
+  console.log(values);
   const token = await getCookie("accessToken");
 
   const response = await fetch(`${process.env.NEXT_PUBLIC_BACK_URL}/orders`, {

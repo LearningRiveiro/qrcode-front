@@ -97,7 +97,7 @@ export const BillingAddressForm = ({ countries }: Props) => {
       await new Promise((resolve) => setTimeout(resolve, 1000));
 
       setSubmitSuccess(true);
-      setSubmitMessage("Tu dirección ha sido guardada correctamente.");
+      // setSubmitMessage("Tu dirección ha sido guardada correctamente.");
       reset();
     } catch (error) {
       console.error("Error al enviar el formulario:", error);

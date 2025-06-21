@@ -10,6 +10,7 @@ import {
 } from "../../../lib/utils";
 type UpdateProfileTypeExtended = UpdateProfileType & {
   qrcode?: {
+    code: string;
     suscription?: {
       endDate?: string;
       startDate?: string;
@@ -29,7 +30,6 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileTypeExtended }) => {
     documentNumber = "N/A",
     insuranceProvider = "N/A",
     insuranceNumber = "N/A",
-    code = "N/A",
     qrcode: { suscription: { status = "Desconocido", endDate = "" } = {} } = {},
   } = profile;
 
@@ -107,7 +107,11 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileTypeExtended }) => {
 
         <div className="flex items-center font-semibold text-gray-400">
           <span className="w-32 md:w-60 font-semibold">Código:</span>
-          <span className="text-gray-200 font-bold">{code}</span>
+          {profile?.qrcode?.code && (
+            <span className="text-gray-200 font-bold">
+              {profile.qrcode.code}
+            </span>
+          )}
         </div>
 
         {profile.qrcode?.suscription?.endDate && (

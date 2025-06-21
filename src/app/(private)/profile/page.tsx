@@ -20,6 +20,7 @@ const ProfilePage = async () => {
   const user = response.data;
 
   const profiles = await fetchProfiles();
+  console.log(profiles);
 
   return (
     <div className="flex flex-col justify-start items-center gap-5 container mx-auto mt-10 ">
@@ -47,6 +48,7 @@ const ProfilePage = async () => {
             firstName: string;
             lastName: string;
             image: string;
+            qrcode: { code: string; suscription: { status: string } };
             emergencyContacts: [];
           }) => (
             <div
@@ -80,15 +82,24 @@ const ProfilePage = async () => {
                   </div>
                 </Link>
               </div>
-              <div className="w-full flex justify-center items-center  h-[30px]">
+              <div className="w-full flex  flex-col justify-center items-center ">
                 {profile.emergencyContacts.length < 1 && (
                   <Button
                     title="Agregar contacto de emergencia"
                     variant="primary"
-                    size="sm"
+                    size="md"
                     type="button"
                     href={`/profile/emergency-contacts/create?profileId=${profile.id}`}
                     className="text-gray-400 hover:text-blue-500 "
+                  />
+                )}
+                {profile.qrcode.suscription.status === "EXPIRED" && (
+                  <Button
+                    title="Renovar Suscripción"
+                    variant="danger"
+                    size="md"
+                    type="button"
+                    href={`/`}
                   />
                 )}
               </div>
