@@ -20,7 +20,6 @@ interface State {
   clearCart: () => void;
   getSummaryInformation: () => {
     subTotal: number;
-    //tax: number;
     total: number;
     itemsInCart: number;
   };

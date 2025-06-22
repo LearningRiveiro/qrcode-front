@@ -29,3 +29,12 @@ export const getFeaturedProducts = async () => {
   const products: CartProduct[] = await response.json();
   return products;
 };
+
+export const getShippingProductPrice = async () => {
+  const response = await fetch(`${API_BASE_URL}/products/shipping-price/cost`);
+  if (!response.ok) {
+    throw new Error("Products not found");
+  }
+  const product = await response.json();
+  return product.price;
+};

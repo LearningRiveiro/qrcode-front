@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Button from "../button/Button";
 import { formatNumber } from "@/lib/utils";
 import { useCartStore } from "@/store/cart-store";
@@ -8,7 +8,8 @@ import MiniCart from "../cart/MiniCart";
 import { useAddressStore } from "@/store/address/address-store";
 import { useShippingAddressStore } from "@/store/address/shipping-address-store";
 import { useRouter } from "next/navigation";
-import { createOrder } from "@/actions/order-action";
+import { createOrder, CreateOrderType } from "@/actions/order-action";
+import { getShippingProductPrice } from "@/actions/product-actions";
 
 const SumaryOrder = () => {
   const cart = useCartStore((state) => state.cart);
@@ -26,6 +27,16 @@ const SumaryOrder = () => {
 
   const [isPlacingOrder, setIsPlacingOrder] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [shippingPrice, setShippingPrice] = useState(0);
+
+  useEffect(() => {
+    const hasPhysicalProducts = cart.some(
+      (product) => product.type === "PHYSICAL"
+    );
+    if (hasPhysicalProducts) {
+      getShippingProductPrice().then((price) => setShippingPrice(price));
+    }
+  }, [cart]);
 
   const router = useRouter();
 
@@ -41,11 +52,16 @@ const SumaryOrder = () => {
 
     delete shippingAddress.countryName;
 
-    const resp = await createOrder({
+    const orderPayload: CreateOrderType = {
       items: productsToOrder,
       orderAddress: orderAddress,
-      ...(shippingAddress != null && { shippingAddress }),
-    });
+    };
+
+    if (shippingAddress.firstName) {
+      orderPayload.shippingAddress = shippingAddress;
+    }
+
+    const resp = await createOrder(orderPayload);
 
     if (!resp.ok) {
       // console.log("error en sumary", resp.error);
@@ -73,15 +89,15 @@ const SumaryOrder = () => {
           <span>Subtotal:</span>
           <span>${formatNumber(subTotal)}</span>
         </div>
-        {/* <div className="flex justify-between">
-          <span>Iva 21%:</span>
-          <span>${formatNumber(tax)}</span>
-        </div> */}
+        <div className="flex justify-between">
+          <span>Gastos de envio:</span>
+          <span>${formatNumber(shippingPrice)}</span>
+        </div>
       </div>
       <div className="border-t pt-4">
         <div className="flex justify-between items-center text-xl font-semibold">
           <span>Total:</span>
-          <span>${formatNumber(total)}</span>
+          <span>${formatNumber(total + shippingPrice)}</span>
         </div>
       </div>
       <div className="flex flex-wrap justify-evenly items center gap-4 mt-10">

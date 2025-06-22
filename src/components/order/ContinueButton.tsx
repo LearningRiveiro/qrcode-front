@@ -16,22 +16,12 @@ interface Props {
 }
 
 const ContinueButton = ({ orderId }: Props) => {
-  console.log(orderId);
-  //   useEffect(() => {
-  //     initMercadoPago(process.env.NEXT_PUBLIC_MERCADOPAGO_PUBLIC_KEY!, {
-  //       locale: "es-AR",
-  //     });
-  //   }, []);
-
   const [isLoading, setisLoading] = useState(false);
-  //   const [preferenceId, setPreferenceId] = useState<string | null>(null);
 
   const handleBuy = async () => {
-    console.log("****** handleBuy ******");
     setisLoading(true);
     const url = await createPreference(orderId);
 
-    console.log("continueButton", url);
     setisLoading(false);
 
     redirect(url);

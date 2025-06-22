@@ -35,7 +35,7 @@ const MiniCart = () => {
               {elipsisString(item.name, 50)}
             </h2>
             <p className="text-gray-400">
-              ${item.quantity} x ${formatNumber(item.price)}
+              {item.quantity} x ${formatNumber(item.price)}
             </p>
           </div>
           <div className="flex items-center h-10 ">

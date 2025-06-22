@@ -18,8 +18,6 @@ const OrderDetailPage = async ({ params }: Props) => {
 
   const { order } = await getOrderById(id);
 
-  console.log(order);
-
   if (!order) {
     return <div>No se encontro la orden</div>;
   }

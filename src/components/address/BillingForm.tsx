@@ -90,12 +90,6 @@ export const BillingAddressForm = ({ countries }: Props) => {
     setSubmitMessage("");
 
     try {
-      // Aquí iría la lógica para enviar los datos a tu API
-      console.log("Datos del formulario:", data);
-
-      // Simular una petición
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-
       setSubmitSuccess(true);
       // setSubmitMessage("Tu dirección ha sido guardada correctamente.");
       reset();

@@ -90,8 +90,8 @@ const Navbar = () => {
 
   return (
     <nav className="h-16 px-10 py-2 bg-gray-900 flex items-center justify-between">
-      <Link href="/" className="">
-        Home
+      <Link href="/" className="text-bold text-lg">
+        HelpMe
       </Link>
       <ul className="flex items-center justify-end gap-10">
         <li>
@@ -111,7 +111,7 @@ const Navbar = () => {
             Login
           </Link>
         )}
-        {user && <LogoutButton />}
+        {isMounted && user && <LogoutButton />}
         <li>
           <Link href="/cart" className="relative">
             <FaCartShopping />
@@ -122,7 +122,14 @@ const Navbar = () => {
             )}
           </Link>
         </li>
-        <li>{user && <span>Hola, {user.firstName}</span>}</li>
+        {/* <li>{user && <span>{user.firstName}</span>}</li> */}
+        {isMounted && user && (
+          <li>
+            <Link href={`/user/${user?.id}`} className="relative">
+              <span>{user.firstName}</span>
+            </Link>
+          </li>
+        )}
       </ul>
     </nav>
   );

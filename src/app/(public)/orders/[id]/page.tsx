@@ -134,26 +134,26 @@ const OrderDetailPage = async ({ params }: Props) => {
                   </h2>
                   <div className="mb-5 ">
                     <p>
-                      {order.shippingAddress?.firstName}
+                      {order.shippingAddress?.firstName}{" "}
                       {order.shippingAddress?.lastName}
                     </p>
                     <p>
-                      {order.shippingAddress?.streetName}
-                      {order.shippingAddress?.streetNumber}
-                      {order.shippingAddress?.floor}
-                      {order.shippingAddress?.apartment}
+                      {order.shippingAddress?.streetName}{" "}
+                      {order.shippingAddress?.streetNumber}{" "}
+                      {order.shippingAddress?.floor}{" "}
+                      {order.shippingAddress?.apartment}{" "}
                     </p>
 
                     <p>CP: {order.shippingAddress?.postalCode} </p>
                     <p>
-                      {order.shippingAddress?.cityName}
-                      {order.shippingAddress?.country.name}
+                      {order.shippingAddress?.cityName}{" "}
+                      {order.shippingAddress?.country.name}{" "}
                     </p>
                     <p>
                       Tel:{" "}
                       <span className="font-bold ml-2">
-                        {order.shippingAddress?.areaCode}
-                        {order.shippingAddress?.phone}
+                        {order.shippingAddress?.areaCode}{" "}
+                        {order.shippingAddress?.phone}{" "}
                       </span>
                     </p>
                   </div>
