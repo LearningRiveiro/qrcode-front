@@ -52,11 +52,11 @@ const ProductsInCart = () => {
           />
           <div className="flex items-center h-10 ">
             <Button
-              variant="transparent"
+              variant="secondary"
               size="md"
               title="Eliminar"
               onClick={() => removeProduct(item)}
-              className="text-2xl"
+              className="text-2xl bg-transparent hover:text-red-500"
             >
               x
             </Button>
