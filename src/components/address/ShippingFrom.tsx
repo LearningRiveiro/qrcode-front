@@ -20,7 +20,7 @@ interface Props {
 export const ShippingAddressForm = ({ countries }: Props) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState<boolean | null>(null);
-  const [submitMessage, setSubmitMessage] = useState("");
+  const [submitMessage, setSubmitMessage] = useState<string | null>(null);
 
   const address = useShippingAddressStore((state) => state.address);
 
@@ -85,17 +85,13 @@ export const ShippingAddressForm = ({ countries }: Props) => {
     });
     setIsSubmitting(true);
     setSubmitSuccess(null);
-    setSubmitMessage("");
+    setSubmitMessage(null);
 
     try {
       // Aquí iría la lógica para enviar los datos a tu API
-      console.log("Datos del formulario:", data);
-
-      // Simular una petición
-      await new Promise((resolve) => setTimeout(resolve, 1000));
 
       setSubmitSuccess(true);
-      setSubmitMessage("Tu dirección ha sido guardada correctamente.");
+      //setSubmitMessage("Tu dirección ha sido guardada correctamente.");
       reset();
     } catch (error) {
       console.error("Error al enviar el formulario:", error);
@@ -363,15 +359,15 @@ export const ShippingAddressForm = ({ countries }: Props) => {
 
         <div className="mt-8 pt-5 border-t border-gray-700 flex justify-end space-x-3">
           <Button
-            title="Cancelar"
+            title="Volver"
             type="button"
             disabled={isSubmitting}
             variant="secondary"
-            href="/cart"
+            onClick={() => router.back()}
           />
 
           <Button
-            title={isSubmitting ? "Guardando..." : "Guardar dirección"}
+            title={isSubmitting ? "Continuando..." : "Continuar"}
             type="submit"
             disabled={isSubmitting}
             variant="primary"

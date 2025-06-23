@@ -50,17 +50,22 @@ export interface Product {
 }
 
 export const getOrderById = async (id: string) => {
+  const token = await getCookie("accessToken");
   const response = await fetch(
     `${process.env.NEXT_PUBLIC_BACK_URL}/orders/${id}`,
     {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
+        Cookie: `accessToken=${token}`,
       },
+      credentials: "include",
     }
   );
 
   const data = await response.json();
+
+  console.log(data);
 
   if (data.error) {
     return {

@@ -18,12 +18,12 @@ const SumaryOrder = () => {
   const orderAddress = useAddressStore((state) => state.address);
   const shippingAddress = useShippingAddressStore((state) => state.address);
 
-  const clearShippingAddress = useShippingAddressStore(
-    (state) => state.clearAddress
-  );
+  // const clearShippingAddress = useShippingAddressStore(
+  //   (state) => state.clearAddress
+  // );
 
-  const clearOrderAddress = useAddressStore((state) => state.clearAddress);
-  const { clearCart } = useCartStore();
+  // const clearOrderAddress = useAddressStore((state) => state.clearAddress);
+  // const { clearCart } = useCartStore();
 
   const [isPlacingOrder, setIsPlacingOrder] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -69,11 +69,13 @@ const SumaryOrder = () => {
       setIsPlacingOrder(false);
       return;
     }
-
-    clearCart();
-    clearShippingAddress();
-    clearOrderAddress();
     router.replace("/orders/" + resp.data.order?.id);
+
+    // startTransition(() => {
+    //   clearCart();
+    //   clearShippingAddress();
+    //   clearOrderAddress();
+    // });
   };
 
   return (
@@ -90,7 +92,7 @@ const SumaryOrder = () => {
           <span>${formatNumber(subTotal)}</span>
         </div>
         <div className="flex justify-between">
-          <span>Gastos de envio:</span>
+          <span>Gastos de envío:</span>
           <span>${formatNumber(shippingPrice)}</span>
         </div>
       </div>
@@ -101,7 +103,18 @@ const SumaryOrder = () => {
         </div>
       </div>
       <div className="flex flex-wrap justify-evenly items center gap-4 mt-10">
-        <Button href="/" title="Cancelar" variant="danger" size="md" />
+        <Button
+          title="Volver"
+          type="button"
+          variant="secondary"
+          onClick={() => router.back()}
+        />
+        <Button
+          onClick={() => router.push("/cart")}
+          title="Cancelar"
+          variant="danger"
+          size="md"
+        />
         <Button
           onClick={handlePlaceOrder}
           title={isPlacingOrder ? "Confirmando Orden ..." : "Confirmar Orden "}

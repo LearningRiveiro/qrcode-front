@@ -20,7 +20,9 @@ interface Props {
 export const BillingAddressForm = ({ countries }: Props) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState<boolean | null>(null);
-  const [submitMessage, setSubmitMessage] = useState("");
+  const [submitMessage, setSubmitMessage] = useState<string | null>(null);
+
+  const address = useAddressStore((state) => state.address);
 
   const setAddress = useAddressStore((state) => state.setAddress);
   const cart = useCartStore((state) => state.cart);
@@ -36,18 +38,18 @@ export const BillingAddressForm = ({ countries }: Props) => {
   } = useForm<AddressFormValues>({
     resolver: zodResolver(addressSchema),
     defaultValues: {
-      firstName: "",
-      lastName: "",
-      streetName: "",
-      streetNumber: "",
-      floor: "",
-      apartment: "",
-      postalCode: "",
-      cityName: "",
-      countryId: "",
-      countryName: "",
-      phone: "",
-      areaCode: "",
+      firstName: address.firstName || "",
+      lastName: address.lastName || "",
+      streetName: address.streetName || "",
+      streetNumber: address.streetNumber || "",
+      floor: address.floor || "",
+      apartment: address.apartment || "",
+      postalCode: address.postalCode || "",
+      cityName: address.cityName || "",
+      countryId: address.countryId || "",
+      countryName: address.countryName || "",
+      areaCode: address.areaCode || "",
+      phone: address.phone || "",
     },
   });
 
@@ -87,7 +89,7 @@ export const BillingAddressForm = ({ countries }: Props) => {
     });
     setIsSubmitting(true);
     setSubmitSuccess(null);
-    setSubmitMessage("");
+    setSubmitMessage(null);
 
     try {
       setSubmitSuccess(true);
@@ -367,7 +369,7 @@ export const BillingAddressForm = ({ countries }: Props) => {
             type="button"
             disabled={isSubmitting}
             variant="secondary"
-            href="/cart"
+            onClick={() => router.back()}
           />
 
           <Button

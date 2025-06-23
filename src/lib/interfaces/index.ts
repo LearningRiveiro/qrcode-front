@@ -24,7 +24,7 @@ export interface OrdersAddress {
   postalCode: string;
   cityName: string;
   countryId: string;
-  // countryName: string;
+  countryName: string;
   areaCode: string;
   phone: string;
 }
@@ -56,6 +56,7 @@ export interface BillingAddress {
   apartment?: string;
   postalCode: string; // Prisma: @map("zip_code")
   cityName: string; // Prisma: @map("city_name")
+  countryName: string;
   countryId: string;
   areaCode: string; // Prisma: @map("area_code")
   phone: number;
@@ -67,4 +68,34 @@ export interface Country {
   name: string;
   phoneCode: string;
   active: boolean;
+}
+
+export interface Order {
+  id: string;
+  userId: string;
+  profileId: null;
+  status: string;
+  total: number;
+  shippingCost: number;
+  createdAt: Date;
+  updatedAt: Date;
+  itemsInOrder: number;
+  subTotal: number;
+  orderItems: OrderItem[];
+  orderAddress: BillingAddress;
+  shippingAddress: Address;
+  payment: null;
+}
+
+export interface Country {
+  code: string;
+  name: string;
+  phoneCode: string;
+}
+
+export interface OrderItem {
+  id: string;
+  quantity: number;
+  price: number;
+  product: Product;
 }

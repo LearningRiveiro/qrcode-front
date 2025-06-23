@@ -13,7 +13,7 @@ const BillingAddressCard = () => {
           {billingAddress.firstName} {billingAddress.lastName}
         </p>
         <p>
-          {billingAddress.streetName},{billingAddress.streetNumber}{" "}
+          {billingAddress.streetName} {billingAddress.streetNumber}{" "}
           {billingAddress.floor} {billingAddress.apartment}
         </p>
         <p>CP: {billingAddress.postalCode}</p>

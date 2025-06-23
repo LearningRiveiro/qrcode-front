@@ -1,4 +1,4 @@
-import { listCountries } from "@/actions/country-actions";
+import { listCountries } from "@/actions/countries-actions";
 import { BillingAddressForm } from "@/components/address/BillingForm";
 
 const BillingAddressPage = async () => {

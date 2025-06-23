@@ -15,7 +15,7 @@ const ShippingAddressCard = () => {
           {shippingAddress.firstName} {shippingAddress.lastName}
         </p>
         <p>
-          {shippingAddress.streetName},{shippingAddress.streetNumber}{" "}
+          {shippingAddress.streetName} {shippingAddress.streetNumber}{" "}
           {shippingAddress.floor} {shippingAddress.apartment}
         </p>
         <p>CP: {shippingAddress.postalCode}</p>
