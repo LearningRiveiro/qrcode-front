@@ -102,25 +102,29 @@ const SumaryOrder = () => {
           <span>${formatNumber(total + shippingPrice)}</span>
         </div>
       </div>
-      <div className="flex flex-wrap justify-evenly items center gap-4 mt-10">
+
+      <div className="flex flex-col lg:flex-row flex-wrap lg:justify-evenly items-center  mt-5 w-full">
         <Button
           title="Volver"
           type="button"
           variant="secondary"
           onClick={() => router.back()}
+          className="w-full lg:w-auto"
         />
         <Button
           onClick={() => router.push("/cart")}
           title="Cancelar"
           variant="danger"
           size="md"
+          className="w-full lg:w-auto"
         />
         <Button
           onClick={handlePlaceOrder}
-          title={isPlacingOrder ? "Confirmando Orden ..." : "Confirmar Orden "}
+          title={isPlacingOrder ? "Confirmando Orden ..." : "Confirmar Orden"}
           variant="primary"
           size="md"
           disabled={isPlacingOrder}
+          className="w-full lg:w-auto"
         />
       </div>
 

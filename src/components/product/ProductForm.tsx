@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import Image from "next/image";
 
 // Enum para tipos de producto
 enum ProductType {
@@ -417,9 +418,11 @@ export default function ProductForm() {
                   Vista previa:
                 </p>
                 <div className="relative w-48 h-48 bg-gray-700 rounded-lg overflow-hidden">
-                  <img
+                  <Image
                     src={imagePreview}
                     alt="Vista previa"
+                    width={48}
+                    height={48}
                     className="w-full h-full object-cover"
                   />
                   <button

@@ -22,8 +22,6 @@ const CompanyTable = ({ companies }: { companies: Company[] }) => {
     setOpenCompanyId(openCompanyId === companyId ? null : companyId);
   };
 
-  console.log("ITEMS_PER_PAGE", process.env.NEXT_PUBLIC_ITEMS_PER_PAGE);
-
   const [currentPage, setCurrentPage] = useState(1);
   const companiesPerPage = Number(process.env.NEXT_PUBLIC_ITEMS_PER_PAGE) || 10;
 

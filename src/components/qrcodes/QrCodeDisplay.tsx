@@ -38,7 +38,7 @@ const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({ distinctGroups }) => {
   useEffect(() => {
     const fetchQrs = async () => {
       const qrs = await getQrCodesByGroup(selectedGroup || "");
-      console.log(selectedGroup);
+
       setFilteredQrs(qrs);
     };
     if (selectedGroup) {

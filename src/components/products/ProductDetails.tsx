@@ -45,7 +45,10 @@ const ProductDetails = ({ product }: ProductDetailsPageProps) => {
       <Button size="sm" title="Agregar al carrito" onClick={handleClick} />
 
       <p className="text-sm mt-2">
-        <Link href="/cart" className="text-gray-600 hover:underline">
+        <Link
+          href="/cart"
+          className="text-gray-300 hover:underline cursor-pointer"
+        >
           Ver carrito
         </Link>
       </p>

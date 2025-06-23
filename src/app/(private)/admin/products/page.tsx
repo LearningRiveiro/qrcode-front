@@ -1,12 +1,11 @@
 import { getAllProducts } from "@/actions/product-actions";
 import Button from "@/components/button/Button";
-import AdminProductsTable from "@/components/prduct/AdminProductTable";
+import AdminProductsTable from "@/components/product/AdminProductTable";
 import { Product } from "@/lib/interfaces";
 import React from "react";
 
 const Productspage = async () => {
   const products: Product[] = await getAllProducts();
-  console.log(products);
 
   return (
     <div>
