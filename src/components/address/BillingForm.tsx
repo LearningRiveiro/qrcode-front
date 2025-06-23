@@ -89,7 +89,7 @@ export const BillingAddressForm = ({ countries }: Props) => {
     });
     setIsSubmitting(true);
     setSubmitSuccess(null);
-    setSubmitMessage(null);
+    // setSubmitMessage(null);
 
     try {
       setSubmitSuccess(true);
@@ -118,7 +118,7 @@ export const BillingAddressForm = ({ countries }: Props) => {
         {/* <p className="text-sm text-gray-400">Ingresa los datos del comprador</p> */}
       </div>
 
-      {submitSuccess !== null && (
+      {submitSuccess !== null && submitMessage !== null && (
         <div
           className={`px-6 py-3 ${
             submitSuccess

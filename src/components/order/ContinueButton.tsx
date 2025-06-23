@@ -36,7 +36,7 @@ const ContinueButton = ({ orderId }: Props) => {
         className="w-full"
         disabled={isLoading}
       >
-        {isLoading ? "Continuando" : "Continuar"}
+        {isLoading ? "Pagando..." : "Pagar"}
       </Button>
 
       {/* {buttonUrl && (

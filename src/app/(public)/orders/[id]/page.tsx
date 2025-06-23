@@ -347,8 +347,7 @@ const OrderDetailPage = () => {
               <p>
                 Tel:{" "}
                 <span className="font-bold ml-2">
-                  {order.orderAddress.areaCode}
-                  {order.orderAddress.phone}
+                  {order.orderAddress.areaCode} {order.orderAddress.phone}
                 </span>
               </p>
             </div>
