@@ -33,7 +33,12 @@ const FeaturedList = async () => {
 
   return (
     <div className="">
-      <div className="flex flex-wrap gap-5">
+      {/* <div className="flex flex-col lg:flex-row lg:flex-wrap gap-5">
+        {products.map((product) => (
+          <ProductCard key={product.id} product={product} />
+        ))}
+      </div> */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {products.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
