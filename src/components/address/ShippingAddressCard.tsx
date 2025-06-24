@@ -5,9 +5,11 @@ const ShippingAddressCard = () => {
   const shippingAddress = useShippingAddressStore((state) => state.address);
   return (
     <div className="bg-gray-800 text-white rounded-lg ">
-      <h1 className="text-center text-xl font-bold p-2">
-        Dirección de entrega
-      </h1>
+      <div className="bg-green-700 rounded-t-lg">
+        <h1 className="text-center text-xl font-bold p-2">
+          Dirección de entrega
+        </h1>
+      </div>
       <hr className="border-gray-700" />
 
       <div className="flex flex-col items-left justify-center w-full h-full  gap-2 p-5 ">
@@ -21,6 +23,7 @@ const ShippingAddressCard = () => {
         <p>CP: {shippingAddress.postalCode}</p>
         <p>{shippingAddress.cityName}</p>
         <p>{shippingAddress.countryName}</p>
+        <p>Tel: {shippingAddress.phone}</p>
       </div>
     </div>
   );

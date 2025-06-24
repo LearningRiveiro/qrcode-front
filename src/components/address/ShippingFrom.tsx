@@ -104,8 +104,8 @@ export const ShippingAddressForm = ({ countries }: Props) => {
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto bg-gray-900 rounded-lg shadow-xl overflow-hidden border border-gray-800 my-2">
-      <div className="px-6 py-4 bg-gray-800 border-b border-gray-700">
+    <div className="w-full max-w-2xl mx-auto bg-gray-900 rounded-lg shadow-xl overflow-hidden border border-gray-800 my-5">
+      <div className="px-6 py-4 bg-green-700 border-b border-gray-700">
         <h2 className="text-xl  text-center font-semibold text-gray-100">
           Información para el envío
         </h2>

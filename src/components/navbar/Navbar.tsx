@@ -125,7 +125,7 @@ const Navbar = () => {
         {/* <li>{user && <span>{user.firstName}</span>}</li> */}
         {isMounted && user && (
           <li>
-            <Link href={`/user/${user?.id}`} className="relative">
+            <Link href={`/user/orders`} className="relative">
               <span>{user.firstName}</span>
             </Link>
           </li>

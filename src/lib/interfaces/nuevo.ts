@@ -12,7 +12,7 @@ export interface Order {
   orderItems: OrderItem[];
   orderAddress: Address;
   shippingAddress: Address;
-  payment: null;
+  payment: Payment;
 }
 
 export interface Address {
@@ -56,4 +56,13 @@ export interface Product {
   isDeleted: boolean;
   isOnSale: boolean;
   discount: number;
+}
+
+export interface Payment {
+  status: string;
+  paymentMethod?: string | null;
+  transactionAmount: number;
+  preferenceId: string;
+  createdAt: Date;
+  paymentUrl?: string | null;
 }

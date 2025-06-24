@@ -18,6 +18,11 @@ const SumaryOrder = () => {
   const orderAddress = useAddressStore((state) => state.address);
   const shippingAddress = useShippingAddressStore((state) => state.address);
 
+  console.log("subtotal", subTotal);
+  console.log("total", total);
+  console.log("itemsInCart", itemsInCart);
+  console.log("cart", cart);
+
   // const clearShippingAddress = useShippingAddressStore(
   //   (state) => state.clearAddress
   // );

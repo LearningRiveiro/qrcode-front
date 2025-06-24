@@ -116,9 +116,29 @@ export const createPreference = async (orderId: string) => {
     );
     const data = await response.json();
 
-    const { url } = data;
-    return url;
+    return data;
   } catch (error) {
     console.log(error);
   }
+};
+
+export const getUserOrders = async () => {
+  const token = await getCookie("accessToken");
+
+  const response = await fetch(`${process.env.NEXT_PUBLIC_BACK_URL}/orders`, {
+    // Cambiar a /orders/user
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      Cookie: `accessToken=${token}`,
+    },
+    credentials: "include",
+  });
+
+  const data = await response.json();
+
+  if (data.error) {
+    return { error: data.message };
+  }
+  return { ok: true, data };
 };

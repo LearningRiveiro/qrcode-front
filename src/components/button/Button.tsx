@@ -18,6 +18,9 @@ interface ButtonProps {
   children?: ReactNode;
   className?: string;
   style?: CSSProperties;
+  target?: string; // Optional for links
+  rel?: string; // Optional for links
+  // Additional props can be added as needed
 }
 
 const variantClasses = {
@@ -40,6 +43,8 @@ const sizeClasses = {
 const Button: React.FC<ButtonProps> = ({
   title,
   href,
+  target, // Optional for links
+  rel, // Optional for links
   variant = "primary",
   size = "md",
   type = "button", // Default to "button"
@@ -58,7 +63,7 @@ const Button: React.FC<ButtonProps> = ({
 
   if (href) {
     return (
-      <Link href={href}>
+      <Link href={href} target={target} rel={rel}>
         <button
           className={`${baseClasses} ${variantClass} ${sizeClass} ${disabledClass} ${className}`}
           style={style}
