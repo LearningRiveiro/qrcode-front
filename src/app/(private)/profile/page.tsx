@@ -2,7 +2,7 @@ import { fetchProfiles } from "@/actions/profile-action";
 import { getUser } from "@/actions/users-actions";
 
 import Button from "@/components/button/Button";
-import UserCard from "@/components/profile/ui/user-card";
+//import UserCard from "@/components/profile/ui/user-card";
 import Image from "next/image";
 
 import Link from "next/link";
@@ -17,14 +17,14 @@ const ProfilePage = async () => {
   if (response.error) {
     redirect("/login");
   }
-  const user = response.data;
+  //const user = response.data;
 
   const profiles = await fetchProfiles();
   console.log(profiles);
 
   return (
-    <div className="flex flex-col justify-center items-center gap-5   bg-gray-800 ">
-      <UserCard user={user} />
+    <div className="flex flex-col justify-center items-center gap-5   bg-gray-800 w-full h-full p-5">
+      {/* <UserCard user={user} /> */}
 
       <h1 className="text-3xl font-bold">Perfiles</h1>
 
@@ -41,7 +41,7 @@ const ProfilePage = async () => {
         </div>
       )}
 
-      <div className=" flex flex-row  justify-center items-center gap-5 w-full h-full bg-gray-800  flex-wrap py-2 ">
+      <div className=" flex flex-row  justify-center items-start mt-20 gap-5 w-full h-full bg-gray-800  flex-wrap py-2 ">
         {profiles.map(
           (profile: {
             id: string;
@@ -86,11 +86,10 @@ const ProfilePage = async () => {
                 {profile.emergencyContacts.length < 1 && (
                   <Button
                     title="Agregar contacto de emergencia"
-                    variant="primary"
-                    size="md"
+                    variant="success"
+                    size="sm"
                     type="button"
                     href={`/profile/emergency-contacts/create?profileId=${profile.id}`}
-                    className="text-gray-400 hover:text-blue-500 "
                   />
                 )}
                 {profile.qrcode.suscription.status === "EXPIRED" && (
