@@ -3,7 +3,7 @@ import Link from "next/link";
 
 const AdminLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="flex w-screen h-[calc(100vh-64px)]">
+    <div className="flex w-screen h-full bg-gray-800 ">
       <aside className="w-[200px] bg-slate-700 text-white p-4 )">
         {/* <h2 className="text-lg font-bold">Admin Menu</h2> */}
         <ul>

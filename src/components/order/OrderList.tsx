@@ -214,7 +214,7 @@ const OrdersList = ({ orders }: Props) => {
   };
 
   return (
-    <div className="bg-gray-800 min-h-screen p-4 md:p-6 ">
+    <div className="bg-gray-800 h-full p-4 md:p-6 ">
       {/* Header */}
       <div className="mb-8 ">
         <h1 className="text-white text-2xl md:text-3xl font-bold text-center mb-6">
@@ -226,17 +226,17 @@ const OrdersList = ({ orders }: Props) => {
       <div className="bg-gray-700 rounded-lg overflow-hidden shadow-lg container mx-auto">
         {/* Header Grid */}
         <div className="hidden md:grid md:grid-cols-5 bg-gray-600 text-white text-sm font-semibold">
-          <div className="p-4 border-r border-gray-500 ">ID ORDEN</div>
-          <div className="p-4 border-r border-gray-500 text-center">FECHA</div>
+          <div className="p-2 border-r border-gray-500 ">ID ORDEN</div>
+          <div className="p-2 border-r border-gray-500 text-center">FECHA</div>
           {/* <div className="p-4 border-r border-gray-500">SUBTOTAL</div>
           <div className="p-4 border-r border-gray-500">ENVÍO</div> */}
-          <div className="p-4 border-r border-gray-500 text-center">TOTAL</div>
-          <div className="p-4 border-r border-gray-500 text-center">ESTADO</div>
-          <div className="p-4 text-center">ACCIONES</div>
+          <div className="p-2 border-r border-gray-500 text-center">TOTAL</div>
+          <div className="p-2 border-r border-gray-500 text-center">ESTADO</div>
+          <div className="p-2 text-center">ACCIONES</div>
         </div>
 
         {/* Orders Grid */}
-        <div className="divide-y divide-gray-200">
+        <div className="divide-y divide-gray-600">
           {orders.map((order, index) => (
             <div key={order.id}>
               {/* Desktop Grid Layout */}

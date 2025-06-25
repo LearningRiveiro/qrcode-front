@@ -272,6 +272,7 @@ export const EditProfileForm = ({
               </p>
             )}
           </div>
+
           <div className="col-span-2">
             <label className="mt-3 block text-sm font-medium">
               Imagen de perfil (opcional)

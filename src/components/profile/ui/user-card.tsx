@@ -19,7 +19,7 @@ const ProfileCard = ({ user }: { user: UserType }) => {
           title="Editar perfil"
           variant="secondary"
           size="xs"
-          href={`/user`}
+          href={`/user/edit`}
           className="text-gray-400 hover:text-blue-500"
         >
           <Edit size={20} />

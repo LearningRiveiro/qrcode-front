@@ -18,7 +18,7 @@ const EditEmergencyContactsPage = async ({ params }: ProfilePageProps) => {
   if (response.error) {
     console.error(response.error);
     return (
-      <div className="p-5 flex flex-col justify-center items-center gap-5 min-h-screen">
+      <div className="p-5 flex flex-col justify-center items-center gap-5 w-full h-full bg-gray-800">
         <h1 className="text-3xl font-bold">Error</h1>
 
         <h3 className="text-lg font-medium">{response.message}</h3>
@@ -29,7 +29,7 @@ const EditEmergencyContactsPage = async ({ params }: ProfilePageProps) => {
   const contact = response;
 
   return (
-    <div className="flex flex-col min-h-[calc(100vh-64px)] min-w-screen justify-center items-center">
+    <div className="flex flex-col w-full h-full justify-center items-center bg-gray-800">
       <EditEmergencyContactForm contact={contact} countries={countries} />
     </div>
   );

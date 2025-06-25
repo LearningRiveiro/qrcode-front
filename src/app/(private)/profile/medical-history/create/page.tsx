@@ -15,7 +15,7 @@ const MedicalHistoryCreate = async ({
     return <div>No se ha encontrado el perfil</div>;
   }
   return (
-    <div className="flex flex-col min-h-[calc(100vh-64px)] min-w-screen justify-center items-center">
+    <div className="flex flex-col h-full w-full justify-center items-center bg-gray-800">
       <CreateMedicalHistoryForm profileId={profileId} />
     </div>
   );

@@ -11,7 +11,7 @@ const CartPage = () => {
   const { cart } = useCartStore();
 
   return (
-    <div className="container mx-auto flex flex-col w-full min-h-custom justify-start p-4  ">
+    <div className=" flex flex-col w-full min-h-custom justify-start p-4 bg-gray-800 ">
       <div className=" mx-auto px-4 py-8 w-full ">
         <h1 className="text-3xl  text-center  pb-5">Carrito de Compras</h1>
         <hr style={{ marginBottom: "3rem" }} />

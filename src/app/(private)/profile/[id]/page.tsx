@@ -9,7 +9,7 @@ import MedicalHistoryCard from "@/components/profile/ui/medical-history-card";
 import MedicationCard from "@/components/profile/ui/medication-card";
 import ProfileCard from "@/components/profile/ui/profile-card";
 import ReferenceDoctorCard from "@/components/profile/ui/reference-doctor-card";
-import { PiKeyReturn } from "react-icons/pi";
+//import { PiKeyReturn } from "react-icons/pi";
 
 import {
   EmergencyContact,
@@ -21,7 +21,6 @@ import { Edit, PlusIcon } from "lucide-react";
 
 import React from "react";
 import QrCard from "@/components/profile/ui/qr-card";
-import Link from "next/link";
 import { getUser } from "@/actions/users-actions";
 import { redirect } from "next/navigation";
 
@@ -55,7 +54,7 @@ const Profile = async ({ params }: ProfilePageProps) => {
 
   if (response.error) {
     return (
-      <div className="p-5 flex flex-col justify-center items-center gap-5 min-h-screen">
+      <div className="p-5 flex flex-col justify-center items-center gap-5 bg-gray-800 w-full h-full">
         <h1 className="text-3xl font-bold">{response.error}</h1>
         <h3>{response.message}</h3>
         <Button
@@ -70,10 +69,11 @@ const Profile = async ({ params }: ProfilePageProps) => {
   }
 
   return (
-    <div className="container mx-auto min-w-[400px] px-2 ">
-      <Link href="/profile">
+    <div className="w-full h-full bg-gray-800 flex flex-col justify-start items-center gap-5 p-5 ">
+      {/* <Link href="/profile">
         <PiKeyReturn size={40} color="white" />
-      </Link>
+      </Link> */}
+
       <div className="flex flex-col  justify-start items-center gap-5 py-5 px-5 w-full ">
         <ProfileCard profile={response} />
         <div className="flex justify-center items-center flex-wrap gap-5 py-5 px-5">
@@ -111,16 +111,18 @@ const Profile = async ({ params }: ProfilePageProps) => {
       <hr />
 
       {/* Contactos de Emergencia */}
-      <div className="container mx-auto py-2 flex flex-col justify-start items-center gap-5  ">
-        <div className="  w-full flex justify-between items-center gap-5 py-5 px-5">
-          <h1 className="text-xl font-bold">Contactos de Emergencia</h1>
+      <div className="container mx-auto py-2 flex flex-col justify-start items-center gap-5  border border-white rounded-md">
+        <div className="  w-full flex justify-between items-center ">
+          <h1 className="flex-1 text-center text-xl font-bold">
+            Contactos de Emergencia
+          </h1>
           {response.emergencyContacts.length < 3 && (
             <Button
               title="Agregar contacto de emergencia"
               variant="secondary"
               size="xs"
               href={`/profile/emergency-contacts/create?profileId=${id}`}
-              className="text-gray-400 hover:text-blue-500"
+              className="text-gray-400 hover:text-blue- mr-5"
             >
               <PlusIcon size={20} />
             </Button>
@@ -130,8 +132,16 @@ const Profile = async ({ params }: ProfilePageProps) => {
         {response.emergencyContacts.length == 0 && (
           <p>No tienes contactos de emergencia registrados</p>
         )}
-        <div className="w-full flex  justify-center items-center py-5 ">
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2  py-5 ">
+        <div className="w-full flex   flex-col justify-center items-center pb-5 ">
+          <div
+            className={`grid gap-5 ${
+              response.emergencyContacts.length === 1
+                ? "grid-cols-1 justify-items-center"
+                : response.emergencyContacts.length === 2
+                ? "grid-cols-2 justify-center"
+                : "grid-cols-1 md:grid-cols-3"
+            }`}
+          >
             {/* <div className="w-full flex flex-wrap  justify-center items-center py-5 gap-2"> */}
             {response.emergencyContacts.map((contact: EmergencyContact) => (
               // <div
@@ -146,9 +156,11 @@ const Profile = async ({ params }: ProfilePageProps) => {
 
       {/* Datos de Salud */}
 
-      <div className="container mx-auto py-2">
+      <div className="container mx-auto py-2 border border-white rounded-md">
         <div className="flex justify-between items-center gap-5 py-5 px-5">
-          <h1 className="text-xl font-bold">Datos de Salud Básicos</h1>
+          <h1 className="text-xl text-center font-bold">
+            Datos de Salud Básicos
+          </h1>
 
           {!response.medicalHistory ? (
             <Button
@@ -172,9 +184,11 @@ const Profile = async ({ params }: ProfilePageProps) => {
             </Button>
           )}
         </div>
-        <div>
+        <div className="">
           {!response.medicalHistory ? (
-            <p>No tienes datos de salud básicos registrados</p>
+            <p className="text-center">
+              No tienes datos de salud básicos registrados
+            </p>
           ) : (
             <MedicalHistoryCard medicalHistory={response.medicalHistory} />
           )}
@@ -184,9 +198,9 @@ const Profile = async ({ params }: ProfilePageProps) => {
       <hr />
 
       {/* Medicaciones */}
-      <div className="container mx-auto py-2">
+      <div className="container mx-auto border border-white rounded-md ">
         <div className="flex justify-between items-center gap-5 py-5 px-5">
-          <h1 className="text-xl font-bold">Medicamentos</h1>
+          <h1 className="flex-1 text-xl font-bold text-center">Medicamentos</h1>
           <Button
             title="Agregar medicamentos"
             variant="secondary"
@@ -197,9 +211,9 @@ const Profile = async ({ params }: ProfilePageProps) => {
             <PlusIcon size={20} />
           </Button>
         </div>
-        <div>
+        <div className="py-5">
           {!response.medications || response.medications.length === 0 ? (
-            <p>No tienes medicamentos registrados</p>
+            <p className="text-center">No tienes medicamentos registrados</p>
           ) : (
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 py-5">
               {response.medications.map((medication: Medication) => (
@@ -213,9 +227,11 @@ const Profile = async ({ params }: ProfilePageProps) => {
       <hr />
 
       {/* Medicos */}
-      <div className="container mx-auto py-2">
+      <div className="container mx-auto border border-white rounded-md ">
         <div className="flex justify-between items-center gap-5 py-5 px-5">
-          <h1 className="text-xl font-bold">Médicos de referencia</h1>
+          <h1 className="flex-1 text-center text-xl font-bold">
+            Médicos de referencia
+          </h1>
           <Button
             variant="secondary"
             size="xs"
@@ -227,7 +243,7 @@ const Profile = async ({ params }: ProfilePageProps) => {
           </Button>
         </div>
         {response.referenceDoctors.length == 0 && (
-          <p>No tienes médicos registrados</p>
+          <p className="text-center">No tienes médicos registrados</p>
         )}
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 py-5">
@@ -241,9 +257,11 @@ const Profile = async ({ params }: ProfilePageProps) => {
       <hr />
 
       {/* Escaneos */}
-      <div className="container mx-auto py-2">
-        <div className="flex justify-between items-center gap-5 py-5 px-5">
-          <h1 className="text-xl font-bold">Historial de Escaneos</h1>
+      <div className="container mx-auto border border-white rounded-md">
+        <div className="flex justify-center items-center gap-5 py-5 px-5">
+          <h1 className="text-center text-xl font-bold">
+            Historial de Escaneos
+          </h1>
           {/* <Button
             variant="secondary"
             size="xs"
@@ -254,7 +272,9 @@ const Profile = async ({ params }: ProfilePageProps) => {
             <PlusIcon size={20} />
           </Button> */}
         </div>
-        {response.escaneos.length == 0 && <p>No tienes escaneos registrados</p>}
+        {response.escaneos.length == 0 && (
+          <p className="text-center">No tienes escaneos registrados</p>
+        )}
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 py-5">
           {response.escaneos.length !== 0 &&

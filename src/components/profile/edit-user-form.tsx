@@ -178,7 +178,7 @@ export const EditUserForm = ({ user }: { user: UpdateUserType }) => {
           />
           <Button
             type="submit"
-            title={isPending ? "Actualizando perfil..." : "Actualizar Perfil"}
+            title={isPending ? "Actualizando..." : "Actualizar"}
             variant="primary"
             size="md"
             disabled={isPending}

@@ -14,7 +14,7 @@ const EditMedicalHistoryPage = async ({
   const medicalHistory = await findMedicalHistoryById(id);
 
   return (
-    <div className="flex flex-col min-h-[calc(100vh-64px)] min-w-screen justify-center items-center">
+    <div className="flex flex-col h-full w-full bg-gray-800 justify-center items-center">
       <EditMedicalHistoryForm medicalHistory={medicalHistory} />
     </div>
   );

@@ -10,7 +10,7 @@ const CreateProfilePage = async () => {
     redirect("/login");
   }
   return (
-    <div className="p-5 flex flex-col justify-center items-center gap-5 min-h-svh w-full">
+    <div className="p-5 flex flex-col justify-center items-center gap-5 h-full bg-gray-800 w-full">
       <CreateProfileForm />
     </div>
   );

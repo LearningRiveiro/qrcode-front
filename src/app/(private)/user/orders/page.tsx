@@ -1,5 +1,5 @@
 import { getUserOrders } from "@/actions/order-action";
-import Button from "@/components/button/Button";
+
 import OrdersList from "@/components/order/OrderList";
 import React from "react";
 
@@ -7,7 +7,6 @@ const UserOrdersPage = async () => {
   const orders = await getUserOrders();
   return (
     <div>
-      <Button href="/" title="Volver al inicio" variant="primary" size="md" />
       {orders.data.length > 0 ? (
         <OrdersList orders={orders.data} />
       ) : (

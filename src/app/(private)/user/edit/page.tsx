@@ -9,7 +9,7 @@ const EditUserPage = async () => {
   const response = await getUser();
   const user = response.data;
   return (
-    <div className="flex flex-col min-h-[calc(100vh-64px)] min-w-screen justify-center items-center">
+    <div className="flex flex-col w-full h-full justify-center items-center bg-gray-800">
       <EditUserForm user={user} />
     </div>
   );

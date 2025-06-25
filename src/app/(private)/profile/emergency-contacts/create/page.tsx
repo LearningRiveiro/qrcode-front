@@ -23,7 +23,7 @@ const EmergencyContactCreate = async ({
     );
   }
   return (
-    <div className="container mx-auto flex justify-center items-center min-h-[calc(100vh-64px)]">
+    <div className=" flex justify-center items-center w-full h-full bg-gray-800 p-5">
       <CreateEmergencyContactForm profileId={profileId} countries={countries} />
     </div>
   );
