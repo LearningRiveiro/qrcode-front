@@ -11,9 +11,12 @@ import Button from "../button/Button";
 import { updateUserSchema, UpdateUserType } from "@/lib/zod";
 import { updateUser } from "@/actions/users-actions";
 import { Eye, EyeOff } from "lucide-react";
+import { useUserStore } from "@/store/user/user-store";
 
 export const EditUserForm = ({ user }: { user: UpdateUserType }) => {
   const router = useRouter();
+
+  const refreshUser = useUserStore((state) => state.refreshUser);
 
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -46,6 +49,7 @@ export const EditUserForm = ({ user }: { user: UpdateUserType }) => {
       setIsPending(false);
     } else {
       setMessage("Perfil actualizado exitosamente");
+      refreshUser();
       setIsPending(false);
       // Redirigir o realizar otra acción después de crear el perfil
       setTimeout(() => {

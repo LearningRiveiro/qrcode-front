@@ -15,16 +15,16 @@ const PlansPage = async () => {
   }
 
   return (
-    <div className="w-full flex flex-col items-center">
-      <h1 className="text-3xl font-bold my-5">Plans</h1>
-
-      <Button
-        title="Create Plan"
-        variant="primary"
-        size="sm"
-        href="/admin/plans/create"
-        className="text-gray-400 hover:text-blue-500 "
-      />
+    <div className="container mx-auto">
+      <h1 className="text-3xl font-bold  text-center">Planes</h1>
+      <div className="flex justify-center lg:justify-end ">
+        <Button
+          title="Create Plan"
+          variant="primary"
+          size="md"
+          href="/admin/plans/create"
+        />
+      </div>
       <PlansTable plans={plans} />
     </div>
   );

@@ -103,11 +103,11 @@ const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({ distinctGroups }) => {
       <h1 className="text-center text-3xl mb-5 font-bold">Lista de QRs</h1>
 
       {/* Dropdown to select distinct group */}
-      <div className="flex justify-between mb-4">
+      <div className="flex justify-center flex-wrap gap-10 mb-4">
         <select
           value={selectedGroup || ""}
           onChange={handleGroupChange}
-          className="ml-5 p-2 border  bg-black text-white rounded-md"
+          className=" p-2 border  bg-black text-white rounded-md"
         >
           <option value="">All Groups</option>
           {distinctGroups.map((group, index) => {
@@ -128,7 +128,7 @@ const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({ distinctGroups }) => {
         </select>
 
         {selectedGroup && filteredQrs.length > 0 && (
-          <div>
+          <div className="flex gap-2">
             <Button
               type="button"
               title="Descargar ZIP"
@@ -144,7 +144,6 @@ const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({ distinctGroups }) => {
               onClick={handleCreateExcel}
               variant="primary"
               size="sm"
-              className="ml-2"
             >
               <Sheet size={20} color="white" />
             </Button>
@@ -160,7 +159,7 @@ const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({ distinctGroups }) => {
 
       {/* Display filtered QR codes */}
       {!error && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 w-full gap-4 p-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 w-full gap-4 p-4">
           {filteredQrs.length > 0 &&
             filteredQrs.map((qr) => (
               <div

@@ -1,11 +1,10 @@
 import React from "react";
-import Link from "next/link";
+import { AdminMenu } from "@/components/admin/AdminMenu";
 
 const AdminLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="flex w-screen h-full bg-gray-800 ">
-      <aside className="w-[200px] bg-slate-700 text-white p-4 )">
-        {/* <h2 className="text-lg font-bold">Admin Menu</h2> */}
+    <div className="flex w-screen h-full bg-gray-800 relative ">
+      {/* <aside className="w-[200px] bg-slate-700 text-white p-4 )">
         <ul>
           <li>
             <Link href="/admin" className="block py-2">
@@ -48,8 +47,11 @@ const AdminLayout = ({ children }: { children: React.ReactNode }) => {
             </Link>
           </li>
         </ul>
-      </aside>
-      <main className="flex-1 overflow-auto p-4 ">{children}</main>
+      </aside> */}
+      <AdminMenu />
+      <main className="flex-1 overflow-auto p-4 lg:ml-0 ">
+        <div className="pt-16 lg:pt-0">{children}</div>
+      </main>
     </div>
   );
 };

@@ -8,15 +8,17 @@ const Productspage = async () => {
   const products: Product[] = await getAllProducts();
 
   return (
-    <div>
+    <div className="container mx-auto">
       <h1 className="text-3xl font-bold  text-center">Products</h1>
-      <Button
-        title="Create Product"
-        type="button"
-        href="/admin/products/create"
-        size="sm"
-        className="text-gray-400 hover:text-blue-500"
-      />
+      <div className="flex justify-center lg:justify-end ">
+        <Button
+          title="Create Product"
+          type="button"
+          href="/admin/products/create"
+          size="md"
+        />
+      </div>
+
       <AdminProductsTable products={products} />
     </div>
   );

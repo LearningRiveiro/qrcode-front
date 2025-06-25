@@ -112,7 +112,7 @@ const CompanyTable = ({ companies }: { companies: Company[] }) => {
                 key={company.id}
                 className={`${
                   index % 2 === 0 ? "bg-slate-800" : "bg-slate-700"
-                } py-2`}
+                } py-2 hover:bg-slate-600 transition-colors duration-200`}
               >
                 <td className="pl-4 py-3 whitespace-nowrap w-[220px]">
                   {company.name}

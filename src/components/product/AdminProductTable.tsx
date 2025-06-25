@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Product } from "@/lib/interfaces";
 import Link from "next/link";
 import { MdDeleteOutline, MdEditSquare } from "react-icons/md";
+import Button from "../button/Button";
 
 // import Button from "../button/Button"; // Usa tu propio botón si lo tienes
 
@@ -89,7 +90,7 @@ const AdminProductsTable = ({ products }: Props) => {
               key={product.id}
               className={`${
                 idx % 2 === 0 ? "bg-slate-800" : "bg-slate-700"
-              } text-gray-200`}
+              } text-gray-200 hover:bg-slate-600 transition-colors duration-200`}
             >
               <td className="p-2">
                 {product.imageUrl ? (
@@ -143,8 +144,9 @@ const AdminProductsTable = ({ products }: Props) => {
 
       {/* Paginación */}
       <div className="flex justify-center mt-10 gap-2">
-        <button
+        <Button
           type="button"
+          size="sm"
           onClick={() => paginate(currentPage - 1)}
           disabled={currentPage === 1}
           className={`px-4 py-2 rounded ${
@@ -154,12 +156,13 @@ const AdminProductsTable = ({ products }: Props) => {
           }`}
         >
           Anterior
-        </button>
-        <span className="text-white px-2">
+        </Button>
+        <span className="text-white p-4">
           Página {currentPage} de {totalPages}
         </span>
-        <button
+        <Button
           type="button"
+          size="sm"
           onClick={() => paginate(currentPage + 1)}
           disabled={currentPage === totalPages}
           className={`px-4 py-2 rounded ${
@@ -169,7 +172,7 @@ const AdminProductsTable = ({ products }: Props) => {
           }`}
         >
           Siguiente
-        </button>
+        </Button>
       </div>
     </div>
   );

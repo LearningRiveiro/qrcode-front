@@ -50,16 +50,16 @@ const Companies = () => {
   }
 
   return (
-    <div className="w-full flex flex-col">
-      <h1 className="text-3xl font-bold text-center">Instituciones</h1>
-
-      <Button
-        title="Crear Institución"
-        variant="primary"
-        size="sm"
-        href="/admin/companies/create"
-        className="text-gray-400 hover:text-blue-500"
-      />
+    <div className="container mx-auto">
+      <h1 className="text-3xl font-bold  text-center">Instituciones</h1>
+      <div className="flex justify-center lg:justify-end ">
+        <Button
+          title="Crear Institución"
+          variant="primary"
+          size="md"
+          href="/admin/companies/create"
+        />
+      </div>
 
       <CompanyTable companies={companies} />
     </div>

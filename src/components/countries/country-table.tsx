@@ -7,6 +7,8 @@ import Button from "../button/Button";
 import { Country } from "@/lib/zod";
 import { fetchAllCountries, toggleCountry } from "@/actions/countries-actions";
 
+const COUNTRIES_PER_PAGE = Number(process.env.NEXT_PUBLIC_ITEMS_PER_PAGE) || 10;
+
 const CountryTable = () => {
   const [countries, setCountries] = useState<Country[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
@@ -14,7 +16,7 @@ const CountryTable = () => {
     useState<Country[]>(countries);
 
   const [currentPage, setCurrentPage] = useState(1);
-  const countriesPerPage = 10;
+  const countriesPerPage = COUNTRIES_PER_PAGE || 3;
 
   useEffect(() => {
     const fetchCountries = async () => {
