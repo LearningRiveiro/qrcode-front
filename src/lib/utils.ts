@@ -56,3 +56,6 @@ export const currencyFormat = (value: number) => {
     maximumFractionDigits: 2,
   }).format(value);
 };
+
+export const sleep = (ms: number) =>
+  new Promise((resolve) => setTimeout(resolve, ms));

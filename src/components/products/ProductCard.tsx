@@ -17,7 +17,11 @@ const ProductCard = ({ product }: { product: CartProduct }) => {
       title: `Se ha agregado al carrito`,
       html: `<b>${product.name}</b>`,
       icon: "success",
+      width: "350px",
       timer: 2000,
+      customClass: {
+        popup: "w-[350px] mx-auto m-0",
+      },
     });
   };
 

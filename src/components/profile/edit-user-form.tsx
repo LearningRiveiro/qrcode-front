@@ -59,13 +59,13 @@ export const EditUserForm = ({ user }: { user: UpdateUserType }) => {
   };
 
   return (
-    <div className="w-full border border-slate-700 shadow-lg rounded p-5 sm:max-w-[400px]  md:max-w-[800px] mx-auto bg-slate-800 text-white">
+    <div className="w-full border border-slate-700 shadow-lg rounded p-5 sm:max-w-[375px]  md:max-w-[800px] mx-auto bg-slate-800 text-white">
       <h1 className="text-2xl font-bold text-center mb-5">
         Actualizar Usuario
       </h1>
       <form onSubmit={form.handleSubmit(onSubmit)}>
-        <div className="grid grid-cols-1  gap-5 md:grid-cols-2 ">
-          <div>
+        <div className="grid grid-cols-1  gap-5 lg:grid-cols-2 ">
+          <div className="col-span-2">
             <label className="mt-3 block text-sm font-medium">Nombre</label>
             <input
               type="text"
@@ -80,7 +80,7 @@ export const EditUserForm = ({ user }: { user: UpdateUserType }) => {
             )}
           </div>
 
-          <div>
+          <div className="col-span-2">
             <label className="mt-3 block text-sm font-medium">Apellido</label>
             <input
               type="text"
@@ -109,7 +109,7 @@ export const EditUserForm = ({ user }: { user: UpdateUserType }) => {
             )}
           </div>
 
-          <div>
+          <div className="col-span-2">
             <label className="mt-3 block text-sm font-medium">password</label>
             <div className="relative">
               <input
@@ -133,7 +133,7 @@ export const EditUserForm = ({ user }: { user: UpdateUserType }) => {
             )}
           </div>
 
-          <div>
+          <div className="col-span-2">
             <label className="mt-3 block text-sm font-medium">
               confirma password
             </label>

@@ -3,6 +3,11 @@ import moment from "moment";
 
 const BACK_URL = process.env.NEXT_PUBLIC_BACK_URL;
 
+export interface QrUpdateOptions {
+  toPrint?: Date;
+  toStock?: Date;
+}
+
 export interface Company {
   id: string;
   name: string;
@@ -114,6 +119,38 @@ export const getQrCodesByGroup = async (group: string) => {
     return data;
   } catch (error) {
     return { error: error, message: "Error al generar código" };
+  }
+};
+
+export const updateQrCodesByGroupId = async (
+  groupId: string,
+  updates: {
+    toPrint?: Date;
+    toStock?: Date;
+  }
+) => {
+  const token = await getCookie("accessToken");
+
+  try {
+    const response = await fetch(`${BACK_URL}/qrcode/group/${groupId}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: `accessToken=${token}`,
+      },
+      body: JSON.stringify(updates),
+      credentials: "include",
+    });
+
+    const data = await response.json();
+
+    if (data.error) {
+      return { error: data.message };
+    }
+
+    return data;
+  } catch (error) {
+    return { error, message: "Error al actualizar códigos" };
   }
 };
 

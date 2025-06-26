@@ -3,10 +3,16 @@ import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import JSZip from "jszip"; // Importar la librería JSZip
 import { saveAs } from "file-saver";
-import { Download, Sheet } from "lucide-react";
+import { Download, Printer, Sheet, Store } from "lucide-react";
 import Button from "../button/Button";
 import moment from "moment";
-import { createQrExcel, getQrCodesByGroup } from "@/actions/qrcode-actions";
+import {
+  createQrExcel,
+  getQrCodesByGroup,
+  updateQrCodesByGroupId,
+} from "@/actions/qrcode-actions";
+import { sleep } from "@/lib/utils";
+import { useRouter } from "next/navigation";
 
 interface QrCode {
   code: string;
@@ -15,6 +21,8 @@ interface QrCode {
   activatedAt: Date | null;
   isActive: boolean;
   company?: { name: string };
+  toPrint?: string | null;
+  toStock?: string | null;
 }
 
 interface DistinctGroup {
@@ -34,12 +42,19 @@ const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({ distinctGroups }) => {
   const [selectedGroup, setSelectedGroup] = useState<string | null>(null);
   const [filteredQrs, setFilteredQrs] = useState<QrCode[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  // const [hasToPrint, setHasToPrint] = useState<boolean>(false);
+  // const [hasToStock, setHasToStock] = useState<boolean>(false);
+
+  const router = useRouter();
 
   useEffect(() => {
     const fetchQrs = async () => {
       const qrs = await getQrCodesByGroup(selectedGroup || "");
 
       setFilteredQrs(qrs);
+      // setHasToPrint(qrs.some((qr: QrCode) => qr.toPrint));
+      // setHasToStock(qrs.some((qr: QrCode) => qr.toStock));
     };
     if (selectedGroup) {
       fetchQrs();
@@ -96,6 +111,53 @@ const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({ distinctGroups }) => {
     window.URL.revokeObjectURL(url);
   };
 
+  const handleToPrint = async () => {
+    console.log(filteredQrs);
+    const response = await updateQrCodesByGroupId(selectedGroup!, {
+      toPrint: new Date(),
+    });
+
+    if (response.error) {
+      setError(response.error!);
+      sleep(3000).then(() => {
+        setError(null);
+        router.refresh();
+      });
+      return;
+    }
+
+    setSuccessMessage(response.message);
+    sleep(3000).then(() => {
+      setSuccessMessage(null);
+      router.refresh();
+    });
+  };
+
+  const handleToStock = async () => {
+    const response = await updateQrCodesByGroupId(selectedGroup!, {
+      toStock: new Date(),
+    });
+
+    console.log(response);
+
+    if (response.error) {
+      setError(response.error!);
+
+      sleep(3000).then(() => {
+        setError(null);
+        router.refresh();
+      });
+
+      return;
+    }
+
+    setSuccessMessage(response.message);
+    sleep(3000).then(() => {
+      setSuccessMessage(null);
+      //router.refresh();
+    });
+  };
+
   // Filter QR codes based on the selected group
 
   return (
@@ -147,6 +209,26 @@ const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({ distinctGroups }) => {
             >
               <Sheet size={20} color="white" />
             </Button>
+            <Button
+              type="button"
+              title="enviar a imprimir"
+              onClick={handleToPrint}
+              //disabled={hasToPrint}
+              variant="primary"
+              size="sm"
+            >
+              <Printer size={20} color="white" />
+            </Button>
+            <Button
+              type="button"
+              title="ingresar a stock"
+              onClick={handleToStock}
+              //disabled={hasToStock}
+              variant="primary"
+              size="sm"
+            >
+              <Store size={20} color="white" />
+            </Button>
           </div>
         )}
       </div>
@@ -154,6 +236,11 @@ const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({ distinctGroups }) => {
       {error && (
         <p className=" text-center p-2 rounded border border-red-600 text-red-600">
           {error}
+        </p>
+      )}
+      {successMessage && (
+        <p className=" text-center p-2 rounded border border-green-600 text-green-600">
+          {successMessage}
         </p>
       )}
 
@@ -167,6 +254,8 @@ const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({ distinctGroups }) => {
                 className="flex flex-col items-center justify-center"
               >
                 <Image src={qr.url!} alt={qr.code} width={180} height={180} />
+                {/* {qr.toPrint && <p>{qr.toPrint.getDay()}</p>} */}
+                <p className="text-center text-sm">{qr.toPrint}</p>
 
                 <div
                   className={`flex justify-center items-center w-[180px] py-2 ${
