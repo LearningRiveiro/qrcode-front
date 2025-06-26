@@ -1,138 +1,324 @@
 "use client";
 
-//import { logout } from "@/actions/auth/logout-actions";
-// import { useUser } from "@/context/UserContext";
-import { useCartStore } from "@/store/cart-store";
-//import { useCounterStore } from "@/store/counter-store";
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
 import { FaCartShopping } from "react-icons/fa6";
-// import Button from "./button/Button";
-// import { useRouter } from "next/navigation";
+
+import { useCartStore } from "@/store/cart-store";
 import { useUserStore } from "@/store/user/user-store";
 import { LogoutButton } from "../auth/LogoutButton";
 
-const Navbar = () => {
-  // trae el total de items en el carrito de la store
+export default function Navbar() {
   const itemsInCart = useCartStore((state) => state.getTotalItems());
-
   const refreshUser = useUserStore((state) => state.refreshUser);
-
   const user = useUserStore((state) => state.user);
 
-  // const router = useRouter();
+  const [mounted, setMounted] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [userSubmenuOpen, setUserSubmenuOpen] = useState(false);
+  const [desktopUserDropdownOpen, setDesktopUserDropdownOpen] = useState(false);
 
-  // trae el contador de la store
-  //const count = useCounterStore((state) => state.count);
-
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
+  useEffect(() => setMounted(true), []);
   useEffect(() => {
     refreshUser();
   }, [refreshUser]);
 
-  // const handleLogout = async () => {
-  //   await logout();
-  //   await refreshUser();
-  //   router.refresh();
-  // };
+  useEffect(() => {
+    setDesktopUserDropdownOpen(false);
+  }, [user]);
 
-  // return (
-  //   <nav className=" h-16 px-10 py-2 bg-gray-900">
-  //     <Link href="/" className="flex items-end">
-  //       Home
-  //     </Link>
-  //     <ul className="flex items-center justify-end w-full gap-10">
-  //       <li>
-  //         {user?.role === "ADMIN" && (
-  //           <Link className="mr-10" href="/admin">
-  //             Admin
-  //           </Link>
-  //         )}
-  //         {user && (
-  //           <Link className="mr-10" href="/profile">
-  //             Perfiles
-  //           </Link>
-  //         )}
-  //       </li>
-  //       {!user && (
-  //         <Link className="mr-10" href="/login">
-  //           Login
-  //         </Link>
-  //       )}
-  //       {/* {user && (
-  //         <Button
-  //           title="Logout"
-  //           type="button"
-  //           size="sm"
-  //           onClick={handleLogout}
-  //         />
-  //       )} */}
-  //       {user && <LogoutButton />}
-  //       <li>
-  //         <Link href="/cart" className="relative">
-  //           <FaCartShopping />
-  //           {isMounted && itemsInCart > 0 && (
-  //             <span className="absolute top-0 right-0 -mt-2 -mr-4 bg-red-500 text-white text-xs font-bold rounded-full px-2 py-0.5">
-  //               {itemsInCart}
-  //             </span>
-  //           )}
-  //         </Link>
-  //       </li>
-  //       <li>{user && <span>Hola, {user.firstName}</span>}</li>
-  //     </ul>
-  //   </nav>
-  // );
+  const closeMobileMenu = () => {
+    setMobileOpen(false);
+    setUserSubmenuOpen(false);
+  };
+
+  const closeDesktopDropdown = () => {
+    setDesktopUserDropdownOpen(false);
+  };
 
   return (
-    <nav className="h-16 px-10 py-2 bg-gray-900 flex items-center justify-between">
-      <Link href="/" className="text-bold text-lg">
+    <nav className="h-16 px-4 md:px-10 py-2 bg-gray-900 flex items-center justify-between relative">
+      {/* logo */}
+      <Link href="/" className="text-white font-bold text-lg z-20">
         HelpMe
       </Link>
-      <ul className="flex items-center justify-end gap-10">
-        <li>
-          {user?.role === "ADMIN" && (
-            <Link className="mr-10" href="/admin">
+
+      {/* desktop links */}
+      <ul className="hidden md:flex items-center gap-6 lg:gap-10">
+        {user?.role === "ADMIN" && (
+          <li>
+            <Link href="/admin" className="text-white hover:text-gray-300">
               Admin
             </Link>
-          )}
-          {user && (
-            <Link className="mr-10" href="/profile">
+          </li>
+        )}
+
+        {user && (
+          <li>
+            <Link href="/profile" className="text-white hover:text-gray-300">
               Perfiles
             </Link>
-          )}
-        </li>
-        {!user && (
-          <Link className="mr-10" href="/login">
-            Login
-          </Link>
+          </li>
         )}
-        {isMounted && user && <LogoutButton />}
+
+        {!user && (
+          <li>
+            <Link href="/login" className="text-white hover:text-gray-300">
+              Login
+            </Link>
+          </li>
+        )}
+
+        {/* {mounted && user && (
+          <li>
+            <LogoutButton />
+          </li>
+        )} */}
+
         <li>
-          <Link href="/cart" className="relative">
-            <FaCartShopping />
-            {isMounted && itemsInCart > 0 && (
-              <span className="absolute top-0 right-0 -mt-2 -mr-4 bg-red-500 text-white text-xs font-bold rounded-full px-2 py-0.5">
+          <Link
+            href="/cart"
+            className="relative text-white hover:text-gray-300"
+          >
+            <FaCartShopping size={20} />
+            {mounted && itemsInCart > 0 && (
+              <span className="absolute -top-2 -right-2 bg-red-500 text-xs font-bold rounded-full px-1.5">
                 {itemsInCart}
               </span>
             )}
           </Link>
         </li>
-        {/* <li>{user && <span>{user.firstName}</span>}</li> */}
-        {isMounted && user && (
+
+        {/* {mounted && user && (
           <li>
-            <Link href={`/user/orders`} className="relative">
-              <span>{user.firstName}</span>
+            <Link
+              href="/user/orders"
+              className="text-white hover:text-gray-300"
+            >
+              {user.firstName}
             </Link>
           </li>
         )}
+      </ul> */}
+        {mounted && user && (
+          <li className="relative">
+            <button
+              onClick={() =>
+                setDesktopUserDropdownOpen(!desktopUserDropdownOpen)
+              }
+              className="flex items-center gap-1 text-white hover:text-gray-300 transition-colors"
+            >
+              <span>{user.firstName}</span>
+              <svg
+                className={`w-4 h-4 transition-transform duration-200 ${
+                  desktopUserDropdownOpen ? "rotate-180" : ""
+                }`}
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </button>
+
+            {/* Desktop Dropdown Menu */}
+            {desktopUserDropdownOpen && (
+              <>
+                {/* Backdrop for closing dropdown */}
+                <div
+                  className="fixed inset-0 z-10"
+                  onClick={closeDesktopDropdown}
+                />
+
+                {/* Dropdown Content */}
+                <div className="absolute right-0 top-full mt-2 w-48 bg-gray-800 rounded-md shadow-lg border border-gray-700 z-20">
+                  <ul className="py-2">
+                    <li>
+                      <Link
+                        href="/user/orders"
+                        className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition-colors"
+                        onClick={closeDesktopDropdown}
+                      >
+                        Orders
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/user/edit"
+                        className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition-colors"
+                        onClick={closeDesktopDropdown}
+                      >
+                        Edit User
+                      </Link>
+                    </li>
+                    <li className="ml-4">
+                      <LogoutButton />
+                    </li>
+                  </ul>
+                </div>
+              </>
+            )}
+          </li>
+        )}
       </ul>
+
+      {/* mobile hamburger */}
+      <button
+        onClick={() => setMobileOpen(!mobileOpen)}
+        className="md:hidden text-white z-20 p-2"
+        aria-label="Toggle mobile menu"
+      >
+        {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+      </button>
+
+      {/* backdrop */}
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 bg-black/50 z-10 md:hidden"
+          onClick={closeMobileMenu}
+        />
+      )}
+
+      {/* slide-in mobile menu */}
+      <aside
+        className={`
+          fixed top-16 right-0 h-[calc(100vh-4rem)] w-64 bg-gray-900 z-20 md:hidden
+          transition-transform duration-300 ease-in-out
+          ${mobileOpen ? "translate-x-0" : "translate-x-full"}
+        `}
+      >
+        <ul className="flex flex-col p-6 space-y-6">
+          <li>
+            <Link
+              href="/cart"
+              className="flex items-center gap-3 text-white"
+              onClick={() => setMobileOpen(false)}
+            >
+              <FaCartShopping size={20} />
+              Cart
+              {mounted && itemsInCart > 0 && (
+                <span className="bg-red-500 text-xs font-bold rounded-full px-1.5">
+                  {itemsInCart}
+                </span>
+              )}
+            </Link>
+          </li>
+
+          {/* {mounted && user && (
+            <li>
+              <Link
+                href="/user/orders"
+                className="text-white"
+                onClick={() => setMobileOpen(false)}
+              >
+                {user.firstName} (Orders)
+              </Link>
+            </li>
+          )} */}
+
+          {mounted && user && (
+            <li>
+              <button
+                onClick={() => setUserSubmenuOpen(!userSubmenuOpen)}
+                className="flex items-center justify-between w-full text-white hover:text-gray-300 transition-colors"
+              >
+                <span>{user.firstName}</span>
+                <svg
+                  className={`w-4 h-4 transition-transform duration-200 ${
+                    userSubmenuOpen ? "rotate-180" : ""
+                  }`}
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </button>
+
+              {/* Submenu */}
+              <div
+                className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                  userSubmenuOpen ? "max-h-32 opacity-100" : "max-h-0 opacity-0"
+                }`}
+              >
+                <ul className="mt-2 ml-4 space-y-2">
+                  <li>
+                    <Link
+                      href="/user/orders"
+                      className="block text-gray-300 hover:text-white transition-colors py-1"
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      Orders
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/user/edit"
+                      className="block text-gray-300 hover:text-white transition-colors py-1"
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      Edit User
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            </li>
+          )}
+
+          {user?.role === "ADMIN" && (
+            <li>
+              <Link
+                href="/admin"
+                className="text-white"
+                onClick={() => setMobileOpen(false)}
+              >
+                Admin
+              </Link>
+            </li>
+          )}
+
+          {user && (
+            <li>
+              <Link
+                href="/profile"
+                className="text-white"
+                onClick={() => setMobileOpen(false)}
+              >
+                Perfiles
+              </Link>
+            </li>
+          )}
+
+          {!user && (
+            <li>
+              <Link
+                href="/login"
+                className="text-white"
+                onClick={() => setMobileOpen(false)}
+              >
+                Login
+              </Link>
+            </li>
+          )}
+
+          {mounted && user && (
+            <li onClick={() => setMobileOpen(false)}>
+              <LogoutButton />
+            </li>
+          )}
+        </ul>
+      </aside>
     </nav>
   );
-};
-
-export default Navbar;
+}
