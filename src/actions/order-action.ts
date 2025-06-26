@@ -65,8 +65,6 @@ export const getOrderById = async (id: string) => {
 
   const data = await response.json();
 
-  console.log(data);
-
   if (data.error) {
     return {
       error: data.message,

@@ -80,10 +80,10 @@ const PlansTable = ({ plans }: { plans: Plan[] }) => {
   };
 
   return (
-    <div className="flex flex-col items-center w-full sm:min-width-[400px]">
+    <div className="flex flex-col  justify-start w-full h-full sm:min-width-[400px]">
       {/* Tabla para desktop */}
-      <div className="hidden md:block w-full overflow-x-auto container mx-auto ">
-        <table className="w-full bg-slate-800 shadow-md rounded-lg md:min-w-[400px] max-w-lg">
+      <div className="hidden md:block w-full overflow-x-auto flex-justity-center">
+        <table className="w-full bg-slate-800 shadow-md rounded-lg md:min-w-[400px] max-w-lg mx-auto">
           <thead className="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
             <tr>
               <th className="px-4 py-3 text-left text-sm font-bold text-gray-100 uppercase tracking-wider">
@@ -136,7 +136,7 @@ const PlansTable = ({ plans }: { plans: Plan[] }) => {
       </div>
 
       {/* Tarjetas para mobile */}
-      <div className="block md:hidden w-full space-y-4 max-w-md">
+      <div className="block md:hidden w-full space-y-4 max-w-md  mx-auto">
         {plans.map((plan) => (
           <div
             key={plan.id}

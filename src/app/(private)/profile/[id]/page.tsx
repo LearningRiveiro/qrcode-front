@@ -132,16 +132,8 @@ const Profile = async ({ params }: ProfilePageProps) => {
         {response.emergencyContacts.length == 0 && (
           <p>No tienes contactos de emergencia registrados</p>
         )}
-        <div className="w-full flex   flex-col justify-center items-center pb-5 ">
-          <div
-            className={`grid gap-5 ${
-              response.emergencyContacts.length === 1
-                ? "grid-cols-1 justify-items-center"
-                : response.emergencyContacts.length === 2
-                ? "grid-cols-2 justify-center"
-                : "grid-cols-1 md:grid-cols-3"
-            }`}
-          >
+        <div className="w-full flex   flex-col justify-center items-center p-5 ">
+          <div className="grid gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 ">
             {/* <div className="w-full flex flex-wrap  justify-center items-center py-5 gap-2"> */}
             {response.emergencyContacts.map((contact: EmergencyContact) => (
               // <div

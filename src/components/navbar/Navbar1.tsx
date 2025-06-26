@@ -12,7 +12,7 @@ import { LogoutButton } from "../auth/LogoutButton";
 export default function Navbar1() {
   const itemsInCart = useCartStore((state) => state.getTotalItems());
   const refreshUser = useUserStore((state) => state.refreshUser);
-  const user = useUserStore((s) => s.user);
+  const user = useUserStore((state) => state.user);
 
   const [mounted, setMounted] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -23,6 +23,10 @@ export default function Navbar1() {
   useEffect(() => {
     refreshUser();
   }, [refreshUser]);
+
+  useEffect(() => {
+    setDesktopUserDropdownOpen(false);
+  }, [user]);
 
   const closeMobileMenu = () => {
     setMobileOpen(false);

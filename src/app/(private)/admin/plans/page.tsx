@@ -15,9 +15,9 @@ const PlansPage = async () => {
   }
 
   return (
-    <div className="container mx-auto">
+    <div className="container mx-auto ">
       <h1 className="text-3xl font-bold  text-center">Planes</h1>
-      <div className="flex justify-center lg:justify-end ">
+      <div className="flex justify-center my-5  ">
         <Button
           title="Create Plan"
           variant="primary"
