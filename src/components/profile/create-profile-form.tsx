@@ -66,10 +66,6 @@ export const CreateProfileForm = () => {
     formData.append("code", values.code);
     formData.append("password", values.password);
 
-    // for (const pair of formData.entries()) {
-    //   console.log(`${pair[0]}:`, pair[1]);
-    // }
-
     const response = await createProfile(formData);
 
     if (response.error) {

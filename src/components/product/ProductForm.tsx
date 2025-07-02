@@ -218,7 +218,7 @@ export default function ProductForm() {
       reset();
       clearSelectedFile();
     } catch (error) {
-      console.log(error);
+      console.error(error);
       setSubmitMessage({
         type: "error",
         message: "Error al crear el producto. Inténtalo de nuevo.",

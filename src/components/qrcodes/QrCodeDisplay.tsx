@@ -112,7 +112,6 @@ const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({ distinctGroups }) => {
   };
 
   const handleToPrint = async () => {
-    console.log(filteredQrs);
     const response = await updateQrCodesByGroupId(selectedGroup!, {
       toPrint: new Date(),
     });
@@ -137,8 +136,6 @@ const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({ distinctGroups }) => {
     const response = await updateQrCodesByGroupId(selectedGroup!, {
       toStock: new Date(),
     });
-
-    console.log(response);
 
     if (response.error) {
       setError(response.error!);

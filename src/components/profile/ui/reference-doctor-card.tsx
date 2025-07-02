@@ -29,6 +29,10 @@ const ReferenceDoctorCard = ({ doctor }: { doctor: Doctor }) => {
       cancelButtonColor: "#d33",
       confirmButtonText: "Eliminar",
       cancelButtonText: "Cancelar",
+      width: "350px",
+      customClass: {
+        popup: "w-[350px] mx-auto m-0",
+      },
     });
     if (result.isConfirmed) {
       const response = await deleteReferenceDoctor(id);
@@ -42,12 +46,22 @@ const ReferenceDoctorCard = ({ doctor }: { doctor: Doctor }) => {
           title: "Error!",
           text: "Error al eliminar el médico de referencia",
           icon: "error",
+          width: "350px",
+          timer: 2000,
+          customClass: {
+            popup: "w-[350px] mx-auto m-0",
+          },
         });
       } else {
         Swal.fire({
           title: "Eliminado",
           text: "El médico de referencia fue eliminado exitosamente",
           icon: "success",
+          width: "350px",
+          timer: 2000,
+          customClass: {
+            popup: "w-[350px] mx-auto m-0",
+          },
         });
         redirect(`/profile/${response.profileId}`);
       }

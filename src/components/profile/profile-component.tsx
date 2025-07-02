@@ -17,6 +17,7 @@ interface Profile {
 
 interface ProfileComponentProps {
   profile: Profile | null; // Allow profile to be null
+  code: string;
 }
 
 type EmergencyContact = {
@@ -28,7 +29,11 @@ type EmergencyContact = {
   primary: boolean;
 };
 
-const ProfileComponent: React.FC<ProfileComponentProps> = ({ profile }) => {
+const ProfileComponent: React.FC<ProfileComponentProps> = ({
+  profile,
+  code,
+}) => {
+  console.log(profile);
   const [data] = useState(profile);
   const [phone, setPhone] = useState<string>(
     data && data.emergencyContacts && data.emergencyContacts.length > 0
@@ -37,8 +42,7 @@ const ProfileComponent: React.FC<ProfileComponentProps> = ({ profile }) => {
       : ""
   );
 
-  const { firstName, lastName, age, emergencyContacts, code, image } =
-    data || {}; // Default to empty object
+  const { firstName, lastName, age, emergencyContacts, image } = data || {}; // Default to empty object
 
   const message = `Hola, me conecto con usted porque es contacto de emergencia de:  ${firstName} ${lastName}`;
 

@@ -90,10 +90,6 @@ export const EditProfileForm = ({
       formData.append("file", values.file as File);
     }
 
-    // for (const pair of formData.entries()) {
-    //   console.log(`${pair[0]}:`, pair[1]);
-    // }
-
     const response = await updateProfile(formData, profile.id);
 
     if (response.error) {

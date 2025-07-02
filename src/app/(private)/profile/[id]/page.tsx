@@ -23,6 +23,7 @@ import React from "react";
 import QrCard from "@/components/profile/ui/qr-card";
 import { getUser } from "@/actions/users-actions";
 import { redirect } from "next/navigation";
+import QrCodeDownloadButton from "@/components/qrcodes/QrCodeDownloadButton";
 
 export const revalidate = 10; // Para habilitar ISR
 
@@ -83,15 +84,10 @@ const Profile = async ({ params }: ProfilePageProps) => {
               alt="profile-image"
               width={205}
               height={205}
+              className="mt-3"
             />
-            <Button
-              title="Descarga tu código QR"
-              variant="primary"
-              size="md"
-              href={response.qrcode.url}
-              className="mt-4 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
-              // className="text-gray-400 hover:text-blue-500"
-            />
+
+            <QrCodeDownloadButton url={response.qrcode.url} />
           </div>
           <div className="flex flex-col items-center">
             <QrCard

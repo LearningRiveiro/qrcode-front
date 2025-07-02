@@ -42,6 +42,11 @@ const EscaneosCard = ({ escaneo }: { escaneo: Escaneo }) => {
           title: "Eliminado",
           text: "El escaneo fue eliminado exitosamente",
           icon: "success",
+          width: "350px",
+          timer: 2000,
+          customClass: {
+            popup: "w-[350px] mx-auto m-0",
+          },
         });
 
         redirect(`/profile/${escaneo.profileId}`);

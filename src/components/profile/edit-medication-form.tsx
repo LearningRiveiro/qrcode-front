@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 import Button from "../button/Button";
 import { updateMedicationSchema, UpdateMedicationType } from "@/lib/zod";
 import { updateMedication } from "@/actions/medication-actions";
+import { capitalizeFirstLetter } from "../../lib/utils";
 
 export const EditMedicationForm = ({
   medication,
@@ -26,7 +27,7 @@ export const EditMedicationForm = ({
     resolver: zodResolver(updateMedicationSchema),
     defaultValues: {
       id: medication.id,
-      medicationName: medication.medicationName,
+      medicationName: capitalizeFirstLetter(medication.medicationName),
       dosage: medication.dosage,
       frequency: medication.frequency,
     },

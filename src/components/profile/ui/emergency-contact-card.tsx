@@ -31,6 +31,10 @@ const EmergencyContactCard = ({ contact }: { contact: Contact }) => {
       cancelButtonColor: "#d33",
       confirmButtonText: "Eliminar",
       cancelButtonText: "Cancelar",
+      width: "350px",
+      customClass: {
+        popup: "w-[350px] mx-auto m-0",
+      },
     });
 
     if (result.isConfirmed) {
@@ -51,6 +55,11 @@ const EmergencyContactCard = ({ contact }: { contact: Contact }) => {
           title: "Eliminado",
           text: "El contacto de emergencia fue eliminado exitosamente",
           icon: "success",
+          width: "350px",
+          timer: 2000,
+          customClass: {
+            popup: "w-[350px] mx-auto m-0",
+          },
         });
         redirect(`/profile/${response.profileId}`);
       }

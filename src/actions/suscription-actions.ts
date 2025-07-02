@@ -27,7 +27,7 @@ export async function fetchAllSuscriptions(take = 5, skip = 0) {
 
     return { ok: true, suscriptions };
   } catch (error) {
-    console.log(error);
+    console.error(error);
     return { ok: false, error: "Halgo salio mal" };
   }
 }

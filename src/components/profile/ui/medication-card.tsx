@@ -4,6 +4,7 @@ import { Medication } from "../../../lib/zod";
 import { deleteMedication } from "@/actions/medication-actions";
 import { redirect } from "next/navigation";
 import Swal from "sweetalert2";
+import { capitalizeFirstLetter } from "../../../lib/utils";
 
 export default function MedicationCard({
   medication,
@@ -24,6 +25,10 @@ export default function MedicationCard({
       cancelButtonColor: "#d33",
       confirmButtonText: "Eliminar",
       cancelButtonText: "Cancelar",
+      width: "350px",
+      customClass: {
+        popup: "w-[350px] mx-auto m-0",
+      },
     });
 
     if (result.isConfirmed) {
@@ -35,12 +40,21 @@ export default function MedicationCard({
           title: "Error!",
           text: "Error al eliminar el medicamento",
           icon: "error",
+          width: "350px",
+          customClass: {
+            popup: "w-[350px] mx-auto m-0",
+          },
         });
       } else {
         Swal.fire({
           title: "Eliminado",
           text: "El medicamento fue eliminado exitosamente",
           icon: "success",
+          width: "350px",
+          timer: 2000,
+          customClass: {
+            popup: "w-[350px] mx-auto m-0",
+          },
         });
         redirect(`/profile/${response.profileId}`);
       }
@@ -54,7 +68,7 @@ export default function MedicationCard({
     >
       <div className="flex justify-between items-center mb-5">
         <h2 className="text-lg font-bold text-gray-200 ">
-          {medication.medicationName}
+          {capitalizeFirstLetter(medication.medicationName)}
         </h2>
         <div className="flex gap-2">
           <button

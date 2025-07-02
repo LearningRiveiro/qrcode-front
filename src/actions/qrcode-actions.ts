@@ -228,7 +228,7 @@ export const createQrExcel = async (groupId: string) => {
       ok: true,
     };
   } catch (error) {
-    console.log(error);
+    console.error(error);
     return { error: error, message: "Error al generar código" };
   }
 };

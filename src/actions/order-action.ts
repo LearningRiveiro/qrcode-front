@@ -116,7 +116,7 @@ export const createPreference = async (orderId: string) => {
 
     return data;
   } catch (error) {
-    console.log(error);
+    console.error(error);
   }
 };
 

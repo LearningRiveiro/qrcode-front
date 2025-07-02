@@ -10,7 +10,7 @@ const Page = async ({ params }: { params: { code: string } }) => {
   return (
     <div className="container mx-auto flex flex-col justify-start items-center w-screen mt-10">
       <GeolocationHandler profileId={profile.id} />
-      <ProfileComponent profile={profile} />
+      <ProfileComponent profile={profile} code={code} />
     </div>
   );
 };

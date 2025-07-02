@@ -20,7 +20,6 @@ const ProfilePage = async () => {
   //const user = response.data;
 
   const profiles = await fetchProfiles();
-  console.log(profiles);
 
   return (
     <div className="flex flex-col justify-center items-center gap-5   bg-gray-800 w-full h-full p-5">

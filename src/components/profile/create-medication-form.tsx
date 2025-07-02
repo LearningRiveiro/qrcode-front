@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 import Button from "../button/Button";
 import { CreateMedicationType, createMedicationSchema } from "@/lib/zod";
 import { createMedication } from "@/actions/medication-actions";
+import { capitalizeFirstLetter } from "../../lib/utils";
 
 export const CreateMedicationForm = ({ profileId }: { profileId: string }) => {
   const router = useRouter();
@@ -31,6 +32,8 @@ export const CreateMedicationForm = ({ profileId }: { profileId: string }) => {
   async function onSubmit(values: CreateMedicationType) {
     setIsPending(true);
     setError(null);
+
+    values.medicationName = capitalizeFirstLetter(values.medicationName);
 
     const response = await createMedication({
       ...values,
