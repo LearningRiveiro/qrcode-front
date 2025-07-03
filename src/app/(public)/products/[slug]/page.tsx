@@ -23,9 +23,7 @@ const ProductDetailPage = async ({
       {/* Product Image */}
       <div className="flex flex-col items-center justify-center w-full">
         <Image
-          src={
-            product.imageUrl ? product.imageUrl : "https://placehold.co/400/png"
-          }
+          src={product.image ? product.image : "https://placehold.co/400/png"}
           alt="Pulsera con Qr"
           width={400}
           height={400}

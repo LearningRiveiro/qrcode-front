@@ -31,10 +31,10 @@ const ProductCard = ({ product }: { product: CartProduct }) => {
       className="flex flex-col items-center justify-start min-w-[400px] md:min-w-[300px] pt-3 border-2 border-gray-500 rounded-lg shadow-lg shadow-gray-500/50"
     >
       <Link href={`/products/${product.slug}?origin=/`}>
-        {!product.imageUrl && <BsQrCode size={150} />}
-        {product.imageUrl && (
+        {!product.image && <BsQrCode size={150} />}
+        {product.image && (
           <Image
-            src={product.imageUrl}
+            src={product.image}
             alt={product.name}
             width={160}
             height={160}
@@ -48,9 +48,20 @@ const ProductCard = ({ product }: { product: CartProduct }) => {
         )}
       </Link>
       <h2 className="text-center text-md font-bold mt-2">{product.name}</h2>
-      <h3 className="text-center text-md text-gray-400 font-bold mt-2">
-        $ {product.price}
-      </h3>
+      <div className="text-center text-sm text-gray-400 font-bold mt-2">
+        {product.isOnSale && product.discount ? (
+          <>
+            <span className="text-xl font-medium mr-5 text-bold">
+              ${product.price * (1 - product.discount / 100)}
+            </span>
+            <span className="text-gray-500 line-through text-xl">
+              ${product.price}
+            </span>
+          </>
+        ) : (
+          <span className="text-xl font-medium">${product.price}</span>
+        )}
+      </div>
       <div className="flex items-center justify-center mt-2">
         <Button size="sm" title="Agregar al carrito" onClick={handleClick} />
       </div>

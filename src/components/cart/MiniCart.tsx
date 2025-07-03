@@ -17,9 +17,9 @@ const MiniCart = () => {
       {productsInCart.map((item) => (
         <div key={item.id} className="flex  space-x-4 border-b py-4">
           <Link href={`/products/${item.slug}?origin=/cart`}>
-            {item.imageUrl ? (
+            {item.image ? (
               <Image
-                src={item.imageUrl}
+                src={item.image}
                 alt={item.name}
                 width={50}
                 height={50}

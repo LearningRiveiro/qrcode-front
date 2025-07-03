@@ -10,7 +10,7 @@ export interface CartProduct {
   discount?: number;
   isOnSale?: boolean;
   quantity: number;
-  imageUrl?: string | null;
+  image?: string | null;
 }
 
 interface State {
