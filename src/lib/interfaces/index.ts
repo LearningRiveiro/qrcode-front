@@ -36,7 +36,7 @@ export interface Product {
   price: number;
   stock: number;
   type: string;
-  imageUrl: null;
+  image: null;
   isDeleted: boolean;
   isActive: boolean;
   isFeatured: boolean;

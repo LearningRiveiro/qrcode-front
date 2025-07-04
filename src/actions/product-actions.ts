@@ -1,10 +1,15 @@
-import { CartProduct } from "../store/cart-store";
+"use server";
 
-const API_BASE_URL =
+import { getCookie } from "@/lib/helpers";
+import { CartProduct } from "../store/cart-store";
+import { revalidatePath } from "next/cache";
+// import { revalidatePath } from "next/cache";
+
+const BACK_URL =
   process.env.NEXT_PUBLIC_BACK_URL || "http://localhost:3001/api";
 
 export const getProductBySlug = async (slug: string) => {
-  const response = await fetch(`${API_BASE_URL}/products/${slug}`);
+  const response = await fetch(`${BACK_URL}/products/${slug}`);
   if (!response.ok) {
     throw new Error("Product not found");
   }
@@ -13,7 +18,7 @@ export const getProductBySlug = async (slug: string) => {
 };
 
 export const getAllProducts = async () => {
-  const response = await fetch(`${API_BASE_URL}/products`);
+  const response = await fetch(`${BACK_URL}/products`);
   if (!response.ok) {
     throw new Error("Products not found");
   }
@@ -22,7 +27,7 @@ export const getAllProducts = async () => {
 };
 
 export const getFeaturedProducts = async () => {
-  const response = await fetch(`${API_BASE_URL}/products?isFeatured=true`);
+  const response = await fetch(`${BACK_URL}/products?isFeatured=true`);
   if (!response.ok) {
     throw new Error("Products not found");
   }
@@ -31,10 +36,32 @@ export const getFeaturedProducts = async () => {
 };
 
 export const getShippingProductPrice = async () => {
-  const response = await fetch(`${API_BASE_URL}/products/shipping-price/cost`);
+  const response = await fetch(`${BACK_URL}/products/shipping-price/cost`);
   if (!response.ok) {
     throw new Error("Products not found");
   }
   const product = await response.json();
   return product.price;
+};
+
+export const createProduct = async (formData: FormData) => {
+  const token = await getCookie("accessToken");
+
+  const response = await fetch(`${BACK_URL}/products`, {
+    method: "POST",
+    headers: {
+      Cookie: `accessToken=${token}`,
+    },
+    body: formData,
+    credentials: "include",
+  });
+
+  const data = await response.json();
+
+  if (data.error) {
+    return { error: data.message };
+  }
+
+  revalidatePath("/admin/products/");
+  return data;
 };

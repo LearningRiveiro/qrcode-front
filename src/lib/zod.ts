@@ -524,3 +524,52 @@ export const shippingAddressSchema = z.object({
 });
 
 export type ShippingAddressFormValues = z.infer<typeof shippingAddressSchema>;
+
+export enum ProductType {
+  PHYSICAL = "PHYSICAL",
+  VIRTUAL = "VIRTUAL",
+  SUSCRIPTION = "SUSCRIPTION",
+  SHIPPING = "SHIPPING",
+}
+
+export const createProductSchema = z.object({
+  name: z
+    .string()
+    .min(1, "El nombre es requerido")
+    .max(100, "El nombre no puede exceder 100 caracteres"),
+  description: z
+    .string()
+    .max(500, "La descripción no puede exceder 500 caracteres")
+    .optional()
+    .or(z.literal("")),
+  price: z.number().min(1, "El precio tiene que ser un número positivo"),
+
+  stock: z.number().int().min(1, "El Stock es requerido "),
+
+  type: z.nativeEnum(ProductType, {
+    errorMap: () => ({ message: "Selecciona un tipo de producto válido" }),
+  }),
+  file: z.any().refine((file) => file instanceof File || file === undefined, {
+    message: "Debe ser un archivo válido",
+  }), // Para el archivo de imagen
+  isActive: z.boolean().optional().default(true),
+  isFeatured: z.boolean().optional().default(false),
+  isOnSale: z.boolean().optional().default(false),
+  discount: z
+    .number()
+    .int("El descuento debe ser un número entero")
+    .min(0, "El descuento no puede ser negativo")
+    .max(100, "El descuento no puede ser mayor a 100%")
+    .optional()
+    .or(z.literal(0)),
+  // slug: z
+  //   .string()
+  //   .min(1, "El slug es requerido")
+  //   .max(100, "El slug no puede exceder 100 caracteres")
+  //   .regex(
+  //     /^[a-z0-9-]+$/,
+  //     "El slug solo puede contener letras minúsculas, números y guiones"
+  //   ),
+});
+
+export type CreateProductType = z.infer<typeof createProductSchema>;
