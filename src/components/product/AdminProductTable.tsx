@@ -7,6 +7,9 @@ import type { Product } from "@/lib/interfaces";
 import Link from "next/link";
 import { MdDeleteOutline, MdEditSquare } from "react-icons/md";
 import Button from "../button/Button";
+import Swal from "sweetalert2";
+import { redirect } from "next/navigation";
+import { deleteProduct } from "@/actions/product-actions";
 
 interface Props {
   products: Product[];
@@ -42,6 +45,52 @@ const AdminProductsTable = ({ products }: Props) => {
     setSearchTerm("");
     setFilteredProducts(products);
     setCurrentPage(1);
+  };
+
+  const handleDelete = async (id: string) => {
+    const result = await Swal.fire({
+      title: "Estas seguro?",
+      text: "Vas a eliminar un producto",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Eliminar",
+      cancelButtonText: "Cancelar",
+      width: "350px",
+      customClass: {
+        popup: "w-[350px] mx-auto m-0",
+      },
+    });
+
+    if (result.isConfirmed) {
+      const response = await deleteProduct(id);
+
+      if (response.error) {
+        console.error("Error al eliminar el producto:", response.error);
+        Swal.fire({
+          title: "Error!",
+          text: "Error al eliminar el producto",
+          icon: "error",
+          width: "350px",
+          customClass: {
+            popup: "w-[350px] mx-auto m-0",
+          },
+        });
+      } else {
+        Swal.fire({
+          title: "Eliminado",
+          text: "El producto fue eliminado exitosamente",
+          icon: "success",
+          width: "350px",
+          timer: 2000,
+          customClass: {
+            popup: "w-[350px] mx-auto m-0",
+          },
+        });
+        redirect(`/admin/products`);
+      }
+    }
   };
 
   const paginate = (page: number) => setCurrentPage(page);
@@ -122,7 +171,7 @@ const AdminProductsTable = ({ products }: Props) => {
                 </td>
                 <td className="p-4 flex gap-5 items-center h-full">
                   <Link
-                    href={`/admin/products/edit/${product.id}`}
+                    href={`/admin/products/${product.id}/edit`}
                     className="text-gray-400 hover:text-blue-500"
                     title="Editar"
                   >
@@ -132,7 +181,10 @@ const AdminProductsTable = ({ products }: Props) => {
                     className="text-gray-400 hover:text-red-500"
                     title="Eliminar"
                   >
-                    <MdDeleteOutline size={25} />
+                    <MdDeleteOutline
+                      size={25}
+                      onClick={() => handleDelete(product.id)}
+                    />
                   </button>
                 </td>
               </tr>
@@ -221,7 +273,7 @@ const AdminProductsTable = ({ products }: Props) => {
             {/* Acciones */}
             <div className="flex justify-end gap-4 pt-3 border-t border-slate-700">
               <Link
-                href={`/admin/products/edit/${product.id}`}
+                href={`/admin/products/${product.id}/edit`}
                 className="flex items-center gap-2 text-gray-400 hover:text-blue-500 transition-colors"
                 title="Editar"
               >

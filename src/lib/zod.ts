@@ -484,7 +484,7 @@ export type Plan = {
   expires: string;
 };
 
-export type CompanyContact = {
+type CompanyContact = {
   id: string;
   name: string;
   email: string;
@@ -562,14 +562,51 @@ export const createProductSchema = z.object({
     .max(100, "El descuento no puede ser mayor a 100%")
     .optional()
     .or(z.literal(0)),
-  // slug: z
-  //   .string()
-  //   .min(1, "El slug es requerido")
-  //   .max(100, "El slug no puede exceder 100 caracteres")
-  //   .regex(
-  //     /^[a-z0-9-]+$/,
-  //     "El slug solo puede contener letras minúsculas, números y guiones"
-  //   ),
 });
 
 export type CreateProductType = z.infer<typeof createProductSchema>;
+
+export const updateProductSchema = z
+  .object({
+    id: z.string(),
+    name: z
+      .string()
+      .min(1, "El nombre es requerido")
+      .max(100, "El nombre no puede exceder 100 caracteres")
+      .optional(),
+    description: z
+      .string()
+      .max(500, "La descripción no puede exceder 500 caracteres")
+      .optional(),
+    price: z.number().min(0.01, "El precio debe ser mayor a 0").optional(),
+    stock: z.number().int().min(0, "El stock no puede ser negativo").optional(),
+    type: z.nativeEnum(ProductType).optional(),
+    file: z
+      .any()
+      .refine(
+        (file) => file instanceof File || file === undefined || file === null,
+        {
+          message: "Debe ser un archivo válido",
+        }
+      )
+      .optional(),
+    isActive: z.boolean().optional(),
+    isFeatured: z.boolean().optional(),
+    isOnSale: z.boolean().optional(),
+    discount: z.number().int().min(0).max(100).optional().nullable(),
+  })
+  .refine(
+    (data) => {
+      // Si isOnSale es true, discount debe estar presente y ser mayor a 0
+      if (data.isOnSale && (!data.discount || data.discount <= 0)) {
+        return false;
+      }
+      return true;
+    },
+    {
+      message: "El descuento es requerido cuando el producto está en oferta",
+      path: ["discount"],
+    }
+  );
+
+export type UpdateProductType = z.infer<typeof updateProductSchema>;

@@ -17,6 +17,15 @@ export const getProductBySlug = async (slug: string) => {
   return product;
 };
 
+export const findProductById = async (id: string) => {
+  const response = await fetch(`${BACK_URL}/products/${id}`);
+  if (!response.ok) {
+    throw new Error("Product not found");
+  }
+  const product = await response.json();
+  return product;
+};
+
 export const getAllProducts = async () => {
   const response = await fetch(`${BACK_URL}/products`);
   if (!response.ok) {
@@ -63,5 +72,47 @@ export const createProduct = async (formData: FormData) => {
   }
 
   revalidatePath("/admin/products/");
+  return data;
+};
+
+export const updateProduct = async (id: string, formData: FormData) => {
+  const token = await getCookie("accessToken");
+
+  const response = await fetch(`${BACK_URL}/products/${id}`, {
+    method: "PATCH", // Use PUT method for updates
+    headers: {
+      Cookie: `accessToken=${token}`,
+    },
+    body: formData,
+    credentials: "include",
+  });
+
+  const data = await response.json();
+
+  if (data.error) {
+    return { error: data.message };
+  }
+
+  revalidatePath("/admin/products/");
+  return data;
+};
+
+export const deleteProduct = async (id: string) => {
+  const token = await getCookie("accessToken");
+  const response = await fetch(`${BACK_URL}/products/${id}`, {
+    method: "DELETE",
+    headers: {
+      "Content-Type": "application/json",
+      Cookie: `accessToken=${token}`,
+    },
+    credentials: "include",
+  });
+
+  const data = await response.json();
+
+  if (data.error) {
+    return { error: data.message };
+  }
+
   return data;
 };

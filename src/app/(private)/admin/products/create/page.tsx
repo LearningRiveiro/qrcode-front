@@ -1,4 +1,4 @@
-import { CreateProductForm } from "@/components/product/ProductForm";
+import { CreateProductForm } from "@/components/product/CreateProductForm";
 import React from "react";
 
 const CreateProductPage = () => {
