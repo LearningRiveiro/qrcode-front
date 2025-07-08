@@ -12,6 +12,7 @@ type UpdateProfileTypeExtended = UpdateProfileType & {
   qrcode?: {
     code: string;
     suscription?: {
+      id?: string;
       endDate?: string;
       startDate?: string;
       status?: string;
@@ -30,7 +31,13 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileTypeExtended }) => {
     documentNumber = "N/A",
     insuranceProvider = "N/A",
     insuranceNumber = "N/A",
-    qrcode: { suscription: { status = "Desconocido", endDate = "" } = {} } = {},
+    qrcode: {
+      suscription: {
+        status = "Desconocido",
+        endDate = "",
+        id: suscriptionId = "",
+      } = {},
+    } = {},
   } = profile;
 
   return (
@@ -144,7 +151,7 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileTypeExtended }) => {
             title="Renovar suscripción"
             variant="success"
             size="full"
-            href={`/profile/qrcode/renew?profileId=${profile.id}`}
+            href={`/profile/qrcode/renew?suscription=${suscriptionId}`}
             className="mt-10"
           >
             Renovar Suscripción
