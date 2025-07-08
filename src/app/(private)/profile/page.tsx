@@ -73,6 +73,7 @@ const ProfilePage = async () => {
                       <Image
                         width={100}
                         height={100}
+                        priority
                         src={profile.image}
                         alt="Perfil"
                         className="w-32 h-32 object-cover rounded-full mx-auto"
