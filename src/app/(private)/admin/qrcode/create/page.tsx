@@ -1,4 +1,5 @@
 import { fetchAllPlans } from "@/actions/plans-action";
+import { getPhysicalProducts } from "@/actions/product-actions";
 import { getCompanies } from "@/actions/qrcode-actions";
 import { QrCodeForm } from "@/components/qrcodes/QrCodeForm";
 import { Plan } from "@/lib/zod";
@@ -9,6 +10,10 @@ const QrCodePageCreate = async () => {
 
   const plans = await fetchAllPlans();
 
+  const products = await getPhysicalProducts();
+
+  console.log(products);
+
   const defaultPlan = plans.find((plan: Plan) => plan.type === "ANUAL");
 
   return (
@@ -16,6 +21,7 @@ const QrCodePageCreate = async () => {
       <QrCodeForm
         companies={companies}
         plans={plans}
+        products={products}
         defaultPlan={defaultPlan}
       />
     </div>

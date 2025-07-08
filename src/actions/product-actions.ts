@@ -3,6 +3,7 @@
 import { getCookie } from "@/lib/helpers";
 import { CartProduct } from "../store/cart-store";
 import { revalidatePath } from "next/cache";
+import { Product } from "@/lib/interfaces";
 // import { revalidatePath } from "next/cache";
 
 const BACK_URL =
@@ -115,4 +116,13 @@ export const deleteProduct = async (id: string) => {
   }
 
   return data;
+};
+
+export const getPhysicalProducts = async () => {
+  const response = await fetch(`${BACK_URL}/products?type=PHYSICAL`);
+  if (!response.ok) {
+    throw new Error("Products not found");
+  }
+  const products: Product[] = await response.json();
+  return products;
 };

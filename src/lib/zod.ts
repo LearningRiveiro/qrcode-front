@@ -138,6 +138,7 @@ export const createQrCodeSchema = object({
   type: z.string().optional(),
   concept: z.string().optional(),
   companyId: z.string().optional().nullable(),
+  productId: z.string().optional().nullable(),
   planId: z.string(),
 });
 

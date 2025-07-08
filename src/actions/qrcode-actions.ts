@@ -32,6 +32,7 @@ export interface QrCode {
   activatedAt: Date | null;
   isActive: boolean;
   company?: CompanyName;
+  productId?: string;
 }
 
 export const generateCode = async (
@@ -39,7 +40,8 @@ export const generateCode = async (
   isVirtual: boolean,
   concept: string,
   planId: string,
-  companyId: string | null
+  companyId: string | null,
+  productId: string | null
 ) => {
   const token = await getCookie("accessToken");
   const today = moment().format("DD/MM/YYYY");
@@ -59,6 +61,7 @@ export const generateCode = async (
           concept,
           planId,
           companyId,
+          productId,
         }),
 
         credentials: "include",

@@ -10,14 +10,17 @@ import { createQrCodeSchema, Plan } from "@/lib/zod";
 import { useRouter } from "next/navigation";
 import Button from "../button/Button";
 import { Company, generateCode } from "@/actions/qrcode-actions";
+import { Product } from "@/lib/interfaces";
 
 export const QrCodeForm = ({
   companies,
   plans,
   defaultPlan,
+  products,
 }: {
   companies: Company[];
   plans: Plan[];
+  products: Product[];
   defaultPlan: Plan;
 }) => {
   const [error, setError] = useState<string | null>(null);
@@ -30,12 +33,15 @@ export const QrCodeForm = ({
     resolver: zodResolver(createQrCodeSchema),
     defaultValues: {
       quantity: 1,
-      type: "fisico",
+      type: "virtual",
       concept: "",
       companyId: null,
+      productId: null,
       planId: defaultPlan?.id,
     },
   });
+
+  const selectedType = form.watch("type");
 
   async function onSubmit(values: z.infer<typeof createQrCodeSchema>) {
     let isVirtual = false;
@@ -50,12 +56,23 @@ export const QrCodeForm = ({
     const companyId =
       values.companyId && values.companyId !== "" ? values.companyId : null;
 
+    const productId =
+      values.productId && values.productId !== "" ? values.productId : null;
+
+    // console.log({
+    //   data: values,
+    //   isVirtual,
+    //   companyId,
+    //   productId,
+    // });
+
     const savedCodes = await generateCode(
       values.quantity,
       isVirtual,
       values.concept?.toUpperCase() || "",
       values.planId,
-      companyId
+      companyId,
+      productId
     );
 
     if (savedCodes.ok) {
@@ -90,7 +107,7 @@ export const QrCodeForm = ({
         </div>
 
         <div>
-          <label className="mt-3 block text-sm font-medium">Género</label>
+          <label className="mt-3 block text-sm font-medium">Tipo</label>
           <select
             {...form.register("type")}
             className="mt-1 block w-full p-2 border border-gray-300 bg-slate-700 text-white rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
@@ -141,6 +158,28 @@ export const QrCodeForm = ({
             </p>
           )}
         </div>
+        {selectedType === "fisico" && (
+          <div>
+            <label className="mt-3 block text-sm font-medium">Producto</label>
+            <select
+              {...form.register("productId")}
+              className="mt-1 block w-full p-2 border border-gray-300 bg-slate-700 text-white rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            >
+              <option value="">Seleccione un Producto</option>
+
+              {products.map((product: Product) => (
+                <option key={product.id} value={product.id}>
+                  {product.name}
+                </option>
+              ))}
+            </select>
+            {form.formState.errors.productId && (
+              <p className="mt-2 text-sm text-red-600">
+                {form.formState.errors.productId?.message}
+              </p>
+            )}
+          </div>
+        )}
 
         <div>
           <label className="mt-3 block text-sm font-medium">Plan</label>

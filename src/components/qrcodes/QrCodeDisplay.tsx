@@ -31,6 +31,9 @@ interface DistinctGroup {
   company: {
     name: string;
   };
+  product: {
+    name: string;
+  };
 }
 
 interface QrCodeDisplayProps {
@@ -175,8 +178,8 @@ const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({ distinctGroups }) => {
             );
             // Agregar formato de fecha
             const texto = group.company?.name
-              ? `${group.group} - ${group.company.name} - ${createdAt}`
-              : `${group.group} - ${createdAt}`;
+              ? `${group.company.name} - ${createdAt}`
+              : `${group.product?.name} - ${createdAt}`;
 
             return (
               <option key={index} value={group.group}>
@@ -253,6 +256,7 @@ const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({ distinctGroups }) => {
                 <Image src={qr.url!} alt={qr.code} width={180} height={180} />
                 {/* {qr.toPrint && <p>{qr.toPrint.getDay()}</p>} */}
                 <p className="text-center text-sm">{qr.toPrint}</p>
+                <p className="text-center text-sm">{qr.toStock}</p>
 
                 <div
                   className={`flex justify-center items-center w-[180px] py-2 ${

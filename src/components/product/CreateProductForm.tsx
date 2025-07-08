@@ -75,7 +75,7 @@ export const CreateProductForm = () => {
       setError(response.error);
       setIsPending(false);
     } else {
-      setMessage("Perfil creado exitosamente");
+      setMessage("Producto creado exitosamente");
       setIsPending(false);
       // Redirigir o realizar otra acción después de crear el perfil
       setTimeout(() => {
