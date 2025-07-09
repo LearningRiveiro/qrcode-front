@@ -30,23 +30,25 @@ const ProductCard = ({ product }: { product: CartProduct }) => {
       key={product.id}
       className="flex flex-col items-center justify-start min-w-[400px] md:min-w-[300px] pt-3 border-2 border-gray-500 rounded-lg shadow-lg shadow-gray-500/50"
     >
-      <Link href={`/products/${product.slug}?origin=/`}>
-        {!product.image && <BsQrCode size={150} />}
-        {product.image && (
-          <Image
-            src={product.image}
-            alt={product.name}
-            width={160}
-            height={160}
-            style={{
-              objectFit: "cover",
-              objectPosition: "center",
-              borderRadius: "8px",
-            }}
-            priority
-          />
-        )}
-      </Link>
+      <div className="flex justify-center items-center min-h-[200px] w-full">
+        <Link href={`/products/${product.slug}?origin=/`}>
+          {!product.image && <BsQrCode size={150} />}
+          {product.image && (
+            <Image
+              src={product.image}
+              alt={product.name}
+              width={160}
+              height={160}
+              style={{
+                objectFit: "cover",
+                objectPosition: "center",
+                borderRadius: "8px",
+              }}
+              priority
+            />
+          )}
+        </Link>
+      </div>
       <h2 className="text-center text-md font-bold mt-2">{product.name}</h2>
       <div className="text-center text-sm text-gray-400 font-bold mt-2">
         {product.isOnSale && product.discount ? (

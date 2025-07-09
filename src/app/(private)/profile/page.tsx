@@ -101,7 +101,7 @@ const ProfilePage = async () => {
                     variant="success"
                     size="sm"
                     type="button"
-                    href={`/profile/qrcode/renew/?suscription=${profile.qrcode.suscription.id}`}
+                    href={`/profile/qrcode/renew/?profile=${profile.id}`}
                   />
                 )}
               </div>
