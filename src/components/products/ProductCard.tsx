@@ -10,6 +10,9 @@ import Button from "../button/Button";
 const ProductCard = ({ product }: { product: CartProduct }) => {
   //const addProductTocart = useCartStore((state) => state.addProductTocart);
   const addProductTocart = useCartStore((state) => state.addProductTocart);
+  const cart = useCartStore((state) => state.cart);
+
+  const hasSuscription = cart.some((item) => item.type === "SUSCRIPTION");
 
   const handleClick = () => {
     addProductTocart({ ...product, quantity: 1 });
@@ -64,9 +67,18 @@ const ProductCard = ({ product }: { product: CartProduct }) => {
           <span className="text-xl font-medium">${product.price}</span>
         )}
       </div>
-      <div className="flex items-center justify-center mt-2">
-        <Button size="sm" title="Agregar al carrito" onClick={handleClick} />
-      </div>
+      {!hasSuscription && (
+        <div className="flex items-center justify-center mt-2">
+          <Button size="sm" title="Agregar al carrito" onClick={handleClick} />
+        </div>
+      )}
+      {hasSuscription && (
+        <div className="flex items-center justify-center my-2">
+          <p className="text-red-500 text-sm">
+            La renovación ya esta en el carrito
+          </p>
+        </div>
+      )}
     </div>
   );
 };

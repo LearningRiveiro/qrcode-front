@@ -10,6 +10,7 @@ import { useShippingAddressStore } from "@/store/address/shipping-address-store"
 import { useRouter } from "next/navigation";
 import { createOrder, CreateOrderType } from "@/actions/order-action";
 import { getShippingProductPrice } from "@/actions/product-actions";
+import { useSuscriptionStore } from "@/store/suscription-store";
 
 const SumaryOrder = () => {
   const cart = useCartStore((state) => state.cart);
@@ -28,6 +29,8 @@ const SumaryOrder = () => {
   const [isPlacingOrder, setIsPlacingOrder] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [shippingPrice, setShippingPrice] = useState(0);
+
+  const suscriptionId = useSuscriptionStore((state) => state.suscriptionId);
 
   useEffect(() => {
     const hasPhysicalProducts = cart.some(
@@ -55,6 +58,7 @@ const SumaryOrder = () => {
     const orderPayload: CreateOrderType = {
       items: productsToOrder,
       orderAddress: orderAddress,
+      suscriptionId: suscriptionId || undefined,
     };
 
     if (shippingAddress.firstName) {

@@ -95,13 +95,14 @@ const ProfilePage = async () => {
                     href={`/profile/emergency-contacts/create?profileId=${profile.id}`}
                   />
                 )}
+
                 {profile.qrcode.suscription.status === "EXPIRED" && (
                   <Button
                     title="Renovar Suscripción"
                     variant="success"
                     size="sm"
                     type="button"
-                    href={`/profile/qrcode/renew/?profile=${profile.id}`}
+                    href={`/profile/qrcode/renew/?suscription=${profile.qrcode.suscription.id}`}
                   />
                 )}
               </div>

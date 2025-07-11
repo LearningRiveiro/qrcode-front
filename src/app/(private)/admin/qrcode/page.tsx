@@ -7,6 +7,8 @@ import React from "react";
 const QrCodeList = async () => {
   const distinctGroups = await getDistinctGroups();
 
+  console.log(distinctGroups);
+
   return (
     <div className="flex flex-col items-center justify-center w-full h-full p-4 bg-gray-800 text-white">
       <div className="flex justify-end  mb-4 container mx-auto">

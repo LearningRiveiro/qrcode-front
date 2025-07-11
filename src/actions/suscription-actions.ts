@@ -57,3 +57,25 @@ export async function getSuscriptionById(id: string) {
     return { ok: false, error: "Halgo salio mal" };
   }
 }
+
+// export const renewSuscription = async (id: string, planId: string) => {
+//   const token = await getCookie("accessToken");
+
+//   const response = await fetch(`${BACK_URL}/suscriptions/renew/${id}`, {
+//     method: "PATCH", // Use PUT method for updates
+//     headers: {
+//       "Content-Type": "application/json",
+//       Cookie: `accessToken=${token}`,
+//     },
+//     body: JSON.stringify(planId),
+//     credentials: "include",
+//   });
+
+//   const data = await response.json();
+
+//   if (data.error) {
+//     return { error: data.message };
+//   }
+
+//   return { ok: true, data };
+// };

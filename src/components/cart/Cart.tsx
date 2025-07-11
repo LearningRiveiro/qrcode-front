@@ -44,23 +44,27 @@ const ProductsInCart = () => {
             <p className="text-gray-400">${formatNumber(item.price)}</p>
           </div>
 
-          <QuantitySelector
-            quantity={item.quantity}
-            onQuantityChanged={(quantity) =>
-              updateProductQuantity(item, quantity)
-            }
-          />
-          <div className="flex items-center h-10 ">
-            <Button
-              variant="secondary"
-              size="md"
-              title="Eliminar"
-              onClick={() => removeProduct(item)}
-              className="text-2xl bg-transparent hover:text-red-500"
-            >
-              x
-            </Button>
-          </div>
+          {item.type !== "SUSCRIPTION" && (
+            <>
+              <QuantitySelector
+                quantity={item.quantity}
+                onQuantityChanged={(quantity) =>
+                  updateProductQuantity(item, quantity)
+                }
+              />
+              <div className="flex items-center h-10 ">
+                <Button
+                  variant="secondary"
+                  size="md"
+                  title="Eliminar"
+                  onClick={() => removeProduct(item)}
+                  className="text-2xl bg-transparent hover:text-red-500"
+                >
+                  x
+                </Button>
+              </div>
+            </>
+          )}
         </div>
       ))}
     </>

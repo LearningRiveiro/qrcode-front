@@ -126,3 +126,12 @@ export const getPhysicalProducts = async () => {
   const products: Product[] = await response.json();
   return products;
 };
+
+export const getProductByType = async (type: string) => {
+  const response = await fetch(`${BACK_URL}/products/${type}`);
+  if (!response.ok) {
+    throw new Error("Product not found");
+  }
+  const product = await response.json();
+  return product;
+};

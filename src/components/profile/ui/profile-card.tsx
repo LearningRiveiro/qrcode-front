@@ -40,6 +40,16 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileTypeExtended }) => {
     } = {},
   } = profile;
 
+  const today = new Date();
+  const twoDaysFromNow = new Date();
+  twoDaysFromNow.setDate(
+    today.getDate() + Number(process.env.RENEW_AFTER_DAYS)
+  );
+
+  const expirationDate = profile.qrcode?.suscription?.endDate
+    ? new Date(profile.qrcode.suscription.endDate)
+    : null;
+
   return (
     <div className="w-full md:max-w-[600px]  p-3 border border-gray-400 rounded-md shadow-lg shadow-black">
       <div className="w-full flex justify-end gap-5">
@@ -146,6 +156,21 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileTypeExtended }) => {
             </span>
           </div>
         )}
+
+        {profile.qrcode?.suscription?.status === "ACTIVE" &&
+          expirationDate &&
+          expirationDate <= twoDaysFromNow && (
+            <Button
+              title="Renovar suscripción"
+              variant="success"
+              size="full"
+              href={`/profile/qrcode/renew?suscription=${suscriptionId}`}
+              className="mt-10"
+            >
+              Renovar Suscripción antes del vencimiento
+            </Button>
+          )}
+
         {profile.qrcode?.suscription?.status === "EXPIRED" && (
           <Button
             title="Renovar suscripción"

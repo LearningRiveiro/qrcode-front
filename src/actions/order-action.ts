@@ -6,6 +6,7 @@ export interface CreateOrderType {
   items: Item[];
   orderAddress: Address;
   shippingAddress?: Address;
+  suscriptionId?: string;
 }
 
 export interface Item {
