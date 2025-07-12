@@ -12,9 +12,9 @@ const QrCodePageCreate = async () => {
 
   const products = await getPhysicalProducts();
 
-  console.log(products);
-
-  const defaultPlan = plans.find((plan: Plan) => plan.type === "ANUAL");
+  const defaultPlan = plans.find(
+    (plan: Plan) => plan.type === "ANUAL" && plan.companyId === null
+  );
 
   return (
     <div className="flex  w-7/8 min-h-custom justify-center p-4 items-center ">

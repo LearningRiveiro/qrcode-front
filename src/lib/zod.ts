@@ -130,6 +130,8 @@ export const updatePlanSchema = z.object({
     .int()
     .positive({ message: "Expira debe ser un número positivo" })
     .optional(),
+  renewalByCompany: z.boolean().optional(),
+  companyId: z.string().optional().nullable(),
 });
 
 export const createQrCodeSchema = object({
@@ -487,6 +489,7 @@ export type Plan = {
   expires: string;
   company: Company;
   renewalByCompany: boolean;
+  companyId?: string;
 };
 
 type CompanyContact = {

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -37,11 +37,29 @@ export const QrCodeForm = ({
       concept: "",
       companyId: null,
       productId: null,
-      planId: defaultPlan?.id,
+      planId: "",
     },
   });
 
   const selectedType = form.watch("type");
+  const selectedCompanyId = form.watch("companyId");
+
+  const filteredPlans = useMemo(() => {
+    if (!selectedCompanyId || selectedCompanyId === "") {
+      return plans.filter((plan) => !plan.companyId);
+    }
+    return plans.filter((plan) => plan.companyId === selectedCompanyId);
+  }, [selectedCompanyId, plans]);
+
+  useEffect(() => {
+    const currentPlanId = form.getValues("planId");
+    const isPlanInList = filteredPlans.some(
+      (plan) => plan.id === currentPlanId
+    );
+    if (!isPlanInList) {
+      form.setValue("planId", ""); // Reset plan if not in the filtered list
+    }
+  }, [selectedCompanyId, filteredPlans, form]);
 
   async function onSubmit(values: z.infer<typeof createQrCodeSchema>) {
     let isVirtual = false;
@@ -187,9 +205,10 @@ export const QrCodeForm = ({
             {...form.register("planId")}
             className="mt-1 block w-full p-2 border border-gray-300 bg-slate-700 text-white rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
           >
-            {plans.map((plan: Plan) => (
+            <option value="">Seleccione un plan</option>
+            {filteredPlans.map((plan: Plan) => (
               <option key={plan.id} value={plan.id}>
-                {plan.type}
+                {plan.type} {plan.company?.name}
               </option>
             ))}
           </select>

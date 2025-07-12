@@ -2,10 +2,10 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
 type SuscriptionState = {
-  profileId: string | null;
+  //profileId: string | null;
   suscriptionId: string | null;
 
-  setProfileId: (id: string) => void;
+  //setProfileId: (id: string) => void;
   setSuscriptionId: (id: string) => void;
   reset: () => void;
 };
@@ -13,16 +13,16 @@ type SuscriptionState = {
 export const useSuscriptionStore = create<SuscriptionState>()(
   persist(
     (set) => ({
-      profileId: null,
+      //profileId: null,
       suscriptionId: null,
       name: null,
 
-      setProfileId: (id) => set({ profileId: id }),
+      // setProfileId: (id) => set({ profileId: id }),
       setSuscriptionId: (id) => set({ suscriptionId: id }),
 
       reset: () =>
         set({
-          profileId: null,
+          //profileId: null,
           suscriptionId: null,
         }),
     }),
