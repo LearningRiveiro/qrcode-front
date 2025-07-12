@@ -27,7 +27,7 @@ export async function fetchAllCompanies() {
     }
     const companies = data;
 
-    return { ok: true, companies };
+    return companies;
   } catch (error) {
     console.error(error);
     return { ok: false, error: "Halgo salio mal" };

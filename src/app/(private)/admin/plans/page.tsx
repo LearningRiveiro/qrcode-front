@@ -6,6 +6,8 @@ import PlansTable from "@/components/plans/plans-table";
 const PlansPage = async () => {
   const plans = await fetchAllPlans();
 
+  console.log(plans);
+
   if (plans.error) {
     return (
       <div className="w-full h-full flex flex-col justify-center items-center">

@@ -6,10 +6,10 @@ import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 
 import Button from "../button/Button";
-import { createPlanSchema, CreatePlanType } from "@/lib/zod";
+import { Company, createPlanSchema, CreatePlanType } from "@/lib/zod";
 import { createPlan } from "@/actions/plans-action";
 
-export const CreatePlanForm = () => {
+export const CreatePlanForm = ({ companies }: { companies: Company[] }) => {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -21,8 +21,12 @@ export const CreatePlanForm = () => {
       type: "",
       price: undefined,
       expires: undefined,
+      companyId: null,
+      renewalByCompany: false,
     },
   });
+
+  const companyId = form.watch("companyId");
 
   const onSubmit = async (values: CreatePlanType) => {
     setIsPending(true);
@@ -94,6 +98,53 @@ export const CreatePlanForm = () => {
             </p>
           )}
         </div>
+
+        {companies.length > 1 && (
+          <div>
+            <label className="mt-3 block text-sm font-medium">Empresa</label>
+            <select
+              {...form.register("companyId")}
+              className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm bg-slate-700 text-white sm:text-sm"
+            >
+              <option value="">Seleccione una empresa</option>
+              {companies &&
+                companies.map((company) => (
+                  <option key={company.id} value={company.id}>
+                    {company.name}
+                  </option>
+                ))}
+            </select>
+            {form.formState.errors.companyId && (
+              <p className="mt-2 text-sm text-red-600">
+                {form.formState.errors.companyId.message}
+              </p>
+            )}
+          </div>
+        )}
+
+        {companyId && (
+          <div className="mt-4">
+            <div className="flex items-center gap-3">
+              <input
+                id="renewalByCompany"
+                type="checkbox"
+                {...form.register("renewalByCompany")}
+                className="h-4 w-4 rounded border-gray-300 bg-slate-700 text-indigo-600 focus:ring-indigo-500"
+              />
+              <label
+                htmlFor="renewalByCompany"
+                className="text-sm font-medium text-gray-300"
+              >
+                ¿La renovación la gestiona la empresa?
+              </label>
+            </div>
+            {form.formState.errors.renewalByCompany && (
+              <p className="mt-2 text-sm text-red-600">
+                {form.formState.errors.renewalByCompany.message}
+              </p>
+            )}
+          </div>
+        )}
 
         {error && (
           <p className="mt-5 text-center p-2 rounded border border-red-600 text-red-600">

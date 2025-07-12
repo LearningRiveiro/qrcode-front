@@ -107,6 +107,8 @@ export const createPlanSchema = z.object({
     })
     .int()
     .positive({ message: "Expira debe ser un número positivo" }),
+  companyId: z.string().optional().nullable(),
+  renewalByCompany: z.boolean().optional().default(false),
 });
 
 export const updatePlanSchema = z.object({
@@ -483,6 +485,8 @@ export type Plan = {
   type: string;
   price: string;
   expires: string;
+  company: Company;
+  renewalByCompany: boolean;
 };
 
 type CompanyContact = {
