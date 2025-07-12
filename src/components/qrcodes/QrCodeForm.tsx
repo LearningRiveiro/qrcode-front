@@ -37,7 +37,7 @@ export const QrCodeForm = ({
       concept: "",
       companyId: null,
       productId: null,
-      planId: "",
+      planId: defaultPlan?.id || "",
     },
   });
 
