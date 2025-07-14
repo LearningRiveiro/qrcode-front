@@ -11,23 +11,18 @@ const Companies = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      try {
-        const data = await fetchAllCompanies();
+      setLoading(true); // Por si querés reutilizar el mismo fetch en otra parte
 
-        if (!data.ok) {
-          throw new Error(data.error || "Failed to fetch companies");
-        }
+      const result = await fetchAllCompanies();
 
-        setCompanies(data.companies);
-      } catch (err) {
-        if (err instanceof Error) {
-          setError(err.message);
-        } else {
-          setError("An unknown error occurred");
-        }
-      } finally {
-        setLoading(false);
+      if (result.ok) {
+        setCompanies(result.companies);
+        setError(null);
+      } else {
+        setError(result.message || "Error al cargar empresas");
       }
+
+      setLoading(false);
     };
 
     fetchData();

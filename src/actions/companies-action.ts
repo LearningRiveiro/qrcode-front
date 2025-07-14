@@ -6,10 +6,37 @@ import { getCookie } from "../lib/helpers"; // Changed to relative pathto
 
 const BACK_URL = process.env.NEXT_PUBLIC_BACK_URL;
 
-export async function fetchAllCompanies() {
-  const token = await getCookie("accessToken");
+// export async function fetchAllCompanies() {
+//   const token = await getCookie("accessToken");
 
+//   try {
+//     const response = await fetch(`${BACK_URL}/companies`, {
+//       method: "GET",
+//       headers: {
+//         "Content-Type": "application/json",
+//         Cookie: `accessToken=${token}`,
+//       },
+//       credentials: "include",
+//     });
+
+//     const data = await response.json();
+
+//     if (data.error) {
+//       console.error(data.message);
+//       return { ok: false, error: data.message };
+//     }
+//     const companies = data;
+
+//     return companies;
+//   } catch (error) {
+//     console.error(error);
+//     return { ok: false, error: "Halgo salio mal" };
+//   }
+// }
+export async function fetchAllCompanies() {
   try {
+    const token = await getCookie("accessToken");
+
     const response = await fetch(`${BACK_URL}/companies`, {
       method: "GET",
       headers: {
@@ -19,18 +46,21 @@ export async function fetchAllCompanies() {
       credentials: "include",
     });
 
+    if (!response.ok) {
+      const errorBody = await response.json();
+      throw new Error(errorBody?.message || "Error al obtener las empresas");
+    }
+
     const data = await response.json();
 
-    if (data.error) {
-      console.error(data.message);
-      return { ok: false, error: data.message };
-    }
-    const companies = data;
-
-    return companies;
+    return { ok: true, companies: data };
   } catch (error) {
-    console.error(error);
-    return { ok: false, error: "Halgo salio mal" };
+    console.error("fetchAllCompanies Error:", error);
+    return {
+      ok: false,
+      message:
+        error instanceof Error ? error.message : "Ocurrió un error inesperado",
+    };
   }
 }
 
