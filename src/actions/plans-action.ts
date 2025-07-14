@@ -80,3 +80,21 @@ export const updatePlan = async (data: UpdatePlanType, id: string) => {
 
   return plan;
 };
+
+export const deletePlan = async (id: string) => {
+  const cookie = await getCookie("accessToken");
+  const response = await fetch(`${BACK_URL}/suscription-plan/${id}`, {
+    method: "DELETE",
+    headers: {
+      "Content-Type": "application/json",
+      Cookie: `accessToken=${cookie}`,
+    },
+  });
+
+  const plan = await response.json();
+  if (plan.error) {
+    return { error: plan.message };
+  }
+
+  return plan;
+};

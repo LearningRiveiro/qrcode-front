@@ -41,9 +41,10 @@ export const CreatePlanForm = ({ companies }: { companies: Company[] }) => {
       setIsPending(false);
     } else {
       setMessage("Plan creado exitosamente");
-      setIsPending(false);
+
       setTimeout(() => {
         router.replace("/admin/plans");
+        setIsPending(false);
       }, 2000);
     }
   };

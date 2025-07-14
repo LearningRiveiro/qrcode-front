@@ -3,12 +3,56 @@
 import type { Plan } from "@/lib/zod"; // Assuming Plan type is defined here
 import { MdDeleteOutline, MdEditSquare } from "react-icons/md";
 import Link from "next/link";
+import Swal from "sweetalert2";
+import { redirect } from "next/navigation";
+import { deletePlan } from "@/actions/plans-action";
 // import { Company } from "../../lib/zod";
 
 const PlansTable = ({ plans }: { plans: Plan[] }) => {
-  const handleDelete = (id: string) => {
-    console.log(id);
-    //TODO: implementar
+  const handleDelete = async (id: string) => {
+    const result = await Swal.fire({
+      title: "Estas seguro?",
+      text: "Vas a eliminar un plan",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Eliminar",
+      cancelButtonText: "Cancelar",
+      width: "350px",
+      customClass: {
+        popup: "w-[350px] mx-auto m-0",
+      },
+    });
+
+    if (result.isConfirmed) {
+      const response = await deletePlan(id);
+
+      if (response.error) {
+        console.error("Error al eliminar el plan:", response.error);
+        Swal.fire({
+          title: "Error!",
+          text: response.error,
+          icon: "error",
+          width: "350px",
+          customClass: {
+            popup: "w-[350px] mx-auto m-0",
+          },
+        });
+      } else {
+        Swal.fire({
+          title: "Eliminado",
+          text: response.message,
+          icon: "success",
+          width: "350px",
+          timer: 2000,
+          customClass: {
+            popup: "w-[350px] mx-auto m-0",
+          },
+        });
+        redirect(`/admin/plans`);
+      }
+    }
   };
 
   return (

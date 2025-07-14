@@ -132,9 +132,11 @@ const SumaryOrder = () => {
         />
       </div>
 
-      <div className="flex justify-center items-center text-xl font-semibold  text-white p-2 rounded-lg my-2">
-        <p className="text-red-500 text-sm">{errorMessage}</p>
-      </div>
+      {errorMessage && (
+        <div className="flex justify-center items-center text-xl font-semibold  text-white p-2 rounded-lg my-2 border border-red-500 mt-2">
+          <p className="text-red-500 text-sm">{errorMessage}</p>
+        </div>
+      )}
     </div>
   );
 };

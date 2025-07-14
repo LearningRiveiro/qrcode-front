@@ -177,15 +177,17 @@ const AdminProductsTable = ({ products }: Props) => {
                   >
                     <MdEditSquare size={25} />
                   </Link>
-                  <button
-                    className="text-gray-400 hover:text-red-500"
-                    title="Eliminar"
-                  >
-                    <MdDeleteOutline
-                      size={25}
-                      onClick={() => handleDelete(product.id)}
-                    />
-                  </button>
+                  {product.isDeleted === false && (
+                    <button
+                      className="text-gray-400 hover:text-red-500"
+                      title="Eliminar"
+                    >
+                      <MdDeleteOutline
+                        size={25}
+                        onClick={() => handleDelete(product.id)}
+                      />
+                    </button>
+                  )}
                 </td>
               </tr>
             ))}

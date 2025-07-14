@@ -356,6 +356,7 @@ interface EditProductFormProps {
     discount?: number;
     image?: string;
     isActive?: boolean;
+    isDeleted?: boolean;
   };
 }
 
@@ -383,13 +384,14 @@ export const EditProductForm = ({ product }: EditProductFormProps) => {
       isActive: product.isActive ?? true, // ✅ Valor por defecto consistente
       isFeatured: product.isFeatured ?? false,
       isOnSale: product.isOnSale ?? false,
+      isDeleted: product.isDeleted ?? false,
       file: undefined,
     },
     mode: "onChange", // ✅ Validación en tiempo real
   });
 
   // Observar el valor de isOnSale directamente del formulario
-  const isOnSale = form.watch("isOnSale");
+  const isOnSale = form.watch("isOnSale"); // ✅ Validación en tiempo real
 
   const onSubmit = async (values: UpdateProductType) => {
     console.log("Valores del formulario:", values);
@@ -413,6 +415,7 @@ export const EditProductForm = ({ product }: EditProductFormProps) => {
       formData.append("isActive", values.isActive ? "true" : "false");
       formData.append("isFeatured", values.isFeatured ? "true" : "false");
       formData.append("isOnSale", values.isOnSale ? "true" : "false");
+      formData.append("isDeleted", values.isDeleted ? "true" : "false");
 
       if (values.discount && values.discount > 0) {
         formData.append("discount", values.discount.toString());
@@ -561,6 +564,15 @@ export const EditProductForm = ({ product }: EditProductFormProps) => {
                   className="mr-2 w-4 h-4 text-indigo-600 bg-slate-700 border-gray-300 rounded focus:ring-indigo-500"
                 />
                 <span className="text-sm">En Oferta</span>
+              </label>
+
+              <label className="flex items-center">
+                <input
+                  type="checkbox"
+                  {...form.register("isDeleted")}
+                  className="mr-2 w-4 h-4 text-indigo-600 bg-slate-700 border-gray-300 rounded focus:ring-indigo-500"
+                />
+                <span className="text-sm">Eliminado</span>
               </label>
             </div>
           </div>
