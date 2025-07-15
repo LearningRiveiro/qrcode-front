@@ -20,6 +20,9 @@ export interface ExtendedProfile {
   qrcode: {
     code: string;
     isBlocked: boolean;
+    suscription: {
+      status: string;
+    };
   };
 }
 
@@ -77,12 +80,19 @@ export const TokenForm = ({ code }: { code: string }) => {
       setIsPending(false);
     }
 
-    console.log(response);
-
     setProfile(response.data);
     setIsPending(false);
 
     form.reset();
+  }
+  if (profile?.qrcode?.suscription?.status === "EXPIRED") {
+    return (
+      <div className="  flex flex-col justify-center items-center w-full h-full ">
+        <h3 className="text-center text-3xl font-bold">
+          Este perfil tiene la suscripción expirada
+        </h3>
+      </div>
+    );
   }
 
   if (profile?.qrcode?.isBlocked) {

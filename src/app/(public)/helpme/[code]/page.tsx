@@ -7,11 +7,23 @@ const Page = async ({ params }: { params: { code: string } }) => {
 
   const profile = await getProfileByCode(code);
 
+  console.log(profile);
+
   if (profile.error) {
     return (
       <div className="container mx-auto flex flex-col justify-center items-center w-screen ">
         <h3 className="text-center text-3xl font-bold">
           No se encontro el perfil
+        </h3>
+      </div>
+    );
+  }
+
+  if (profile.status.status === "EXPIRED") {
+    return (
+      <div className="container mx-auto flex flex-col justify-center items-center w-screen ">
+        <h3 className="text-center text-3xl font-bold">
+          Este perfil tiene la suscripción expirada
         </h3>
       </div>
     );
@@ -28,7 +40,7 @@ const Page = async ({ params }: { params: { code: string } }) => {
   }
 
   return (
-    <div className="container mx-auto flex flex-col justify-start items-center w-screen mt-10">
+    <div className=" flex flex-col justify-start items-center w-full h-full mt-10">
       <GeolocationHandler profileId={profile.id} />
       <ProfileComponent profile={profile} code={code} />
     </div>

@@ -243,7 +243,7 @@ const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({ distinctGroups }) => {
             </Button>
             <Button
               type="button"
-              title="bloquear"
+              title={filteredQrs[0]?.isBlocked ? "desbloquear" : "bloquear"}
               onClick={handleBlocked}
               variant="primary"
               size="sm"

@@ -3,7 +3,7 @@ import React from "react";
 
 export const Footer = () => {
   return (
-    <div className="  flex bg-gray-900 text-blue-300   py-8 gap-10 justify-center g items-center text-xs ">
+    <div className="  flex bg-gray-900 text-blue-300   py-8 gap-10 justify-center g items-center text-xs w-full ">
       <Link href="/" className="mx-5 hover:text-white">
         <span className={`antialiased font-bold`}>HelpMe </span>
         <span>

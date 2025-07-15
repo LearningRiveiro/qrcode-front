@@ -38,7 +38,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="h-16 px-4 md:px-10 py-2 bg-gray-900 flex items-center justify-between relative">
+    <nav className="h-16 px-4 md:px-10 py-2 bg-gray-900 flex items-center justify-between relative w-full">
       {/* logo */}
       <Link href="/" className="text-white font-bold text-lg z-20">
         HelpMe

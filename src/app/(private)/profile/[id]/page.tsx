@@ -69,6 +69,16 @@ const Profile = async ({ params }: ProfilePageProps) => {
     );
   }
 
+  if (response.qrcode.isBlocked) {
+    return (
+      <div className="p-5 flex flex-col justify-center items-center gap-5 bg-gray-800 w-full h-full">
+        <h1 className="text-3xl font-bold">
+          Este perfil está bloqueado por falta de pago
+        </h1>
+      </div>
+    );
+  }
+
   return (
     <div className="w-full h-full bg-gray-800 flex flex-col justify-start items-center gap-5 p-5 ">
       {/* <Link href="/profile">
@@ -85,7 +95,6 @@ const Profile = async ({ params }: ProfilePageProps) => {
               width={205}
               height={205}
               className="mt-3"
-              priority
             />
 
             <QrCodeDownloadButton url={response.qrcode.url} />

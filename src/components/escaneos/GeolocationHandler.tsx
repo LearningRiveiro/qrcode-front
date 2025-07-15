@@ -53,7 +53,7 @@ const GeolocationHandler = ({ profileId }: GeolocationHandlerProps) => {
     registerGeolocation(); // Registrar geolocalización una vez que las coordenadas estén disponibles
   }, [coordinates, profileId]); // Ejecutar cuando las coordenadas cambien
 
-  return loading ? <p>Loading</p> : null;
+  return loading ? <p></p> : null;
 
   // No necesitas renderizar nada aquí
 };

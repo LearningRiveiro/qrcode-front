@@ -31,7 +31,7 @@ const ProductCard = ({ product }: { product: CartProduct }) => {
   return (
     <div
       key={product.id}
-      className="flex flex-col items-center justify-start min-w-[400px] md:min-w-[300px] pt-3 border-2 border-gray-500 rounded-lg shadow-lg shadow-gray-500/50"
+      className="flex flex-col items-center justify-start min-w-[350px] lg:min-w-[350px] pt-3 border-2 border-gray-500 rounded-lg shadow-lg shadow-gray-500/50"
     >
       <div className="flex justify-center items-center min-h-[200px] w-full">
         <Link href={`/products/${product.slug}?origin=/`}>
