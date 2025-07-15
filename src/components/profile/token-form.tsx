@@ -17,6 +17,10 @@ export interface ExtendedProfile {
   medicalHistory: MedicalHistory;
   medications: Medication[];
   referenceDoctors: ReferenceDoctor[];
+  qrcode: {
+    code: string;
+    isBlocked: boolean;
+  };
 }
 
 export interface MedicalHistory {
@@ -73,10 +77,22 @@ export const TokenForm = ({ code }: { code: string }) => {
       setIsPending(false);
     }
 
+    console.log(response);
+
     setProfile(response.data);
     setIsPending(false);
 
     form.reset();
+  }
+
+  if (profile?.qrcode?.isBlocked) {
+    return (
+      <div className=" flex flex-col justify-center items-center w-full h-full ">
+        <h3 className="text-center text-3xl font-bold">
+          Este perfil está bloqueado por falta de pago
+        </h3>
+      </div>
+    );
   }
 
   return (

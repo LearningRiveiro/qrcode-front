@@ -50,6 +50,7 @@ const ProfilePage = async () => {
             qrcode: {
               code: string;
               suscription: { id: string; status: string };
+              isBlocked: boolean;
             };
             emergencyContacts: [];
           }) => (
@@ -60,7 +61,11 @@ const ProfilePage = async () => {
               <div className="border border-gray-400 rounded-md hover:border-slate-200 hover:shadow-lg">
                 <Link
                   className="hover:text-slate-200"
-                  href={`/profile/${profile.id}`}
+                  href={
+                    !profile.qrcode.isBlocked
+                      ? `/profile/${profile.id}`
+                      : "/profile"
+                  }
                 >
                   <div className=" flex  flex-col min-w-[300px] justify-between items-center gap-2 p-5 rounded-md">
                     {!profile.image && (
@@ -86,25 +91,33 @@ const ProfilePage = async () => {
                 </Link>
               </div>
               <div className="w-full flex  flex-col justify-center items-center ">
-                {profile.emergencyContacts.length < 1 && (
-                  <Button
-                    title="Agregar contacto de emergencia"
-                    variant="success"
-                    size="sm"
-                    type="button"
-                    href={`/profile/emergency-contacts/create?profileId=${profile.id}`}
-                  />
+                {profile.qrcode.isBlocked && (
+                  <p className="text-sm font-medium text-red-500">
+                    Este perfil está bloqueado por falta de pago
+                  </p>
                 )}
 
-                {profile.qrcode.suscription.status === "EXPIRED" && (
-                  <Button
-                    title="Renovar Suscripción"
-                    variant="success"
-                    size="sm"
-                    type="button"
-                    href={`/profile/qrcode/renew/?suscription=${profile.qrcode.suscription.id}`}
-                  />
-                )}
+                {profile.emergencyContacts.length < 1 &&
+                  !profile.qrcode.isBlocked && (
+                    <Button
+                      title="Agregar contacto de emergencia"
+                      variant="success"
+                      size="sm"
+                      type="button"
+                      href={`/profile/emergency-contacts/create?profileId=${profile.id}`}
+                    />
+                  )}
+
+                {profile.qrcode.suscription.status === "EXPIRED" &&
+                  !profile.qrcode.isBlocked && (
+                    <Button
+                      title="Renovar Suscripción"
+                      variant="success"
+                      size="sm"
+                      type="button"
+                      href={`/profile/qrcode/renew/?suscription=${profile.qrcode.suscription.id}`}
+                    />
+                  )}
               </div>
             </div>
           )

@@ -55,6 +55,7 @@ const ProfileComponent: React.FC<ProfileComponentProps> = ({
           width={200}
           height={200}
           className="rounded-full"
+          priority
         />
       )}
 

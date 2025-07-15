@@ -3,7 +3,15 @@ import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import JSZip from "jszip"; // Importar la librería JSZip
 import { saveAs } from "file-saver";
-import { Download, Printer, Sheet, Store } from "lucide-react";
+import {
+  Download,
+  Printer,
+  Sheet,
+  Store,
+  ThumbsDown,
+  ThumbsUp,
+  CircleSlash2,
+} from "lucide-react";
 import Button from "../button/Button";
 import moment from "moment";
 import {
@@ -23,6 +31,7 @@ interface QrCode {
   company?: { name: string };
   toPrint?: string | null;
   toStock?: string | null;
+  isBlocked?: boolean;
 }
 
 interface DistinctGroup {
@@ -46,21 +55,17 @@ const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({ distinctGroups }) => {
   const [filteredQrs, setFilteredQrs] = useState<QrCode[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
-  // const [hasToPrint, setHasToPrint] = useState<boolean>(false);
-  // const [hasToStock, setHasToStock] = useState<boolean>(false);
 
   const router = useRouter();
 
-  useEffect(() => {
-    const fetchQrs = async () => {
-      const qrs = await getQrCodesByGroup(selectedGroup || "");
+  const fetchQrs = async (groupId: string) => {
+    const qrs = await getQrCodesByGroup(groupId);
+    setFilteredQrs(qrs);
+  };
 
-      setFilteredQrs(qrs);
-      // setHasToPrint(qrs.some((qr: QrCode) => qr.toPrint));
-      // setHasToStock(qrs.some((qr: QrCode) => qr.toStock));
-    };
+  useEffect(() => {
     if (selectedGroup) {
-      fetchQrs();
+      fetchQrs(selectedGroup);
     }
   }, [selectedGroup]);
 
@@ -112,6 +117,13 @@ const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({ distinctGroups }) => {
 
     // Limpieza
     window.URL.revokeObjectURL(url);
+  };
+
+  const handleBlocked = async () => {
+    await updateQrCodesByGroupId(selectedGroup!, {
+      isBlocked: filteredQrs[0]!.isBlocked ? false : true,
+    });
+    await fetchQrs(selectedGroup!);
   };
 
   const handleToPrint = async () => {
@@ -229,6 +241,19 @@ const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({ distinctGroups }) => {
             >
               <Store size={20} color="white" />
             </Button>
+            <Button
+              type="button"
+              title="bloquear"
+              onClick={handleBlocked}
+              variant="primary"
+              size="sm"
+            >
+              {filteredQrs[0]?.isBlocked ? (
+                <ThumbsUp size={20} color="white" />
+              ) : (
+                <ThumbsDown size={20} color="red" />
+              )}
+            </Button>
           </div>
         )}
       </div>
@@ -257,6 +282,10 @@ const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({ distinctGroups }) => {
                 {/* {qr.toPrint && <p>{qr.toPrint.getDay()}</p>} */}
                 <p className="text-center text-sm">{qr.toPrint}</p>
                 <p className="text-center text-sm">{qr.toStock}</p>
+
+                <div className="flex justify-center items-center w-[180px]  text-white mt-2">
+                  {qr.isBlocked && <CircleSlash2 size={18} color="red" />}
+                </div>
 
                 <div
                   className={`flex justify-center items-center w-[180px] py-2 ${

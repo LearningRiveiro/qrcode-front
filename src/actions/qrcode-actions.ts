@@ -130,6 +130,7 @@ export const updateQrCodesByGroupId = async (
   updates: {
     toPrint?: Date;
     toStock?: Date;
+    isBlocked?: boolean;
   }
 ) => {
   const token = await getCookie("accessToken");

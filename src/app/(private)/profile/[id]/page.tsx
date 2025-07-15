@@ -85,6 +85,7 @@ const Profile = async ({ params }: ProfilePageProps) => {
               width={205}
               height={205}
               className="mt-3"
+              priority
             />
 
             <QrCodeDownloadButton url={response.qrcode.url} />
