@@ -59,3 +59,15 @@ export const currencyFormat = (value: number) => {
 
 export const sleep = (ms: number) =>
   new Promise((resolve) => setTimeout(resolve, ms));
+
+export function formatCuit(cuit: string): string {
+  const clean = cuit.replace(/\D/g, ""); // Elimina todo lo que no sea dígito
+
+  if (clean.length !== 11) return cuit; // Si no tiene 11 dígitos, lo deja igual
+
+  const tipo = clean.slice(0, 2); // primeros 2
+  const dni = clean.slice(2, 10); // siguientes 8
+  const verificador = clean.slice(10); // último
+
+  return `${tipo}-${dni}-${verificador}`;
+}

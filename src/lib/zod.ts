@@ -194,6 +194,35 @@ export const companyContactSchema = z.object({
   phone: z.string().optional(),
 });
 
+export const cuitSchema = z
+  .string()
+  .min(11, { message: "El CUIT debe tener al menos 11 dígitos" })
+  .max(13, { message: "El CUIT no puede tener más de 13 caracteres" })
+  .transform((val) => val.replace(/\D/g, ""))
+  .refine((cuit) => /^\d{11}$/.test(cuit), {
+    message: "El CUIT debe tener exactamente 11 dígitos numéricos",
+  })
+  .refine(
+    (cuit) => {
+      const digits = cuit.split("").map(Number);
+      const multipliers = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2];
+      const sum = multipliers.reduce(
+        (acc, mult, i) => acc + mult * digits[i],
+        0
+      );
+      let checkDigit = 11 - (sum % 11);
+      if (checkDigit === 11) checkDigit = 0;
+      else if (checkDigit === 10) checkDigit = 9;
+      return checkDigit === digits[10];
+    },
+    {
+      message: "CUIT inválido: dígito verificador incorrecto",
+    }
+  )
+  .transform(
+    (cuit) => `${cuit.slice(0, 2)}-${cuit.slice(2, 10)}-${cuit.slice(10)}`
+  );
+
 export const createCompanySchema = object({
   name: string({ required_error: "El nombre es obligatorio" })
     .min(2, "El nombre debe tener al menos 2 caracteres")
@@ -208,6 +237,8 @@ export const createCompanySchema = object({
   email: string({ message: "El email es requerido" }).email(
     "Ingrese un email válido"
   ),
+
+  cuit: cuitSchema,
 
   contacts: z.array(companyContactSchema).optional(),
 
@@ -477,6 +508,7 @@ export type Company = {
   address: string;
   phone: string;
   email: string;
+  cuit: string;
   contacts?: CompanyContact[];
   logoUrl?: string;
   imagePublicId?: string;

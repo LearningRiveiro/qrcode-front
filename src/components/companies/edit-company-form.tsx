@@ -38,6 +38,7 @@ export const EditCompanyForm = ({
       address: company.address,
       phone: company.phone,
       email: company.email,
+      cuit: company.cuit,
       contacts: company.contacts || [],
       logoUrl: company.logoUrl,
       file: null,
@@ -92,6 +93,7 @@ export const EditCompanyForm = ({
     formData.append("phone", values.phone || "");
     formData.append("email", values.email || "");
     formData.append("contacts", JSON.stringify(values.contacts || []));
+    formData.append("cuit", values.cuit || "");
 
     if (values.file) {
       formData.append("file", values.file as File);
@@ -161,6 +163,36 @@ export const EditCompanyForm = ({
             {errors.phone && (
               <p className="mt-2 text-sm text-red-600">
                 {errors.phone?.message}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label className="mt-3 block text-sm font-medium">Email</label>
+            <input
+              type="text"
+              placeholder="11-x-666-6666"
+              {...register("email")}
+              className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            />
+            {errors.email && (
+              <p className="mt-2 text-sm text-red-600">
+                {errors.email?.message}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label className="mt-3 block text-sm font-medium">Cuit</label>
+            <input
+              type="text"
+              placeholder="11-x-666-6666"
+              {...register("cuit")}
+              className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            />
+            {errors.cuit && (
+              <p className="mt-2 text-sm text-red-600">
+                {errors.cuit?.message}
               </p>
             )}
           </div>
