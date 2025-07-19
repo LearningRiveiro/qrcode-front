@@ -17,7 +17,7 @@ const ReferenceDoctorCreate = async ({
 
   return (
     <div className="flex flex-col w-full h-full justify-center items-center bg-gray-800">
-      <CreateReferenceDoctorForm profileId={profileId} />;
+      <CreateReferenceDoctorForm profileId={profileId} />
     </div>
   );
 };

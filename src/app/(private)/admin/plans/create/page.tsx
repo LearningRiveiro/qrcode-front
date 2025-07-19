@@ -10,7 +10,7 @@ const companies = result.companies;
 
 const CreatePlanPage = async () => {
   if (!result.ok) {
-    return <div>Error al cargar empresas</div>;
+    return <div>Error al obtener empresas</div>;
   }
   return (
     <div>
