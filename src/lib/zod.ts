@@ -502,17 +502,69 @@ export interface Escaneo {
   profileId: string;
 }
 
-export type Company = {
+// export type Company = {
+//   id: string;
+//   name: string;
+//   areaCode: string;
+//   address: {
+//     id: string;
+//     streetName: string;
+//     streetNumber: string;
+//     floor: string;
+//     apartment: string;
+//     postalCode: string;
+//     cityName: string;
+//     createdAt: string;
+//     updatedAt: string;
+//     companyId: string;
+//     countryId: string;
+//   };
+//   phone: string;
+//   email: string;
+//   cuit: string;
+//   contacts?: CompanyContact[];
+//   logoUrl?: string;
+//   imagePublicId?: string;
+// };
+
+export interface Company {
   id: string;
   name: string;
-  address: string;
+  areaCode: string;
   phone: string;
   email: string;
   cuit: string;
-  contacts?: CompanyContact[];
-  logoUrl?: string;
-  imagePublicId?: string;
-};
+  imagePublicId: string;
+  logoUrl: string;
+  createdAt: Date;
+  updatedAt: Date;
+  contacts: CompanyContact[];
+  address: Address;
+}
+
+export interface Address {
+  id: string;
+  streetName: string;
+  streetNumber: string;
+  floor: string;
+  apartment: string;
+  postalCode: string;
+  cityName: string;
+  createdAt: Date;
+  updatedAt: Date;
+  companyId: string;
+  countryId: string;
+}
+
+export interface ComapnyContact {
+  id: string;
+  name: string;
+  email: string;
+  phone: null | string;
+  companyId: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
 
 export type Plan = {
   id: string;

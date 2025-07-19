@@ -123,7 +123,9 @@ const CompanyTable = ({ companies }: { companies: Company[] }) => {
                   <td className="pl-4 py-3 whitespace-nowrap w-[220px]">
                     {company.name}
                   </td>
-                  <td>{company.address}</td>
+                  <td>
+                    {company.address.streetName} {company.address.streetNumber}
+                  </td>
                   <td>{company.phone}</td>
                   <td>{company.email}</td>
                   <td>{formatCuit(company.cuit)}</td>
@@ -215,7 +217,9 @@ const CompanyTable = ({ companies }: { companies: Company[] }) => {
                 <h3 className="text-lg font-semibold text-white truncate">
                   {company.name}
                 </h3>
-                <p className="text-sm text-gray-300">{company.address}</p>
+                <p className="text-sm text-gray-300">
+                  {company.address.streetName} {company.address.streetNumber}
+                </p>
               </div>
             </div>
 
