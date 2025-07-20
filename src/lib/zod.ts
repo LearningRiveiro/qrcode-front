@@ -223,14 +223,23 @@ export const cuitSchema = z
     (cuit) => `${cuit.slice(0, 2)}-${cuit.slice(2, 10)}-${cuit.slice(10)}`
   );
 
+export const companyAddressSchema = z.object({
+  streetName: z.string().min(1, "El nombre de la calle no puede estar vacío"),
+  streetNumber: z.string().min(1, "El número de la calle no puede estar vacío"),
+  floor: z.string().optional(),
+  apartment: z.string().optional(),
+  cityName: z.string().min(1, "El nombre de la ciudad no puede estar vacío"),
+  postalCode: z.string().min(1, "El codigo postal no puede estar vacío"),
+  countryId: z.string().min(1, "El ID del país no puede estar vacío"),
+});
+
 export const createCompanySchema = object({
   name: string({ required_error: "El nombre es obligatorio" })
     .min(2, "El nombre debe tener al menos 2 caracteres")
     .max(50, "El nombre no puede tener más de 50 caracteres"),
 
-  address: string({ required_error: "El apellido es obligatorio" })
-    .min(2, "El apellido debe tener al menos 2 caracteres")
-    .max(50, "El apellido no puede tener más de 50 caracteres"),
+  address: companyAddressSchema.optional(),
+  areaCode: string().optional(),
 
   phone: string({ required_error: "El número de teléfono es obligatorio" }),
 
@@ -576,7 +585,7 @@ export type Plan = {
   companyId?: string;
 };
 
-type CompanyContact = {
+export type CompanyContact = {
   id: string;
   name: string;
   email: string;

@@ -1,10 +1,12 @@
+import { fetchActiveCountries } from "@/actions/countries-actions";
 import { CreateCompanyForm } from "@/components/companies/create-company-form";
 import React from "react";
 
-const CompanyCreate = () => {
+const CompanyCreate = async () => {
+  const countries = await fetchActiveCountries();
   return (
     <div>
-      <CreateCompanyForm />
+      <CreateCompanyForm countries={countries} />
     </div>
   );
 };
