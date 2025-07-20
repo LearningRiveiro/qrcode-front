@@ -1,5 +1,6 @@
 //import { EditCompanyForm } from "@/components/companies/edit-company-form";
 import { findCompanyById } from "@/actions/companies-action";
+import { fetchActiveCountries } from "@/actions/countries-actions";
 import { EditCompanyForm } from "@/components/companies/edit-company-form";
 import React from "react";
 
@@ -19,9 +20,11 @@ const CompanyEdit = async ({ params }: EditCompanyPageProps) => {
     );
   }
 
+  const countries = await fetchActiveCountries();
+
   return (
     <div>
-      <EditCompanyForm company={response.company} />
+      <EditCompanyForm company={response.company} countries={countries} />
     </div>
   );
 };
