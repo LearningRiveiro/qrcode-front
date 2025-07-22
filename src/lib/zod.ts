@@ -693,6 +693,7 @@ export const updateProductSchema = z
       .optional(),
     isActive: z.boolean().optional(),
     isFeatured: z.boolean().optional(),
+
     isOnSale: z.boolean().optional(),
     isDeleted: z.boolean().optional(),
     discount: z.number().int().min(0).max(100).optional().nullable(),

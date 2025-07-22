@@ -335,11 +335,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Image from "next/image";
-import {
-  ProductType,
-  updateProductSchema,
-  type UpdateProductType,
-} from "@/lib/zod";
+import { ProductType, updateProductSchema, UpdateProductType } from "@/lib/zod";
 import { useRouter } from "next/navigation";
 import { updateProduct } from "@/actions/product-actions";
 
@@ -369,8 +365,6 @@ export const EditProductForm = ({ product }: EditProductFormProps) => {
     product.image || null
   );
 
-  console.log(product);
-
   const form = useForm<UpdateProductType>({
     resolver: zodResolver(updateProductSchema),
     defaultValues: {
@@ -381,7 +375,7 @@ export const EditProductForm = ({ product }: EditProductFormProps) => {
       price: product.price,
       stock: product.stock,
       discount: product.discount || 0,
-      isActive: product.isActive ?? true, // ✅ Valor por defecto consistente
+      isActive: product.isActive,
       isFeatured: product.isFeatured ?? false,
       isOnSale: product.isOnSale ?? false,
       isDeleted: product.isDeleted ?? false,
@@ -399,6 +393,15 @@ export const EditProductForm = ({ product }: EditProductFormProps) => {
 
     setIsPending(true);
     setError(null);
+    // setIsPending(false);
+
+    // const formData = new FormData();
+    // formData.append("isFeatured", values.isFeatured ? "true" : "false");
+
+    // formData.forEach((value, key) => {
+    //   console.log(`${key}:`, value);
+    //   console.log(typeof value);
+    // });
 
     try {
       const formData = new FormData();
@@ -412,17 +415,22 @@ export const EditProductForm = ({ product }: EditProductFormProps) => {
       formData.append("price", (values.price ?? 0).toString());
       formData.append("type", values.type || ProductType.PHYSICAL);
       formData.append("stock", (values.stock ?? 0).toString());
-      formData.append("isActive", values.isActive ? "true" : "false");
-      formData.append("isFeatured", values.isFeatured ? "true" : "false");
-      formData.append("isOnSale", values.isOnSale ? "true" : "false");
-      formData.append("isDeleted", values.isDeleted ? "true" : "false");
+
+      if (values.isActive) formData.append("isActive", "true");
+      if (values.isFeatured) formData.append("isFeatured", "true");
+      if (values.isOnSale) formData.append("isOnSale", "true");
+      if (values.isDeleted) formData.append("isDeleted", "true");
 
       if (values.discount && values.discount > 0) {
         formData.append("discount", values.discount.toString());
       }
 
+      formData.forEach((value, key) => {
+        console.log(`${key}:`, value);
+        console.log(typeof value);
+      });
+
       const data = await updateProduct(product.id, formData);
-      console.log(data);
 
       if (data.error) {
         setError("Error al actualizar el producto");
