@@ -124,7 +124,8 @@ export const deleteProduct = async (id: string) => {
 };
 
 export const getPhysicalProducts = async () => {
-  const response = await fetch(`${BACK_URL}/products?type=PHYSICAL`);
+  //const response = await fetch(`${BACK_URL}/products?type=PHYSICAL`);
+  const response = await fetch(`${BACK_URL}/products`);
   if (!response.ok) {
     throw new Error("Products not found");
   }

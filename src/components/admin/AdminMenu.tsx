@@ -314,6 +314,15 @@ export const AdminMenu = () => {
                 Products
               </Link>
             </li>
+            <li>
+              <Link
+                href="/admin/orders"
+                className="block py-2 px-3 rounded hover:bg-slate-600 transition-colors"
+                onClick={closeSidebar}
+              >
+                Orders
+              </Link>
+            </li>
           </ul>
         </nav>
       </aside>

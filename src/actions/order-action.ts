@@ -141,3 +141,27 @@ export const getUserOrders = async () => {
   }
   return { ok: true, data };
 };
+
+export const getAdminOrders = async () => {
+  const token = await getCookie("accessToken");
+
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_BACK_URL}/orders/admin`,
+    {
+      // Cambiar a /orders/user
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: `accessToken=${token}`,
+      },
+      credentials: "include",
+    }
+  );
+
+  const data = await response.json();
+
+  if (data.error) {
+    return { error: data.message };
+  }
+  return { ok: true, data };
+};

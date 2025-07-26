@@ -1,4 +1,6 @@
 import { getCookie } from "@/lib/helpers";
+import { Product } from "@/lib/interfaces";
+import { Plan } from "@/lib/zod";
 import moment from "moment";
 
 const BACK_URL = process.env.NEXT_PUBLIC_BACK_URL;
@@ -19,6 +21,8 @@ export interface Company {
   createdAt: string;
   updatedAt: string;
   contacts: string;
+  plans: Plan[];
+  products: Product[];
 }
 
 interface CompanyName {

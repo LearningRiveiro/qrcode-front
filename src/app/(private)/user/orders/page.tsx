@@ -1,10 +1,10 @@
-import { getUserOrders } from "@/actions/order-action";
+import { getAdminOrders } from "@/actions/order-action";
 
 import OrdersList from "@/components/order/OrderList";
 import React from "react";
 
 const UserOrdersPage = async () => {
-  const orders = await getUserOrders();
+  const orders = await getAdminOrders();
   return (
     <div>
       {orders.data.length > 0 ? (

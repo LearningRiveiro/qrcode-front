@@ -45,6 +45,7 @@ export interface Product {
   createdAt: Date;
   updatedAt: Date;
   slug: string;
+  companyId: string;
 }
 
 export interface BillingAddress {

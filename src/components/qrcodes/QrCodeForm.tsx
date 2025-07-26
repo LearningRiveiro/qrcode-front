@@ -51,6 +51,17 @@ export const QrCodeForm = ({
     return plans.filter((plan) => plan.companyId === selectedCompanyId);
   }, [selectedCompanyId, plans]);
 
+  const filteredProducts = useMemo(() => {
+    if (!selectedCompanyId || selectedCompanyId === "") {
+      // No se seleccionó compañía, puedes decidir mostrar todos o ninguno
+      return [];
+    }
+    // Filtrar productos cuyo companyId coincide con selectedCompanyId
+    return products.filter(
+      (product) => product.companyId === selectedCompanyId
+    );
+  }, [selectedCompanyId, products]);
+
   useEffect(() => {
     const currentPlanId = form.getValues("planId");
     const isPlanInList = filteredPlans.some(
@@ -176,7 +187,30 @@ export const QrCodeForm = ({
             </p>
           )}
         </div>
-        {selectedType === "fisico" && (
+        {/* {selectedType === "fisico" ||
+          (selectedCompanyId && (
+            <div>
+              <label className="mt-3 block text-sm font-medium">Producto</label>
+              <select
+                {...form.register("productId")}
+                className="mt-1 block w-full p-2 border border-gray-300 bg-slate-700 text-white rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              >
+                <option value="">Seleccione un Producto</option>
+
+                {products.map((product: Product) => (
+                  <option key={product.id} value={product.id}>
+                    {product.name}
+                  </option>
+                ))}
+              </select>
+              {form.formState.errors.productId && (
+                <p className="mt-2 text-sm text-red-600">
+                  {form.formState.errors.productId?.message}
+                </p>
+              )}
+            </div>
+          ))} */}
+        {(selectedType === "fisico" || selectedCompanyId) && (
           <div>
             <label className="mt-3 block text-sm font-medium">Producto</label>
             <select
@@ -185,11 +219,17 @@ export const QrCodeForm = ({
             >
               <option value="">Seleccione un Producto</option>
 
-              {products.map((product: Product) => (
-                <option key={product.id} value={product.id}>
-                  {product.name}
+              {filteredProducts.length === 0 ? (
+                <option value="">
+                  No hay productos disponibles para esta compañía
                 </option>
-              ))}
+              ) : (
+                filteredProducts.map((product: Product) => (
+                  <option key={product.id} value={product.id}>
+                    {product.name}
+                  </option>
+                ))
+              )}
             </select>
             {form.formState.errors.productId && (
               <p className="mt-2 text-sm text-red-600">
