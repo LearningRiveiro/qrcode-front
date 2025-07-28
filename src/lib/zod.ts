@@ -565,6 +565,24 @@ export interface Address {
   countryId: string;
 }
 
+export interface OrderAddress {
+  id: string;
+  streetName: string;
+  streetNumber: string;
+  floor: string;
+  apartment: string;
+  postalCode: string;
+  cityName: string;
+  createdAt: Date;
+  updatedAt: Date;
+  companyId: string;
+  countryId: string;
+  areaCode: string;
+  phone: string;
+  firstName: string;
+  lastName: string;
+}
+
 export interface ComapnyContact {
   id: string;
   name: string;
@@ -713,3 +731,27 @@ export const updateProductSchema = z
   );
 
 export type UpdateProductType = z.infer<typeof updateProductSchema>;
+
+// Schema principal
+export const createOrderSchema = z
+  .object({
+    quantity: z.preprocess((val) => Number(val), z.number().int().positive()),
+    productId: z.string().uuid(),
+    companyId: z.string().uuid().optional(),
+    planId: z.string().uuid().optional(), // se valida condicionalmente abajo
+  })
+  .refine(
+    (data) => {
+      // Si hay companyId, debe haber planId
+      if (data.companyId) {
+        return !!data.planId;
+      }
+      return true;
+    },
+    {
+      message: "planId es obligatorio si se proporciona companyId",
+      path: ["planId"],
+    }
+  );
+
+export type CreateOrderType = z.infer<typeof createOrderSchema>;

@@ -13,7 +13,18 @@ export interface QrUpdateOptions {
 export interface Company {
   id: string;
   name: string;
-  address: string;
+  address: {
+    streetName: string;
+    streetNumber: string;
+    floor?: string;
+    apartment?: string;
+    postalCode: string;
+    cityName: string;
+    phone: string;
+    countryId: string;
+    countryName: string;
+  };
+  areaCode: string;
   phone: string;
   email: string;
   logoUrl: string;
