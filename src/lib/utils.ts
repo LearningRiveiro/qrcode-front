@@ -71,3 +71,12 @@ export function formatCuit(cuit: string): string {
 
   return `${tipo}-${dni}-${verificador}`;
 }
+
+export function formatIsoToDDMMYYYY(isoDate: string): string {
+  const date = new Date(isoDate);
+  return date.toLocaleDateString("es-AR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+}

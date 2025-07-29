@@ -1,6 +1,10 @@
 "use client";
 import { Company } from "@/lib/zod";
 import Button from "../button/Button";
+import { useState } from "react";
+import { MdClose } from "react-icons/md";
+import CorporatePaymentTable from "./CorporatePaymentTable";
+import CorporatePaymentForm from "./CorporatePaymentForm";
 
 interface OrderItem {
   id: string;
@@ -15,6 +19,17 @@ interface Payment {
   paymentUrl?: string;
 }
 
+export interface CorporatePayment {
+  paymentMethod: string;
+  transactionAmount: number;
+  notes: string;
+  createdAt: string;
+  updatedAt: string;
+  orderId: string;
+  userId: string;
+  id: string;
+}
+
 interface Order {
   id: string;
   status: "COMPLETED" | "PENDING";
@@ -23,8 +38,12 @@ interface Order {
   subTotal: number;
   shippingCost: number;
   total: number;
+  balance: number;
   payment?: Payment;
   company?: Company;
+  corporatePayment?: CorporatePayment[];
+  companyId: string;
+  userId: string;
 }
 
 interface Props {
@@ -36,6 +55,16 @@ const AdminOrdersList = ({ orders }: Props) => {
     return status === "COMPLETED"
       ? "bg-green-500 text-white"
       : "bg-yellow-500 text-black";
+  };
+
+  const [openOrderId, setOpenOrderId] = useState<string | null>(null);
+  const [openPaymentId, setOpenPaymentId] = useState<string | null>(null);
+
+  const handleShow = (orderId: string) => {
+    setOpenOrderId(openOrderId === orderId ? null : orderId);
+  };
+  const handleShowPayment = (paymentId: string) => {
+    setOpenPaymentId(openPaymentId === paymentId ? null : paymentId);
   };
 
   return (
@@ -50,7 +79,7 @@ const AdminOrdersList = ({ orders }: Props) => {
       {/* Grid Container */}
       <div className="bg-gray-700 rounded-lg overflow-hidden shadow-lg container mx-auto">
         {/* Header Grid */}
-        <div className="hidden md:grid md:grid-cols-6 bg-gray-600 text-white text-sm font-semibold">
+        <div className="hidden md:grid md:grid-cols-8 bg-gray-600 text-white text-sm font-semibold">
           <div className="p-2 border-r border-gray-500 ">ID ORDEN</div>
           <div className="p-2 border-r border-gray-500 text-center">FECHA</div>
           <div className="p-2 border-r border-gray-500 text-center">
@@ -59,8 +88,9 @@ const AdminOrdersList = ({ orders }: Props) => {
           {/* <div className="p-4 border-r border-gray-500">SUBTOTAL</div>
           <div className="p-4 border-r border-gray-500">ENVÍO</div> */}
           <div className="p-2 border-r border-gray-500 text-center">TOTAL</div>
+          <div className="p-2 border-r border-gray-500 text-center">SALDO</div>
           <div className="p-2 border-r border-gray-500 text-center">ESTADO</div>
-          <div className="p-2 text-center">ACCIONES</div>
+          <div className="p-2 text-center span-2">ACCIONES</div>
         </div>
 
         {/* Orders Grid */}
@@ -69,7 +99,7 @@ const AdminOrdersList = ({ orders }: Props) => {
             <div key={order.id}>
               {/* Desktop Grid Layout */}
               <div
-                className={`hidden md:grid md:grid-cols-6 text-white text-sm ${
+                className={`hidden md:grid md:grid-cols-8 text-white text-sm ${
                   index % 2 === 0 ? "bg-gray-800" : "bg-gray-650"
                 } `}
               >
@@ -105,6 +135,11 @@ const AdminOrdersList = ({ orders }: Props) => {
                   </span>
                 </div>
                 <div className="p-4 border-r border-gray-600 flex items-center justify-center">
+                  <span className="font-bold  text-white">
+                    ${order.balance.toFixed(2)}
+                  </span>
+                </div>
+                <div className="p-4 border-r border-gray-600 flex items-center justify-center">
                   <span
                     className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusBadge(
                       order.status
@@ -113,7 +148,7 @@ const AdminOrdersList = ({ orders }: Props) => {
                     {order.status === "COMPLETED" ? "COMPLETADA" : "PENDIENTE"}
                   </span>
                 </div>
-                <div className="p-4 flex items-center justify-center">
+                <div className="p-4 flex  items-center justify-start span-2">
                   <div className="flex gap-2 items-center ">
                     <Button
                       title="Info"
@@ -122,26 +157,84 @@ const AdminOrdersList = ({ orders }: Props) => {
                       size="sm"
                     />
                     {order.status === "PENDING" &&
-                      !order.payment?.paymentUrl && (
+                      order.corporatePayment &&
+                      order.corporatePayment.length > 0 && (
                         <Button
-                          title="Continuar"
-                          href={`/orders/${order.id}`}
+                          title="Parcial"
+                          onClick={() => handleShow(order.id)}
                           variant="secondary"
                           size="sm"
                         />
                       )}
-                    {order.status !== "COMPLETED" &&
-                      order.payment?.paymentUrl && (
-                        <Button
-                          href={order.payment.paymentUrl}
-                          title="Pagar"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          size="sm"
-                          variant="success"
-                        />
-                      )}
+                    {order.balance > 0 && order.companyId !== null && (
+                      <Button
+                        onClick={() => handleShowPayment(order.id)}
+                        title="Cobrar"
+                        size="sm"
+                        variant="success"
+                      />
+                    )}
                   </div>
+
+                  {openOrderId === order.id && (
+                    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                      <div className="bg-slate-800 p-6 rounded-lg shadow-xl max-w-[80%] max-h-[80%] h-full w-full flex flex-col justify-start items-center relative">
+                        <h2 className="text-xl text-center font-bold mb-4 text-white">
+                          Cobros Parcial Orden: #{order.id.slice(-12)}
+                        </h2>
+
+                        {order.corporatePayment &&
+                          order.corporatePayment.length === 0 && (
+                            <p className="text-center text-gray-300">
+                              No hay pagos
+                            </p>
+                          )}
+
+                        {order.corporatePayment &&
+                          order.corporatePayment.length > 0 && (
+                            <CorporatePaymentTable
+                              payments={order.corporatePayment}
+                            />
+                          )}
+                        <div className="mt-4 flex justify-end space-x-2">
+                          <Button
+                            variant="secondary"
+                            onClick={() => setOpenOrderId(null)}
+                            size="sm"
+                            className="text-gray-400 hover:text-blue-500 absolute top-0 right-4"
+                          >
+                            <MdClose size={20} color="white" />
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {openPaymentId === order.id && (
+                    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                      <div className="bg-slate-800 p-6 rounded-lg shadow-xl max-w-[80%] max-h-[80%] h-full w-full flex flex-col justify-start items-center relative">
+                        <h2 className="text-xl text-center font-bold my-10 text-white">
+                          Ingresar Cobros para Órden: #{order.id.slice(-12)}
+                        </h2>
+
+                        <CorporatePaymentForm
+                          orderId={order.id}
+                          balance={order.balance}
+                        />
+
+                        <div className="mt-4 flex justify-end space-x-2">
+                          <Button
+                            variant="secondary"
+                            onClick={() => setOpenPaymentId(null)}
+                            size="sm"
+                            className="text-gray-400 hover:text-blue-500 absolute top-0 right-4"
+                          >
+                            <MdClose size={20} color="white" />
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -220,8 +313,8 @@ const AdminOrdersList = ({ orders }: Props) => {
                     {order.status === "PENDING" &&
                       !order.payment?.paymentUrl && (
                         <Button
-                          title="Continuar"
-                          href={`/orders/${order.id}`}
+                          title="Pagos"
+                          onClick={() => handleShow(order.id)}
                           variant="secondary"
                           size="sm"
                         />
@@ -237,6 +330,46 @@ const AdminOrdersList = ({ orders }: Props) => {
                           variant="success"
                         />
                       )}
+
+                    {openOrderId === order.id && (
+                      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                        <div className="bg-slate-800 p-6 rounded-lg shadow-xl  h-full w-full flex flex-col justify-start items-center relative">
+                          <h2 className="text-xl text-center font-bold mb-4 text-white">
+                            Pagos Corporativos
+                          </h2>
+
+                          {order.corporatePayment &&
+                            order.corporatePayment.length === 0 && (
+                              <p className="text-center text-gray-300">
+                                No hay pagos
+                              </p>
+                            )}
+
+                          {order.corporatePayment &&
+                            order.corporatePayment.length > 0 && (
+                              // <CorporateTable contacts={company.contacts} />
+                              // <p className="text-center text-white">{order.id}</p>
+                              <pre>
+                                {JSON.stringify(
+                                  order.corporatePayment,
+                                  null,
+                                  2
+                                )}
+                              </pre>
+                            )}
+                          <div className="mt-4 flex justify-end space-x-2">
+                            <Button
+                              variant="secondary"
+                              onClick={() => setOpenOrderId(null)}
+                              size="sm"
+                              className="text-gray-400 hover:text-blue-500 absolute top-0 right-4"
+                            >
+                              <MdClose size={20} color="white" />
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

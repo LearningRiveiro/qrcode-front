@@ -755,3 +755,13 @@ export const createOrderSchema = z
   );
 
 export type CreateOrderType = z.infer<typeof createOrderSchema>;
+
+export const corporatePaymentSchema = z.object({
+  paymentMethod: z.string().min(1, "El método de pago es obligatorio"),
+  transactionAmount: z
+    .number({ invalid_type_error: "Debe ser un número" })
+    .positive("El monto debe ser positivo"),
+  notes: z.string().optional(),
+});
+
+export type CorporatePayment = z.infer<typeof corporatePaymentSchema>;

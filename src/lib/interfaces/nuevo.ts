@@ -13,6 +13,7 @@ export interface Order {
   orderAddress: Address;
   shippingAddress: Address;
   payment: Payment;
+  companyId: string;
 }
 
 export interface Address {

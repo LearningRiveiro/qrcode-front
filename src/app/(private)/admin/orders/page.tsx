@@ -6,6 +6,8 @@ import React from "react";
 
 const AdminOrdersPage = async () => {
   const orders = await getAdminOrders();
+  console.log(orders);
+
   return (
     <div>
       <div className="flex justify-end  mb-4 container mx-auto">

@@ -256,7 +256,7 @@ const OrderDetailPage = () => {
       try {
         const { order } = await getOrderById(id as string);
         if (order) {
-          // console.log(JSON.stringify(order, null, 2));
+          console.log(JSON.stringify(order, null, 2));
           setOrder(order);
           clearCart();
           clearShippingAddress();
@@ -428,7 +428,7 @@ const OrderDetailPage = () => {
               </div>
             </div>
 
-            {order.status !== "COMPLETED" && (
+            {order.status !== "COMPLETED" && order.companyId === null && (
               <ContinueButton orderId={order.id} />
             )}
           </div>
