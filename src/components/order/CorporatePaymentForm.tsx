@@ -4,17 +4,23 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { CorporatePayment, corporatePaymentSchema } from "@/lib/zod";
 import Button from "../button/Button";
 import { useState } from "react";
+import { createCorporatePayment } from "@/actions/auth/corporate-payment-actions";
+import { useRouter } from "next/navigation";
 
 export default function CorporatePaymentForm({
   orderId,
   balance,
+  setOpenPaymentId,
 }: {
   orderId: string;
   balance: number;
+  setOpenPaymentId: (id: string | null) => void;
 }) {
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+
+  const router = useRouter();
 
   const {
     register,
@@ -26,22 +32,37 @@ export default function CorporatePaymentForm({
     mode: "onTouched",
   });
 
-  const onSubmit = (data: CorporatePayment) => {
+  const onSubmit = async (values: CorporatePayment) => {
     setError(null);
     setMessage(null);
     setIsLoading(true);
-    if (balance < data.transactionAmount) {
+    if (balance < values.transactionAmount) {
       setError("el importe no puede ser mayor al saldo");
       setIsLoading(false);
       return;
     }
-    console.log({ ...data, orderId });
-    setMessage("Pago enviado exitosamente");
+
+    const result = await createCorporatePayment(
+      orderId,
+      values.transactionAmount,
+      values.paymentMethod,
+      values.notes || ""
+    );
+
+    if (result.error) {
+      setError(result.error);
+      setIsLoading(false);
+      return;
+    }
+
+    setMessage("Pago creado exitosamente");
     setIsLoading(false);
     setTimeout(() => {
       setMessage(null);
       setIsLoading(false);
       reset();
+      setOpenPaymentId(null);
+      router.replace("/admin/orders");
     }, 2000);
 
     // Aquí podrías hacer un fetch/axios para enviar al backend

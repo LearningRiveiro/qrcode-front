@@ -5,6 +5,7 @@ import { useState } from "react";
 import { MdClose } from "react-icons/md";
 import CorporatePaymentTable from "./CorporatePaymentTable";
 import CorporatePaymentForm from "./CorporatePaymentForm";
+import { formatIsoToDDMMYYYY } from "@/lib/utils";
 
 interface OrderItem {
   id: string;
@@ -105,24 +106,15 @@ const AdminOrdersList = ({ orders }: Props) => {
               >
                 <div className="p-4 border-r border-gray-600 flex items-center ">
                   <span className="font-mono text-blue-300 ">
-                    #{order.id.slice(0, 8)}
+                    #{order.id.slice(-12)}
                   </span>
                 </div>
                 <div className="p-4 border-r border-gray-600 flex items-center justify-center">
                   <span className="text-gray-200">
-                    {new Date(order.createdAt).toLocaleString("es-ES")}
+                    {/* {new Date(order.createdAt).toLocaleString("es-ES")} */}
+                    {formatIsoToDDMMYYYY(order.createdAt)}
                   </span>
                 </div>
-                {/* <div className="p-4 border-r border-gray-600 flex items-center">
-                  <span className="font-medium text-gray-200">
-                    ${order.subTotal.toFixed(2)}
-                  </span>
-                </div>
-                <div className="p-4 border-r border-gray-600 flex items-center">
-                  <span className="font-medium text-gray-200">
-                    ${order.shippingCost.toFixed(2)}
-                  </span>
-                </div> */}
 
                 <div className="p-4 border-r border-gray-600 flex items-center justify-center">
                   <span className="font-bold  text-white">
@@ -156,11 +148,10 @@ const AdminOrdersList = ({ orders }: Props) => {
                       variant="primary"
                       size="sm"
                     />
-                    {order.status === "PENDING" &&
-                      order.corporatePayment &&
+                    {order.corporatePayment &&
                       order.corporatePayment.length > 0 && (
                         <Button
-                          title="Parcial"
+                          title={order.balance > 0 ? "Parcial" : "Cobros"}
                           onClick={() => handleShow(order.id)}
                           variant="secondary"
                           size="sm"
@@ -220,6 +211,7 @@ const AdminOrdersList = ({ orders }: Props) => {
                         <CorporatePaymentForm
                           orderId={order.id}
                           balance={order.balance}
+                          setOpenPaymentId={setOpenPaymentId}
                         />
 
                         <div className="mt-4 flex justify-end space-x-2">
