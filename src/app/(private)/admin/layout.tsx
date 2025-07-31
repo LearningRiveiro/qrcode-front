@@ -3,7 +3,7 @@ import { AdminMenu } from "@/components/admin/AdminMenu";
 
 const AdminLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="flex w-screen h-full bg-gray-800 relative ">
+    <div className="flex flex-col w-screen h-full bg-gray-800 relative ">
       {/* <aside className="w-[200px] bg-slate-700 text-white p-4 )">
         <ul>
           <li>
@@ -49,7 +49,7 @@ const AdminLayout = ({ children }: { children: React.ReactNode }) => {
         </ul>
       </aside> */}
       <AdminMenu />
-      <main className="flex-1 overflow-auto p-4 lg:ml-0 ">
+      <main className=" ">
         <div className="pt-16 lg:pt-0">{children}</div>
       </main>
     </div>

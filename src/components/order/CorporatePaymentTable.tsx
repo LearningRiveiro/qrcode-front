@@ -62,23 +62,31 @@ const CorporatePaymentTable = ({ payments }: CorporatePaymentTableProps) => {
             className="bg-slate-700 rounded-lg p-4 shadow-md border border-slate-600 text-gray-200"
           >
             <div className="mb-3">
-              <h3 className="text-lg font-semibold text-white">
-                {payment.createdAt}
-              </h3>
+              <p className="text-white font-medium">
+                <span className="text-gray-400">Fecha: </span>
+                {formatIsoToDDMMYYYY(payment.createdAt)}
+              </p>
             </div>
 
             <div className="grid grid-cols-1 gap-2 mb-4 text-sm">
               <div>
-                <span className="text-gray-400">Método:</span>
                 <p className="text-white font-medium">
+                  <span className="text-gray-400">Método: </span>
+
                   {payment.paymentMethod}
                 </p>
               </div>
               <div>
-                <span className="text-gray-400">Monto:</span>
                 <p className="text-white font-medium">
+                  <span className="text-gray-400">Monto: </span>$
                   {payment.transactionAmount}
                 </p>
+              </div>
+              <div>
+                <p className="text-white font-medium">
+                  <span className="text-gray-400">Notas: </span>
+                </p>
+                <p> {payment.notes}</p>
               </div>
             </div>
           </div>

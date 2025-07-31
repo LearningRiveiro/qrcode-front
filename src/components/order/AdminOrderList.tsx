@@ -49,9 +49,10 @@ interface Order {
 
 interface Props {
   orders: Order[];
+  refreshOrders: () => Promise<void>;
 }
 
-const AdminOrdersList = ({ orders }: Props) => {
+const AdminOrdersList = ({ orders, refreshOrders }: Props) => {
   const getStatusBadge = (status: string) => {
     return status === "COMPLETED"
       ? "bg-green-500 text-white"
@@ -70,13 +71,6 @@ const AdminOrdersList = ({ orders }: Props) => {
 
   return (
     <div className="bg-gray-800 h-full p-4 md:p-6 ">
-      {/* Header */}
-      <div className="mb-8 ">
-        <h1 className="text-white text-2xl md:text-3xl font-bold text-center mb-6">
-          Administración de Órdenes
-        </h1>
-      </div>
-
       {/* Grid Container */}
       <div className="bg-gray-700 rounded-lg overflow-hidden shadow-lg container mx-auto">
         {/* Header Grid */}
@@ -95,7 +89,7 @@ const AdminOrdersList = ({ orders }: Props) => {
         </div>
 
         {/* Orders Grid */}
-        <div className="divide-y divide-gray-600">
+        <div className="divide-y divide-gray-600 ">
           {orders.map((order, index) => (
             <div key={order.id}>
               {/* Desktop Grid Layout */}
@@ -212,8 +206,8 @@ const AdminOrdersList = ({ orders }: Props) => {
                           orderId={order.id}
                           balance={order.balance}
                           setOpenPaymentId={setOpenPaymentId}
+                          refreshOrders={refreshOrders}
                         />
-
                         <div className="mt-4 flex justify-end space-x-2">
                           <Button
                             variant="secondary"
@@ -232,7 +226,7 @@ const AdminOrdersList = ({ orders }: Props) => {
 
               {/* Mobile Card Layout */}
               <div
-                className={`md:hidden p-4 ${
+                className={`md:hidden p-4  ${
                   index % 2 === 0 ? "bg-gray-700" : "bg-gray-650"
                 } hover:bg-gray-600 transition-colors duration-200`}
               >
@@ -302,32 +296,29 @@ const AdminOrdersList = ({ orders }: Props) => {
                       variant="primary"
                       size="sm"
                     />
-                    {order.status === "PENDING" &&
-                      !order.payment?.paymentUrl && (
+                    {order.corporatePayment &&
+                      order.corporatePayment.length > 0 && (
                         <Button
-                          title="Pagos"
+                          title={order.balance > 0 ? "Parcial" : "Cobros"}
                           onClick={() => handleShow(order.id)}
                           variant="secondary"
                           size="sm"
                         />
                       )}
-                    {order.status !== "COMPLETED" &&
-                      order.payment?.paymentUrl && (
-                        <Button
-                          href={order.payment.paymentUrl}
-                          title="Pagar"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          size="sm"
-                          variant="success"
-                        />
-                      )}
+                    {order.balance > 0 && order.companyId !== null && (
+                      <Button
+                        onClick={() => handleShowPayment(order.id)}
+                        title="Cobrar"
+                        size="sm"
+                        variant="success"
+                      />
+                    )}
 
                     {openOrderId === order.id && (
                       <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
                         <div className="bg-slate-800 p-6 rounded-lg shadow-xl  h-full w-full flex flex-col justify-start items-center relative">
                           <h2 className="text-xl text-center font-bold mb-4 text-white">
-                            Pagos Corporativos
+                            Pagos Órden # {order.id.slice(-12)}
                           </h2>
 
                           {order.corporatePayment &&
@@ -341,18 +332,41 @@ const AdminOrdersList = ({ orders }: Props) => {
                             order.corporatePayment.length > 0 && (
                               // <CorporateTable contacts={company.contacts} />
                               // <p className="text-center text-white">{order.id}</p>
-                              <pre>
-                                {JSON.stringify(
-                                  order.corporatePayment,
-                                  null,
-                                  2
-                                )}
-                              </pre>
+                              <CorporatePaymentTable
+                                payments={order.corporatePayment}
+                              />
                             )}
                           <div className="mt-4 flex justify-end space-x-2">
                             <Button
                               variant="secondary"
                               onClick={() => setOpenOrderId(null)}
+                              size="sm"
+                              className="text-gray-400 hover:text-blue-500 absolute top-0 right-4"
+                            >
+                              <MdClose size={20} color="white" />
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                    {openPaymentId === order.id && (
+                      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                        <div className="bg-slate-800 p-6 rounded-lg shadow-xl max-w-[80%] max-h-[80%] h-full w-full flex flex-col justify-start items-center relative">
+                          <h2 className="text-xl text-center font-bold my-10 text-white">
+                            Ingresar Cobros para Órden: #{order.id.slice(-12)}
+                          </h2>
+
+                          <CorporatePaymentForm
+                            orderId={order.id}
+                            balance={order.balance}
+                            setOpenPaymentId={setOpenPaymentId}
+                            refreshOrders={refreshOrders}
+                          />
+
+                          <div className="mt-4 flex justify-end space-x-2">
+                            <Button
+                              variant="secondary"
+                              onClick={() => setOpenPaymentId(null)}
                               size="sm"
                               className="text-gray-400 hover:text-blue-500 absolute top-0 right-4"
                             >
@@ -369,17 +383,6 @@ const AdminOrdersList = ({ orders }: Props) => {
           ))}
         </div>
       </div>
-
-      {/* Pagination */}
-      {/* <div className="flex flex-col sm:flex-row justify-center items-center mt-6 gap-4">
-        <button className="bg-gray-600 hover:bg-gray-500 text-white px-4 py-2 rounded text-sm transition-colors duration-200 w-full sm:w-auto">
-          Anterior
-        </button>
-        <span className="text-white text-sm font-medium">Página 1 de 2</span>
-        <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded text-sm transition-colors duration-200 w-full sm:w-auto">
-          Siguiente
-        </button>
-      </div> */}
     </div>
   );
 };

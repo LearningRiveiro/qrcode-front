@@ -1,6 +1,7 @@
 "use server";
 
 import { getCookie } from "@/lib/helpers";
+import { AdminOrderFilters } from "@/lib/interfaces";
 
 export interface CreateOrderType {
   items: Item[];
@@ -142,11 +143,18 @@ export const getUserOrders = async () => {
   return { ok: true, data };
 };
 
-export const getAdminOrders = async () => {
+export const getAdminOrders = async (filters: AdminOrderFilters = {}) => {
   const token = await getCookie("accessToken");
 
+  const params = new URLSearchParams();
+
+  if (filters.status) params.append("status", filters.status);
+  if (filters.companyName) params.append("companyName", filters.companyName);
+  if (filters.page) params.append("page", filters.page.toString());
+  if (filters.limit) params.append("limit", filters.limit.toString());
+
   const response = await fetch(
-    `${process.env.NEXT_PUBLIC_BACK_URL}/orders/admin`,
+    `${process.env.NEXT_PUBLIC_BACK_URL}/orders/admin?${params.toString()}`,
     {
       // Cambiar a /orders/user
       method: "GET",

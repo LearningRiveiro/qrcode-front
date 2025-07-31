@@ -11,10 +11,12 @@ export default function CorporatePaymentForm({
   orderId,
   balance,
   setOpenPaymentId,
+  refreshOrders,
 }: {
   orderId: string;
   balance: number;
   setOpenPaymentId: (id: string | null) => void;
+  refreshOrders: () => Promise<void>;
 }) {
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -57,11 +59,12 @@ export default function CorporatePaymentForm({
 
     setMessage("Pago creado exitosamente");
     setIsLoading(false);
-    setTimeout(() => {
+    setTimeout(async () => {
       setMessage(null);
       setIsLoading(false);
       reset();
       setOpenPaymentId(null);
+      await refreshOrders();
       router.replace("/admin/orders");
     }, 2000);
 
@@ -69,7 +72,7 @@ export default function CorporatePaymentForm({
   };
 
   return (
-    <div className=" w-screen  border border-slate-700 shadow-lg rounded p-5 sm:max-w-[400px] mx-auto bg-slate-800 text-white">
+    <div className=" w-full  border border-slate-700 shadow-lg rounded p-5 sm:max-w-[400px] mx-auto bg-slate-800 text-white">
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 max-w-md">
         <div>
           <label className="block font-medium">Método de Pago</label>

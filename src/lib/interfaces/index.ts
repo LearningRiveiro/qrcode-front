@@ -100,3 +100,10 @@ export interface OrderItem {
   price: number;
   product: Product;
 }
+
+export interface AdminOrderFilters {
+  status?: string;
+  companyName?: string;
+  page?: number;
+  limit?: number;
+}
