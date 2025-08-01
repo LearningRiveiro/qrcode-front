@@ -30,25 +30,6 @@ const AdminOrdersPage = () => {
 
   const [isLoading, setIsLoading] = useState(false);
 
-  // const fetchOrders = async () => {
-  //   setIsLoading(true);
-  //   const { data } = await getAdminOrders({
-  //     status: status || undefined,
-  //     companyName: companyName || undefined,
-  //     page,
-  //     limit: LIMIT,
-  //   });
-
-  //   if (data) {
-  //     setOrders(data.data);
-  //     setTotalPages(data.totalPages || 1);
-  //   }
-  //   setIsLoading(false);
-  // };
-
-  // useEffect(() => {
-  //   fetchOrders();
-  // }, [status, companyName, page]);
   const fetchOrders = useCallback(async () => {
     setIsLoading(true);
     const { data } = await getAdminOrders({
@@ -68,6 +49,12 @@ const AdminOrdersPage = () => {
   useEffect(() => {
     fetchOrders();
   }, [fetchOrders]);
+
+  const clearSearch = () => {
+    setCompanyName("");
+    setStatus("");
+    setPage(1);
+  };
 
   return (
     <div className="container mx-auto">
@@ -106,6 +93,15 @@ const AdminOrdersPage = () => {
               <option value="PENDING">Pendiente</option>
               <option value="COMPLETED">Completada</option>
             </select>
+
+            <Button
+              type="button"
+              size="full"
+              onClick={clearSearch}
+              variant="success"
+              title="Limpiar"
+              className="w-full max-w-[80%] md:w-1/8"
+            />
 
             <div className="w-[80%] md:w-auto">
               <Button

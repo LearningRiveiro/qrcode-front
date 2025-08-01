@@ -100,7 +100,7 @@ export const CreatePlanForm = ({ companies }: { companies: Company[] }) => {
           )}
         </div>
 
-        {companies.length > 1 && (
+        {companies.length > 0 && (
           <div>
             <label className="mt-3 block text-sm font-medium">Empresa</label>
             <select
