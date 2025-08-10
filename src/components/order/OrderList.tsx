@@ -50,12 +50,12 @@ const OrdersList = ({ orders }: Props) => {
       {/* Grid Container */}
       <div className="bg-gray-700 rounded-lg overflow-hidden shadow-lg container mx-auto">
         {/* Header Grid */}
-        <div className="hidden md:grid md:grid-cols-6 bg-gray-600 text-white text-sm font-semibold">
+        <div className="hidden md:grid md:grid-cols-5 bg-gray-600 text-white text-sm font-semibold">
           <div className="p-2 border-r border-gray-500 ">ID ORDEN</div>
           <div className="p-2 border-r border-gray-500 text-center">FECHA</div>
-          <div className="p-2 border-r border-gray-500 text-center">
+          {/* <div className="p-2 border-r border-gray-500 text-center">
             COMPAÑIA
-          </div>
+          </div> */}
           {/* <div className="p-4 border-r border-gray-500">SUBTOTAL</div>
           <div className="p-4 border-r border-gray-500">ENVÍO</div> */}
           <div className="p-2 border-r border-gray-500 text-center">TOTAL</div>
@@ -69,7 +69,7 @@ const OrdersList = ({ orders }: Props) => {
             <div key={order.id}>
               {/* Desktop Grid Layout */}
               <div
-                className={`hidden md:grid md:grid-cols-6 text-white text-sm ${
+                className={`hidden md:grid md:grid-cols-5 text-white text-sm ${
                   index % 2 === 0 ? "bg-gray-800" : "bg-gray-650"
                 } `}
               >
@@ -94,11 +94,11 @@ const OrdersList = ({ orders }: Props) => {
                   </span>
                 </div> */}
 
-                <div className="p-4 border-r border-gray-600 flex items-center justify-center">
+                {/* <div className="p-4 border-r border-gray-600 flex items-center justify-center">
                   <span className="font-bold  text-white">
                     {order.company?.name}
                   </span>
-                </div>
+                </div> */}
                 <div className="p-4 border-r border-gray-600 flex items-center justify-center">
                   <span className="font-bold  text-white">
                     ${order.total.toFixed(2)}
@@ -174,10 +174,10 @@ const OrdersList = ({ orders }: Props) => {
                     {new Date(order.createdAt).toLocaleString("es-ES")}
                   </div>
 
-                  <div className="text-gray-300 text-sm">
+                  {/* <div className="text-gray-300 text-sm">
                     <span className="text-gray-400">Compañía: </span>
                     {order.company?.name}
-                  </div>
+                  </div> */}
 
                   {/* Financial Info Grid */}
                   <div className="grid grid-cols-3  gap-4 text-sm ">

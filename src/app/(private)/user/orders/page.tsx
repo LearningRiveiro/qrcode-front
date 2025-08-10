@@ -5,6 +5,8 @@ import React from "react";
 
 const UserOrdersPage = async () => {
   const orders = await getUserOrders();
+
+  console.log(orders);
   return (
     <div>
       {orders.data.length > 0 ? (

@@ -756,6 +756,31 @@ export const createOrderSchema = z
 
 export type CreateOrderType = z.infer<typeof createOrderSchema>;
 
+export const createOrderSuscriptionSchema = z
+  .object({
+    groupId: z.string(),
+    productId: z.string().uuid(),
+    companyId: z.string().uuid(),
+    planId: z.string().uuid(), // se valida condicionalmente abajo
+  })
+  .refine(
+    (data) => {
+      // Si hay companyId, debe haber planId
+      if (data.companyId) {
+        return !!data.planId;
+      }
+      return true;
+    },
+    {
+      message: "planId es obligatorio si se proporciona companyId",
+      path: ["planId"],
+    }
+  );
+
+export type CreateOrderSuscriptionType = z.infer<
+  typeof createOrderSuscriptionSchema
+>;
+
 export const corporatePaymentSchema = z.object({
   paymentMethod: z.string().min(1, "El método de pago es obligatorio"),
   transactionAmount: z

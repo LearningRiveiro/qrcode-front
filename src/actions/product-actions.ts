@@ -123,7 +123,7 @@ export const deleteProduct = async (id: string) => {
   return data;
 };
 
-export const getPhysicalProducts = async () => {
+export const getProducts = async () => {
   //const response = await fetch(`${BACK_URL}/products?type=PHYSICAL`);
   const response = await fetch(`${BACK_URL}/products`);
   if (!response.ok) {

@@ -58,6 +58,34 @@ export async function getSuscriptionById(id: string) {
   }
 }
 
+export const renewSuscriptionByGroup = async (
+  id: string,
+  planId: string,
+  productId: string
+) => {
+  const token = await getCookie("accessToken");
+
+  const response = await fetch(`${BACK_URL}/suscriptions/renew/group/${id}`, {
+    method: "PATCH", // Use PUT method for updates
+    headers: {
+      "Content-Type": "application/json",
+      Cookie: `accessToken=${token}`,
+    },
+    body: JSON.stringify({ planId, productId }),
+    credentials: "include",
+  });
+
+  const data = await response.json();
+
+  console.log(data);
+
+  if (data.error) {
+    return { error: data.message };
+  }
+
+  return { ok: true, data };
+};
+
 // export const renewSuscription = async (id: string, planId: string) => {
 //   const token = await getCookie("accessToken");
 

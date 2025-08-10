@@ -41,10 +41,8 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileTypeExtended }) => {
   } = profile;
 
   const today = new Date();
-  const twoDaysFromNow = new Date();
-  twoDaysFromNow.setDate(
-    today.getDate() + Number(process.env.RENEW_AFTER_DAYS)
-  );
+  const DaysFromNow = new Date();
+  DaysFromNow.setDate(today.getDate() + Number(process.env.RENEW_AFTER_DAYS));
 
   const expirationDate = profile.qrcode?.suscription?.endDate
     ? new Date(profile.qrcode.suscription.endDate)
@@ -159,7 +157,8 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileTypeExtended }) => {
 
         {profile.qrcode?.suscription?.status === "ACTIVE" &&
           expirationDate &&
-          expirationDate <= twoDaysFromNow && (
+          expirationDate <= DaysFromNow &&
+          expirationDate > today && (
             <Button
               title="Renovar suscripción"
               variant="success"
@@ -171,7 +170,8 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileTypeExtended }) => {
             </Button>
           )}
 
-        {profile.qrcode?.suscription?.status === "EXPIRED" && (
+        {(profile.qrcode?.suscription?.status === "EXPIRED" ||
+          (expirationDate && expirationDate < today)) && (
           <Button
             title="Renovar suscripción"
             variant="success"

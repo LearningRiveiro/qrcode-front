@@ -70,7 +70,7 @@ const AdminOrdersList = ({ orders, refreshOrders }: Props) => {
   };
 
   return (
-    <div className="bg-gray-800 h-full p-4 md:p-6 ">
+    <div className="bg-gray-800 h-full p-2 md:p-6 ">
       {/* Grid Container */}
       <div className="bg-gray-700 rounded-lg overflow-hidden shadow-lg container mx-auto">
         {/* Header Grid */}
@@ -98,34 +98,34 @@ const AdminOrdersList = ({ orders, refreshOrders }: Props) => {
                   index % 2 === 0 ? "bg-gray-800" : "bg-gray-650"
                 } `}
               >
-                <div className="p-4 border-r border-gray-600 flex items-center ">
+                <div className="p-2 border-r border-gray-600 flex items-center ">
                   <span className="font-mono text-blue-300 ">
                     #{order.id.slice(-12)}
                   </span>
                 </div>
-                <div className="p-4 border-r border-gray-600 flex items-center justify-center">
+                <div className="p-2 border-r border-gray-600 flex items-center justify-center">
                   <span className="text-gray-200">
                     {/* {new Date(order.createdAt).toLocaleString("es-ES")} */}
                     {formatIsoToDDMMYYYY(order.createdAt)}
                   </span>
                 </div>
 
-                <div className="p-4 border-r border-gray-600 flex items-center justify-center">
+                <div className="p-2 border-r border-gray-600 flex items-center justify-center">
                   <span className="font-bold  text-white">
                     {order.company?.name}
                   </span>
                 </div>
-                <div className="p-4 border-r border-gray-600 flex items-center justify-center">
+                <div className="p-2 border-r border-gray-600 flex items-center justify-center">
                   <span className="font-bold  text-white">
                     ${order.total.toFixed(2)}
                   </span>
                 </div>
-                <div className="p-4 border-r border-gray-600 flex items-center justify-center">
+                <div className="p-2 border-r border-gray-600 flex items-center justify-center">
                   <span className="font-bold  text-white">
                     ${order.balance.toFixed(2)}
                   </span>
                 </div>
-                <div className="p-4 border-r border-gray-600 flex items-center justify-center">
+                <div className="p-2 border-r border-gray-600 flex items-center justify-center">
                   <span
                     className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusBadge(
                       order.status
@@ -134,7 +134,7 @@ const AdminOrdersList = ({ orders, refreshOrders }: Props) => {
                     {order.status === "COMPLETED" ? "COMPLETADA" : "PENDIENTE"}
                   </span>
                 </div>
-                <div className="p-4 flex  items-center justify-start span-2">
+                <div className="p-2 flex  items-center justify-start span-2">
                   <div className="flex gap-2 items-center ">
                     <Button
                       title="Info"

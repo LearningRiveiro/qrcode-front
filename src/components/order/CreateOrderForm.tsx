@@ -127,7 +127,9 @@ export const CreateOrderForm = ({
 
   return (
     <div className=" w-screen  border border-slate-700 shadow-lg rounded p-5 sm:max-w-[400px] mx-auto bg-slate-800 text-white">
-      <h1 className="text-2xl font-bold text-center mb-5">Generar Órdenes</h1>
+      <h1 className="text-2xl font-bold text-center mb-5">
+        Vta Qrs Corporativas
+      </h1>
       <form onSubmit={form.handleSubmit(onSubmit)} className="">
         <div>
           <label className="block text-sm font-medium">Cantidad</label>
@@ -203,7 +205,7 @@ export const CreateOrderForm = ({
             <option value="">Seleccione un plan</option>
             {filteredPlans.map((plan: Plan) => (
               <option key={plan.id} value={plan.id}>
-                {plan.type} {plan.company?.name}
+                {plan.company?.name}-{plan.type}
               </option>
             ))}
           </select>
@@ -232,7 +234,7 @@ export const CreateOrderForm = ({
             title="Cancelar"
             variant="secondary"
             size="full"
-            onClick={() => router.push("/admin/qrcode")}
+            onClick={() => router.push("/admin/orders")}
           />
           <Button
             type="submit"

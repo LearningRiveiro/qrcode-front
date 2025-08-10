@@ -69,7 +69,7 @@ const AdminOrdersPage = () => {
           </h1>
 
           {/* Filtros */}
-          <div className="flex gap-4 mb-4 flex-col-reverse md:flex-row justify-center items-center p-2">
+          <div className="flex gap-4   md:flex-row  flex-wrap justify-center items-center p-2">
             <input
               type="text"
               placeholder="Buscar por compañía"
@@ -103,13 +103,24 @@ const AdminOrdersPage = () => {
               className="w-full max-w-[80%] md:w-1/8"
             />
 
-            <div className="w-[80%] md:w-auto">
-              <Button
-                title="Generar Ordenes"
-                variant="primary"
-                size="full"
-                href="/admin/orders/create"
-              />
+            <div className="flex p-2 gap-4 flex-row-reverse md:flex-row  flex-wrap justify-center items-center  w-full">
+              <div className="w-[80%] md:w-auto">
+                <Button
+                  title="Venta Qrs"
+                  variant="primary"
+                  size="full"
+                  href="/admin/orders/create"
+                />
+              </div>
+              <div className="w-[80%] md:w-auto">
+                <Button
+                  title="Renovar Suscripciones"
+                  variant="primary"
+                  size="full"
+                  href="/admin/orders/create/suscription"
+                  className="text-small"
+                />
+              </div>
             </div>
           </div>
 
