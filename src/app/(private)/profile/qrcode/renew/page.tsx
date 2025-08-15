@@ -1,41 +1,3 @@
-// // SIN "use client"
-
-// import { getProductByType } from "@/actions/product-actions";
-// import ProductCard from "@/components/products/ProductCard";
-// import { redirect } from "next/navigation";
-
-// const RenewSuscription = async ({
-//   searchParams,
-// }: {
-//   searchParams: { [key: string]: string };
-// }) => {
-//   const id = await searchParams.suscription;
-
-//   if (!id) {
-//     redirect("/"); // o mostrar error
-//   }
-
-//   // const profile = await findProfileById(id);
-//   const product = await getProductByType("SUSCRIPTION");
-
-//   return (
-//     <div
-//       className="
-//      flex flex-col w-full h-full justify-start items-center p-4 bg-gray-800 "
-//     >
-//       <h1 className="text-3xl font-bold">Renovar Suscripción</h1>
-//       <h3>{id}</h3>
-//       {/* <div className="mt-5">
-//         <pre>{JSON.stringify(profile.qrcode.suscription.id, null, 2)}</pre>
-//       </div> */}
-
-//       <ProductCard product={product} />
-//     </div>
-//   );
-// };
-
-// export default RenewSuscription;
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -56,6 +18,8 @@ const RenewSuscription = () => {
     (state) => state.setSuscriptionId
   );
 
+  // const reset = useSuscriptionStore((state) => state.reset);
+
   useEffect(() => {
     if (!suscriptionId) {
       router.push("/");
@@ -74,6 +38,10 @@ const RenewSuscription = () => {
     };
 
     fetchProduct();
+
+    // return () => {
+    //   reset();
+    // };
   }, [suscriptionId, router, setSuscriptionId]);
 
   if (!suscriptionId) {

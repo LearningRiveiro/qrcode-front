@@ -77,10 +77,10 @@ export const createProduct = async (formData: FormData) => {
 };
 
 export const updateProduct = async (id: string, formData: FormData) => {
-  formData.forEach((value, key) => {
-    console.log(`${key}:`, value);
-    console.log(typeof value);
-  });
+  // formData.forEach((value, key) => {
+  //   console.log(`${key}:`, value);
+  //   console.log(typeof value);
+  // });
 
   const token = await getCookie("accessToken");
 

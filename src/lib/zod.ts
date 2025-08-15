@@ -759,9 +759,9 @@ export type CreateOrderType = z.infer<typeof createOrderSchema>;
 export const createOrderSuscriptionSchema = z
   .object({
     groupId: z.string(),
-    productId: z.string().uuid(),
-    companyId: z.string().uuid(),
-    planId: z.string().uuid(), // se valida condicionalmente abajo
+    productId: z.string(),
+    companyId: z.string(),
+    planId: z.string(), // se valida condicionalmente abajo
   })
   .refine(
     (data) => {
@@ -772,7 +772,7 @@ export const createOrderSuscriptionSchema = z
       return true;
     },
     {
-      message: "planId es obligatorio si se proporciona companyId",
+      message: "planId es obligatorio si se proporciona compañia",
       path: ["planId"],
     }
   );

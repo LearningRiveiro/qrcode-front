@@ -119,6 +119,11 @@ export const CreateOrderSuscriptionForm = ({
       values.productId
     );
 
+    if (result.error) {
+      setError(result.error);
+      setIsLoading(false);
+      return;
+    }
     console.log("**** result *****", result);
 
     setMessage("Orden creada exitosamente");

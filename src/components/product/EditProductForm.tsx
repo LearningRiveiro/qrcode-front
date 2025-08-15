@@ -425,10 +425,10 @@ export const EditProductForm = ({ product }: EditProductFormProps) => {
         formData.append("discount", values.discount.toString());
       }
 
-      formData.forEach((value, key) => {
-        console.log(`${key}:`, value);
-        console.log(typeof value);
-      });
+      // formData.forEach((value, key) => {
+      //   console.log(`${key}:`, value);
+      //   console.log(typeof value);
+      // });
 
       const data = await updateProduct(product.id, formData);
 

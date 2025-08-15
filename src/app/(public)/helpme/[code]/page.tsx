@@ -7,8 +7,6 @@ const Page = async ({ params }: { params: { code: string } }) => {
 
   const profile = await getProfileByCode(code);
 
-  console.log(profile);
-
   if (profile.error) {
     return (
       <div className="container mx-auto flex flex-col justify-center items-center w-screen ">

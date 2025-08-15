@@ -49,8 +49,17 @@ const ProfilePage = async () => {
             image: string;
             qrcode: {
               code: string;
-              suscription: { id: string; status: string };
+              suscription: {
+                id: string;
+                status: string;
+                advice1: boolean;
+                advice2: boolean;
+                advice3: boolean;
+              };
               isBlocked: boolean;
+              company: {
+                id: string;
+              };
             };
             emergencyContacts: [];
           }) => (
@@ -108,8 +117,29 @@ const ProfilePage = async () => {
                     />
                   )}
 
-                {profile.qrcode.suscription.status === "EXPIRED" &&
-                  !profile.qrcode.isBlocked && (
+                {profile.qrcode.suscription.advice1 &&
+                profile.qrcode.suscription.status !== "EXPIRED" ? (
+                  <p className="text-sm font-bold text-black bg-yellow-500 p-1 rounded-md">
+                    30 días para el vencimiento
+                  </p>
+                ) : profile.qrcode.suscription.advice2 ? (
+                  <p className="text-sm font-bold text-black bg-yellow-500 p-1 rounded-md">
+                    15 días para el vencimiento
+                  </p>
+                ) : profile.qrcode.suscription.advice3 ? (
+                  <p className="text-sm font-bold text-black bg-yellow-500 p-1 rounded-md">
+                    1 día para el vencimiento
+                  </p>
+                ) : null}
+
+                {profile.qrcode.company &&
+                  profile.qrcode.suscription.status === "EXPIRED" && (
+                    <p className=" text-white bg-red-500  rounded-md py-1 px-2 text-sm mt-3">
+                      Suscripción Expirada
+                    </p>
+                  )}
+                {!profile.qrcode.company &&
+                  profile.qrcode.suscription.status === "EXPIRED" && (
                     <Button
                       title="Renovar Suscripción"
                       variant="success"

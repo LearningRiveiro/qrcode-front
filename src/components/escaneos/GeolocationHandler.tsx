@@ -41,7 +41,6 @@ const GeolocationHandler = ({ profileId }: GeolocationHandlerProps) => {
         setLoading(true);
         try {
           await createEscaneo(profileId, coordinates);
-          console.log("Geolocalización guardada exitosamente.");
         } catch (error) {
           console.error("Error guardando la geolocalización:", error);
         } finally {

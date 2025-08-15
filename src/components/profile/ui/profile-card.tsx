@@ -1,16 +1,20 @@
 import Button from "@/components/button/Button";
 import { convertToDDMMYYYY } from "@/lib/helpers";
 import { UpdateProfileType } from "@/lib/zod";
-import { Edit } from "lucide-react";
+import { Edit, CornerDownLeft } from "lucide-react";
 import Image from "next/image";
 import React from "react";
 import {
   capitalizeFirstLetter,
   capitalizeFirstLetterOfEachWord,
+  isUUID,
 } from "../../../lib/utils";
 type UpdateProfileTypeExtended = UpdateProfileType & {
   qrcode?: {
     code: string;
+    company: {
+      id: string;
+    };
     suscription?: {
       id?: string;
       endDate?: string;
@@ -50,7 +54,17 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileTypeExtended }) => {
 
   return (
     <div className="w-full md:max-w-[600px]  p-3 border border-gray-400 rounded-md shadow-lg shadow-black">
-      <div className="w-full flex justify-end gap-5">
+      <div className="w-full flex justify-between gap-5">
+        <Button
+          title="Volver"
+          variant="secondary"
+          size="xs"
+          href={`/profile`}
+          className="text-gray-400 hover:text-blue-500"
+        >
+          <CornerDownLeft size={20} />
+        </Button>
+
         <Button
           title="Editar perfil"
           variant="secondary"
@@ -155,7 +169,8 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileTypeExtended }) => {
           </div>
         )}
 
-        {profile.qrcode?.suscription?.status === "ACTIVE" &&
+        {profile.qrcode?.company &&
+          profile.qrcode?.suscription?.status === "ACTIVE" &&
           expirationDate &&
           expirationDate <= DaysFromNow &&
           expirationDate > today && (
@@ -170,18 +185,28 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileTypeExtended }) => {
             </Button>
           )}
 
+        {!profile.qrcode?.company &&
+          (profile.qrcode?.suscription?.status === "EXPIRED" ||
+            (expirationDate && expirationDate < today)) && (
+            <Button
+              title="Renovar suscripción"
+              variant="success"
+              size="full"
+              href={`/profile/qrcode/renew?suscription=${suscriptionId}`}
+              className="mt-10"
+            >
+              Renovar Suscripción
+            </Button>
+          )}
+
         {(profile.qrcode?.suscription?.status === "EXPIRED" ||
-          (expirationDate && expirationDate < today)) && (
-          <Button
-            title="Renovar suscripción"
-            variant="success"
-            size="full"
-            href={`/profile/qrcode/renew?suscription=${suscriptionId}`}
-            className="mt-10"
-          >
-            Renovar Suscripción
-          </Button>
-        )}
+          (expirationDate && expirationDate < today)) &&
+          profile.qrcode?.company &&
+          isUUID(profile.qrcode?.company.id) && (
+            <p className="text-black font-medium text-md bg-yellow-500 rounded-md text-center p-2">
+              Suscripción vencida, consulte a la empresa para renovarla
+            </p>
+          )}
       </div>
     </div>
   );

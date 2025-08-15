@@ -5,8 +5,8 @@ const BACK_URL = process.env.NEXT_PUBLIC_BACK_URL;
 export const createCorporatePayment = async (
   orderId: string,
   transactionAmount: number,
-  notes: string,
-  paymentMethod: string
+  paymentMethod: string,
+  notes: string
 ) => {
   const cookies = await getCookie("accessToken");
   const response = await fetch(`${BACK_URL}/payments/corporate`, {

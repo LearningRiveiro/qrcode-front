@@ -72,7 +72,7 @@ const ProductCard = ({ product }: { product: CartProduct }) => {
           <Button size="sm" title="Agregar al carrito" onClick={handleClick} />
         </div>
       )}
-      {hasSuscription && (
+      {hasSuscription && product.type === "SUSCRIPTION" && (
         <div className="flex items-center justify-center my-2">
           <p className="text-red-500 text-sm">
             La renovación ya esta en el carrito

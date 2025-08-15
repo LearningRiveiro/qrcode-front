@@ -239,6 +239,7 @@ import { useCartStore } from "@/store/cart-store";
 import { useAddressStore } from "@/store/address/address-store";
 import { useShippingAddressStore } from "@/store/address/shipping-address-store";
 import { Order } from "@/lib/interfaces/nuevo";
+import { useSuscriptionStore } from "@/store/suscription-store";
 
 const OrderDetailPage = () => {
   const { id } = useParams();
@@ -251,16 +252,18 @@ const OrderDetailPage = () => {
   );
   const clearOrderAddress = useAddressStore((state) => state.clearAddress);
 
+  const reset = useSuscriptionStore((state) => state.reset);
+
   useEffect(() => {
     const fetchOrder = async () => {
       try {
         const { order } = await getOrderById(id as string);
         if (order) {
-          console.log(JSON.stringify(order, null, 2));
           setOrder(order);
           clearCart();
           clearShippingAddress();
           clearOrderAddress();
+          reset();
         }
       } catch (error) {
         console.error("Error loading order:", error);

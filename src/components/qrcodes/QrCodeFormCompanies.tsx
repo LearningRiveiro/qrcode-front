@@ -65,8 +65,6 @@ export const QrCodeFormCompanies = ({
     }
   }, [selectedCompanyId, companies]);
 
-  console.log(company);
-
   async function onSubmit(values: z.infer<typeof createQrCodeSchema>) {
     let isVirtual = false;
     if (values.type === "virtual") {

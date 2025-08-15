@@ -78,10 +78,6 @@ export const CreateOrderForm = ({
       (company) => company.id === values.companyId
     );
 
-    console.log("**** company *****", JSON.stringify(company, null, 2));
-
-    console.log("**** values *****", values);
-
     const createOrderPayload = {
       items: [
         {
