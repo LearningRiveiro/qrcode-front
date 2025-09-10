@@ -25,6 +25,8 @@ export const EditProfileForm = ({
 }) => {
   const router = useRouter();
 
+  console.log(profile);
+
   const [show, setShow] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -36,18 +38,6 @@ export const EditProfileForm = ({
   const form = useForm<UpdateProfileType>({
     resolver: zodResolver(updateProfileSchema),
     defaultValues: {
-      // id: profile.id,
-      // firstName: profile.firstName,
-      // lastName: profile.lastName,
-      // dateOfBirth: profile.dateOfBirth,
-      // gender: profile.gender,
-      // documentType: profile.documentType,
-      // documentNumber: profile.documentNumber,
-      // insuranceProvider: profile.insuranceProvider,
-      // insuranceNumber: profile.insuranceNumber,
-      // // code: profile.code,
-      // password: undefined,
-
       id: profile.id,
       firstName: profile.firstName ?? "",
       lastName: profile.lastName ?? "",
@@ -57,7 +47,7 @@ export const EditProfileForm = ({
       documentNumber: profile.documentNumber ?? "",
       insuranceProvider: profile.insuranceProvider ?? "",
       insuranceNumber: profile.insuranceNumber ?? "",
-      password: "", // Ahora es un string vacío en lugar de undefinedar de undefined
+      password: "",
       file: null,
     },
   });
@@ -65,43 +55,70 @@ export const EditProfileForm = ({
   const onSubmit = async (values: UpdateProfileType) => {
     setIsPending(true);
     setError(null);
+    setMessage(null);
 
-    values.dateOfBirth = await convertToISO(values.dateOfBirth!);
-    if (!values.password) {
-      delete values.password; // Remove password if not provided
-    }
+    try {
+      // Convertir fecha solo si existe
+      if (values.dateOfBirth) {
+        values.dateOfBirth = await convertToISO(values.dateOfBirth);
+      }
 
-    const formData = new FormData();
-    formData.append("id", values.id.trim());
+      const formData = new FormData();
 
-    formData.append("firstName", values.firstName || "");
-    formData.append("lastName", values.lastName || "");
-    formData.append("dateOfBirth", values.dateOfBirth || "");
-    formData.append("gender", values.gender || "");
-    formData.append("documentType", values.documentType || "");
-    formData.append("documentNumber", values.documentNumber || "");
-    formData.append("insuranceProvider", values.insuranceProvider || "");
-    formData.append("insuranceNumber", values.insuranceNumber || "");
-    formData.append("code", values.code || profile.code || "");
-    if (values.password) {
-      formData.append("password", values.password);
-    }
-    if (values.file) {
-      formData.append("file", values.file as File);
-    }
+      // Campos obligatorios
+      formData.append("firstName", values.firstName || "");
+      formData.append("lastName", values.lastName || "");
+      formData.append("documentType", values.documentType || "");
+      formData.append("documentNumber", values.documentNumber || "");
+      formData.append("gender", values.gender || "");
 
-    const response = await updateProfile(formData, profile.id);
+      // Campos opcionales - solo enviar si tienen valor
+      if (values.dateOfBirth) {
+        formData.append("dateOfBirth", values.dateOfBirth);
+      }
 
-    if (response.error) {
-      setError(response.error);
+      if (values.insuranceProvider && values.insuranceProvider.trim()) {
+        formData.append("insuranceProvider", values.insuranceProvider.trim());
+      }
+
+      if (values.insuranceNumber && values.insuranceNumber.trim()) {
+        formData.append("insuranceNumber", values.insuranceNumber.trim());
+      }
+
+      // Password - solo enviar si se proporcionó una nueva
+      if (values.password && values.password.trim()) {
+        formData.append("password", values.password.trim());
+      }
+
+      // Archivo - solo si se seleccionó uno nuevo
+      if (values.file) {
+        formData.append("file", values.file as File);
+      }
+
+      // Debug (remover en producción)
+      console.log("FormData contents:");
+      formData.forEach((value, key) => {
+        console.log(key, value);
+      });
+
+      const response = await updateProfile(formData, profile.id);
+
+      if (response.error) {
+        setError(response.error);
+      } else {
+        console.log("Profile updated:", response);
+        setMessage("Perfil actualizado exitosamente");
+
+        // Redirigir después de un breve delay
+        setTimeout(() => {
+          router.replace(`/profile/${response.profile?.id || profile.id}`);
+        }, 2000);
+      }
+    } catch (error) {
+      console.error("Error updating profile:", error);
+      setError("Error inesperado al actualizar el perfil");
+    } finally {
       setIsPending(false);
-    } else {
-      setMessage("Perfil actualizado exitosamente");
-      setIsPending(false);
-      // Redirigir o realizar otra acción después de crear el perfil
-      setTimeout(() => {
-        router.replace(`/profile/${response.id}`); // Cambia la ruta según sea necesario
-      }, 3000);
     }
   };
 
@@ -187,8 +204,6 @@ export const EditProfileForm = ({
               className="mt-1 block w-full p-2 border border-gray-300 bg-slate-700 text-white rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
             >
               <option value="">Seleccione un tipo de documento</option>
-              {/* Asegúrate de agregar las opciones correspondientes a DocumentType */}
-              {/* Ejemplo: */}
               <option value={DocumentType.DNI}>DNI</option>
               <option value={DocumentType.CI}>Cédula de identidad</option>
               <option value={DocumentType.PASSPORT}>Pasaporte</option>
@@ -279,9 +294,9 @@ export const EditProfileForm = ({
               onChange={(e) => {
                 const file = e.target.files?.[0];
                 if (file) {
-                  form.setValue("file", file); // Guarda el file en el formulario
+                  form.setValue("file", file);
                   const previewUrl = URL.createObjectURL(file);
-                  setPreviewUrl(previewUrl); // Muestra la preview
+                  setPreviewUrl(previewUrl);
                 }
               }}
               className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
@@ -333,18 +348,6 @@ export const EditProfileForm = ({
           />
         </div>
       </form>
-
-      {/* Enlace a otra página si es necesario */}
-      {/* Por ejemplo, si deseas permitir que los usuarios regresen al inicio o a otra sección */}
-      {/* 
-      <div className="text-center text-sm mt-3 text-slate-
-       500">
-        <Link className="hover:text-slate-
-       200" href={"/some-other-page"}>
-           Regresar
-         </Link> 
-       </div> 
-       */}
     </div>
   );
 };

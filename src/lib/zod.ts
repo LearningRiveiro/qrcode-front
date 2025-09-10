@@ -291,6 +291,7 @@ export const updateProfileSchema = createProfileSchema.partial().extend({
       }
     ),
   age: z.string().optional(),
+  code: z.string().optional(),
 });
 
 export const createEmergencyContactSchema = z.object({

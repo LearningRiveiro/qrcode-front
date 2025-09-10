@@ -38,6 +38,8 @@ export const findProfileById = async (id: string) => {
   }); // Removed credentials: "include"
   const data = await response.json();
 
+  console.log(data);
+
   if (data.error) {
     return {
       error: data.message,
@@ -72,6 +74,8 @@ export const createProfile = async (formData: FormData) => {
 
 export const updateProfile = async (formData: FormData, id: string) => {
   const token = await getCookie("accessToken");
+
+  // haceme un console.log de todos los valores del formData
 
   const response = await fetch(`${BACK_URL}/profile/${id}`, {
     method: "PATCH", // Use PUT method for updates

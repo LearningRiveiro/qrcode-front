@@ -190,8 +190,8 @@ const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({ distinctGroups }) => {
             );
             // Agregar formato de fecha
             const texto = group.company?.name
-              ? `${group.company.name} - ${createdAt}`
-              : `${group.product?.name} - ${createdAt}`;
+              ? `${group.company.name} - ${createdAt} - ${group.group}`
+              : `${group.product?.name} - ${createdAt} - ${group.group}`;
 
             return (
               <option key={index} value={group.group}>
@@ -292,7 +292,11 @@ const QrCodeDisplay: React.FC<QrCodeDisplayProps> = ({ distinctGroups }) => {
                     qr.isActive ? "text-green-500" : "text-red-500"
                   }`}
                 >
-                  <div>{qr.code}</div>
+                  <div>
+                    <p>{qr.code}</p>
+                    <p className="text-xs text-white text-center">{qr.group}</p>
+                  </div>
+
                   {/* {qr.isActive && <div className="text-green-500">active</div>} */}
                 </div>
               </div>

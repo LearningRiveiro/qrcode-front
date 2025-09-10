@@ -2,6 +2,29 @@ import { getCookie } from "@/lib/helpers";
 
 const BACK_URL = process.env.NEXT_PUBLIC_BACK_URL;
 
+export async function fetchAllQrCodesByUser() {
+  const token = await getCookie("accessToken");
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_BACK_URL}/qrcode/all/users`,
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: `accessToken=${token}`,
+      },
+      credentials: "include",
+    }
+  );
+
+  const data = await response.json();
+
+  if (data.error) {
+    return { ok: false, error: data.message };
+  }
+
+  return { ok: true, data };
+}
+
 export async function fetchAllSuscriptions(take = 5, skip = 0) {
   const token = await getCookie("accessToken");
 
@@ -83,6 +106,34 @@ export const renewSuscriptionByGroup = async (
 
   return { ok: true, data };
 };
+
+export async function getSuscriptionExpiringIn(days: number) {
+  const token = await getCookie("accessToken");
+
+  try {
+    const response = await fetch(`${BACK_URL}/suscriptions/expires/${days}`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: `accessToken=${token}`,
+      },
+      credentials: "include",
+    });
+
+    const data = await response.json();
+
+    if (data.error) {
+      return { ok: false, error: data.message };
+    }
+
+    console.log(data);
+
+    return { ok: true, data };
+  } catch (error) {
+    console.error(error);
+    return { ok: false, error: "Halgo salio mal" };
+  }
+}
 
 // export const renewSuscription = async (id: string, planId: string) => {
 //   const token = await getCookie("accessToken");

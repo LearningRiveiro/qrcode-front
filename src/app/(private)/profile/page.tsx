@@ -55,6 +55,10 @@ const ProfilePage = async () => {
                 advice1: boolean;
                 advice2: boolean;
                 advice3: boolean;
+                plan: {
+                  type: string;
+                  renewalByCompany: boolean;
+                };
               };
               isBlocked: boolean;
               company: {
@@ -76,11 +80,17 @@ const ProfilePage = async () => {
                       : "/profile"
                   }
                 >
-                  <div className=" flex  flex-col min-w-[300px] justify-between items-center gap-2 p-5 rounded-md">
+                  <div className=" flex  flex-col min-w-[300px] justify-between items-center gap-2 p-5 rounded-md relative">
+                    {profile.qrcode.company &&
+                      profile.qrcode.suscription.status === "EXPIRED" && (
+                        <div className=" absolute top-1 right-1 text-white bg-red-500    text-sm p-1 z-30  rounded-sm">
+                          Suscripción Expirada
+                        </div>
+                      )}
                     {!profile.image && (
                       <FaUserPlus
                         fontSize={100}
-                        className="w-32 h-32 object-cover rounded-full mx-auto text-gray-500"
+                        className="w-32 h-32 object-cover rounded-full mx-auto text-gray-500 "
                       />
                     )}
                     {profile.image && (
@@ -132,14 +142,14 @@ const ProfilePage = async () => {
                   </p>
                 ) : null}
 
-                {profile.qrcode.company &&
+                {/* {profile.qrcode.company &&
                   profile.qrcode.suscription.status === "EXPIRED" && (
                     <p className=" text-white bg-red-500  rounded-md py-1 px-2 text-sm mt-3">
                       Suscripción Expirada
                     </p>
-                  )}
-                {!profile.qrcode.company &&
-                  profile.qrcode.suscription.status === "EXPIRED" && (
+                  )} */}
+                {profile.qrcode.suscription.status === "EXPIRED" &&
+                  !profile.qrcode.suscription.plan.renewalByCompany && (
                     <Button
                       title="Renovar Suscripción"
                       variant="success"

@@ -150,6 +150,15 @@ export default function Navbar() {
                     </li>
                     <li>
                       <Link
+                        href="/user/suscriptions"
+                        className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition-colors"
+                        onClick={closeDesktopDropdown}
+                      >
+                        Suscripciones
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
                         href="/user/edit"
                         className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition-colors"
                         onClick={closeDesktopDropdown}

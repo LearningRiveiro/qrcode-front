@@ -236,7 +236,7 @@ import Image from "next/image";
 import { CiDeliveryTruck } from "react-icons/ci";
 import { FiCreditCard } from "react-icons/fi";
 import { useCartStore } from "@/store/cart-store";
-import { useAddressStore } from "@/store/address/address-store";
+//import { useAddressStore } from "@/store/address/address-store";
 import { useShippingAddressStore } from "@/store/address/shipping-address-store";
 import { Order } from "@/lib/interfaces/nuevo";
 import { useSuscriptionStore } from "@/store/suscription-store";
@@ -250,7 +250,7 @@ const OrderDetailPage = () => {
   const clearShippingAddress = useShippingAddressStore(
     (state) => state.clearAddress
   );
-  const clearOrderAddress = useAddressStore((state) => state.clearAddress);
+  //const clearOrderAddress = useAddressStore((state) => state.clearAddress);
 
   const reset = useSuscriptionStore((state) => state.reset);
 
@@ -262,7 +262,7 @@ const OrderDetailPage = () => {
           setOrder(order);
           clearCart();
           clearShippingAddress();
-          clearOrderAddress();
+          //clearOrderAddress();
           reset();
         }
       } catch (error) {
@@ -273,7 +273,7 @@ const OrderDetailPage = () => {
     };
 
     fetchOrder();
-  }, [id, clearCart, clearShippingAddress, clearOrderAddress]);
+  }, [id, clearCart, clearShippingAddress]);
 
   if (loading) return <p className="text-center">Cargando...</p>;
   if (!order) return <p className="text-center">No se encontró la orden</p>;

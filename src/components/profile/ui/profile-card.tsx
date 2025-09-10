@@ -7,6 +7,7 @@ import React from "react";
 import {
   capitalizeFirstLetter,
   capitalizeFirstLetterOfEachWord,
+  formatDate,
   isUUID,
 } from "../../../lib/utils";
 type UpdateProfileTypeExtended = UpdateProfileType & {
@@ -20,11 +21,16 @@ type UpdateProfileTypeExtended = UpdateProfileType & {
       endDate?: string;
       startDate?: string;
       status?: string;
+      plan: {
+        type: string;
+        renewalByCompany: boolean;
+      };
     };
   };
 };
 
 const ProfileCard = ({ profile }: { profile: UpdateProfileTypeExtended }) => {
+  console.log("profile", profile);
   const {
     firstName = "N/A",
     lastName = "N/A",
@@ -40,6 +46,7 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileTypeExtended }) => {
         status = "Desconocido",
         endDate = "",
         id: suscriptionId = "",
+        plan: { renewalByCompany = false } = {},
       } = {},
     } = {},
   } = profile;
@@ -149,7 +156,7 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileTypeExtended }) => {
               Fin de suscripción:
             </span>
             <span className="text-gray-200 font-bold">
-              {convertToDDMMYYYY(endDate)}
+              {formatDate(endDate)}
             </span>
           </div>
         )}
@@ -185,23 +192,23 @@ const ProfileCard = ({ profile }: { profile: UpdateProfileTypeExtended }) => {
             </Button>
           )}
 
-        {!profile.qrcode?.company &&
-          (profile.qrcode?.suscription?.status === "EXPIRED" ||
-            (expirationDate && expirationDate < today)) && (
-            <Button
-              title="Renovar suscripción"
-              variant="success"
-              size="full"
-              href={`/profile/qrcode/renew?suscription=${suscriptionId}`}
-              className="mt-10"
-            >
-              Renovar Suscripción
-            </Button>
-          )}
+        {(profile.qrcode?.suscription?.status === "EXPIRED" ||
+          (expirationDate && expirationDate < today)) && (
+          <Button
+            title="Renovar suscripción"
+            variant="success"
+            size="full"
+            href={`/profile/qrcode/renew?suscription=${suscriptionId}`}
+            className="mt-10"
+          >
+            Renovar Suscripción
+          </Button>
+        )}
 
         {(profile.qrcode?.suscription?.status === "EXPIRED" ||
           (expirationDate && expirationDate < today)) &&
           profile.qrcode?.company &&
+          profile.qrcode?.suscription?.plan.renewalByCompany &&
           isUUID(profile.qrcode?.company.id) && (
             <p className="text-black font-medium text-md bg-yellow-500 rounded-md text-center p-2">
               Suscripción vencida, consulte a la empresa para renovarla

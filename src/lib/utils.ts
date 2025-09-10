@@ -1,3 +1,5 @@
+import moment from "moment";
+
 export const capitalizeFirstLetter = (text: string) => {
   if (!text || typeof text !== "string") {
     return ""; // Return an empty string for invalid input
@@ -89,3 +91,7 @@ export function isUUID(value: unknown): boolean {
 
   return uuidRegex.test(value);
 }
+
+export const formatDate = (endDate: string) => {
+  return moment(endDate, "YYYY-MM-DD HH:mm:ss").format("DD/MM/YYYY");
+};
