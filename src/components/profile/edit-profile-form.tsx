@@ -94,17 +94,13 @@ export const EditProfileForm = ({
       }
 
       // Debug (remover en producción)
-      console.log("FormData contents:");
-      formData.forEach((value, key) => {
-        console.log(key, value);
-      });
 
       const response = await updateProfile(formData, profile.id);
 
       if (response.error) {
         setError(response.error);
       } else {
-        console.log("Profile updated:", response);
+        console.error("Profile updated:", response);
         setMessage("Perfil actualizado exitosamente");
 
         // Redirigir después de un breve delay
