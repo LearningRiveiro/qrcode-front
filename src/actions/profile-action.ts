@@ -38,8 +38,6 @@ export const findProfileById = async (id: string) => {
   }); // Removed credentials: "include"
   const data = await response.json();
 
-  console.log(data);
-
   if (data.error) {
     return {
       error: data.message,

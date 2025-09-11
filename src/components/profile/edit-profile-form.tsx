@@ -25,8 +25,6 @@ export const EditProfileForm = ({
 }) => {
   const router = useRouter();
 
-  console.log(profile);
-
   const [show, setShow] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);

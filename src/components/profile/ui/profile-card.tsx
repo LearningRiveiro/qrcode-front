@@ -30,7 +30,6 @@ type UpdateProfileTypeExtended = UpdateProfileType & {
 };
 
 const ProfileCard = ({ profile }: { profile: UpdateProfileTypeExtended }) => {
-  console.log("profile", profile);
   const {
     firstName = "N/A",
     lastName = "N/A",

@@ -126,8 +126,6 @@ export async function getSuscriptionExpiringIn(days: number) {
       return { ok: false, error: data.message };
     }
 
-    console.log(data);
-
     return { ok: true, data };
   } catch (error) {
     console.error(error);
@@ -156,3 +154,31 @@ export async function getSuscriptionExpiringIn(days: number) {
 
 //   return { ok: true, data };
 // };
+
+export const sendNotificationsActions = async (
+  days: number,
+  suscriptions: unknown[]
+) => {
+  const token = await getCookie("accessToken");
+
+  const response = await fetch(
+    `${BACK_URL}/suscriptions/notifications/${days}`,
+    {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: `accessToken=${token}`,
+      },
+      body: JSON.stringify(suscriptions),
+      credentials: "include",
+    }
+  );
+
+  const data = await response.json();
+
+  if (data.error) {
+    return { error: data.message };
+  }
+
+  return { ok: true, data };
+};

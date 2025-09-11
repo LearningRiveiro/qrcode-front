@@ -1,6 +1,9 @@
 "use client";
 
-import { getSuscriptionExpiringIn } from "@/actions/suscription-actions";
+import {
+  getSuscriptionExpiringIn,
+  sendNotificationsActions,
+} from "@/actions/suscription-actions";
 import Button from "@/components/button/Button";
 import { formatDate } from "@/lib/utils";
 import React, { ChangeEvent, useEffect, useState } from "react";
@@ -13,9 +16,14 @@ type Suscription = {
   advice1: boolean;
   advice2: boolean;
   advice3: boolean;
-  plan: { type: string; renewalByCompany: boolean };
+  plan: {
+    type: string;
+    renewalByCompany: boolean;
+    company?: { name: string; email: string | null };
+  };
   qrcode: {
     code: string;
+    group: string;
     isVirtual?: boolean;
     company?: { name: string; email: string | null };
     profile?: { firstName: string; lastName: string; user?: { email: string } };
@@ -23,9 +31,11 @@ type Suscription = {
 };
 
 export default function SuscriptionsPage() {
-  const [filter, setFilter] = useState<"1" | "15" | "30">("1");
+  const [filter, setFilter] = useState<"" | "1" | "15" | "30">("");
   const [subs, setSubs] = useState<Suscription[]>([]);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
 
   useEffect(() => {
     const getSuscriptions = async () => {
@@ -50,8 +60,43 @@ export default function SuscriptionsPage() {
     return profileName || s.qrcode.code || "—";
   };
 
-  const sendNotification = () => {
-    console.log(JSON.stringify(subs, null, 2));
+  const sendNotification = async () => {
+    if (subs.length === 0) return;
+    setLoading(true);
+    const result = await sendNotificationsActions(Number(filter), subs);
+    if (result.error) {
+      setError(result.error);
+      setMessage(null);
+      setLoading(false);
+    } else {
+      setLoading(false);
+      setMessage("Notificaciones enviadas exitosamente");
+      setError(null);
+      setTimeout(() => {
+        setMessage(null);
+        window.location.reload();
+      }, 2000);
+    }
+    // const data = subs.map((s) => {
+    //   return {
+    //     companyName: s.plan.company?.name,
+    //     companyEmail: s.plan.company?.email,
+    //     email: s.qrcode.profile?.user?.email,
+    //     firstName: s.qrcode.profile?.firstName,
+    //     lastName: s.qrcode.profile?.lastName,
+    //     qrcode: s.qrcode.code,
+    //     qrGroup: s.qrcode.group,
+    //     xdays: filter,
+    //     plan: s.plan.type,
+    //     renewalByCompany: s.plan.renewalByCompany,
+    //     startDate: s.startDate,
+    //     endDate: s.endDate,
+    //     advice1: s.advice1,
+    //     advice2: s.advice2,
+    //     advice3: s.advice3,
+    //   };
+    // });
+    // console.log(data);
   };
 
   return (
@@ -76,6 +121,7 @@ export default function SuscriptionsPage() {
             }
             className=" p-2 border  bg-black text-white rounded-md"
           >
+            <option value="">días</option>
             <option value="1">1 día</option>
             <option value="15">15 días</option>
             <option value="30">30 días</option>
@@ -86,7 +132,7 @@ export default function SuscriptionsPage() {
       {/* Estado cargando */}
       {loading && (
         <div className="flex flex-col items-center justify-center min-h-[300px] text-center">
-          <p className="text-lg text-slate-500">Cargando suscripciones…</p>
+          <p className="text-lg text-slate-500">Trabajando...</p>
         </div>
       )}
 
@@ -97,6 +143,18 @@ export default function SuscriptionsPage() {
             No hay suscripciones sin notificar que venzan en {filter} día(s).
           </p>
         </div>
+      )}
+
+      {error && (
+        <p className="my-5 text-center p-2 rounded border border-red-600 text-red-600">
+          {error}
+        </p>
+      )}
+
+      {message && (
+        <p className="my-5 text-center p-2 rounded border border-green-600 text-green-600">
+          {message}
+        </p>
       )}
 
       {/* Estado con resultados */}
