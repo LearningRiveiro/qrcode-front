@@ -56,12 +56,18 @@ export const getUser = async () => {
   };
 };
 
-export const updateUser = async (values: UpdateUserType) => {
+export const updateUser = async ({
+  id,
+  values,
+}: {
+  id: string;
+  values: UpdateUserType;
+}) => {
   const token = await getCookie("accessToken");
 
   delete values.confirmPassword;
 
-  const response = await fetch(`${BACK_URL}/users/${values.id}`, {
+  const response = await fetch(`${BACK_URL}/users/${id}`, {
     method: "PATCH", // Use PUT method for updates
     headers: {
       "Content-Type": "application/json",

@@ -27,7 +27,6 @@ export const EditUserForm = ({ user }: { user: UpdateUserType }) => {
   const form = useForm<UpdateUserType>({
     resolver: zodResolver(updateUserSchema),
     defaultValues: {
-      id: user.id,
       firstName: user.firstName ?? "",
       lastName: user.lastName ?? "",
       email: user.email ?? "",
@@ -42,7 +41,8 @@ export const EditUserForm = ({ user }: { user: UpdateUserType }) => {
     }
 
     const response = await updateUser({
-      ...values,
+      id: user.id!,
+      values: values,
     });
     if (response.error) {
       setError(response.error);

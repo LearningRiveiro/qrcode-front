@@ -384,10 +384,10 @@ export const updateReferenceDoctorSchema = createReferenceDoctorSchema.extend({
 });
 
 export const userSchema = object({
-  id: z
-    .string()
-    .uuid({ message: "El ID es obligatorio para actualizar" })
-    .optional(),
+  // id: z
+  //   .string()
+  //   .uuid({ message: "El ID es obligatorio para actualizar" })
+  //   .optional(),
   email: string({ required_error: "El email es requerido" }).email(
     "Ingrese un email válido"
   ),
@@ -405,7 +405,10 @@ export const userSchema = object({
 export const updateUserSchema = userSchema
   .partial()
   .extend({
-    id: z.string().uuid({ message: "El ID es obligatorio para actualizar" }),
+    id: z
+      .string()
+      .uuid({ message: "El ID es obligatorio para actualizar" })
+      .optional(),
     password: string()
       .min(6, "La contraseña debe ser de al menos 6 caracteres")
       .max(15, "La contraseña debe ser de menos de 15 caracteres")

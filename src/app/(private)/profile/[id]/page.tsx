@@ -49,6 +49,7 @@ const Profile = async ({ params }: ProfilePageProps) => {
     documentType,
     documentNumber,
     insuranceProvider,
+    insuranceNumber,
     qrcode,
     age,
   } = response;
@@ -107,6 +108,7 @@ const Profile = async ({ params }: ProfilePageProps) => {
               documentType={documentType}
               documentNumber={documentNumber}
               insuranceProvider={insuranceProvider}
+              insuranceNumber={insuranceNumber}
               age={age}
               logo={qrcode.company?.logoUrl}
             />
@@ -135,9 +137,20 @@ const Profile = async ({ params }: ProfilePageProps) => {
           )}
         </div>
 
-        {response.emergencyContacts.length == 0 && (
+        {/* {response.emergencyContacts.length == 0 && (
           <p>No tienes contactos de emergencia registrados</p>
-        )}
+        )} */}
+
+        {response.emergencyContacts.length < 1 &&
+          !response.qrcode.isBlocked && (
+            <Button
+              title="Agregar contacto de emergencia"
+              variant="success"
+              size="sm"
+              type="button"
+              href={`/profile/emergency-contacts/create?profileId=${response.id}`}
+            />
+          )}
         <div className="w-full flex   flex-col justify-center items-center p-5 ">
           <div className="grid gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 ">
             {/* <div className="w-full flex flex-wrap  justify-center items-center py-5 gap-2"> */}

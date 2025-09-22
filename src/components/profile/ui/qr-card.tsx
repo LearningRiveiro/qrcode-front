@@ -11,6 +11,7 @@ interface QrCardProps {
   documentType: string;
   documentNumber: string;
   insuranceProvider: string;
+  insuranceNumber: string;
   url: string;
   age: number;
   logo: string;
@@ -22,6 +23,7 @@ export default function QrCard({
   documentType,
   documentNumber,
   insuranceProvider,
+  insuranceNumber,
   url,
   age,
   logo,
@@ -129,6 +131,7 @@ export default function QrCard({
             </p>
             <p className="text-sm font-bold my-2 text-gray-600">
               {capitalizeFirstLetterOfEachWord(insuranceProvider)}
+              <span className="ml-2">{insuranceNumber}</span>
             </p>
           </div>
 
