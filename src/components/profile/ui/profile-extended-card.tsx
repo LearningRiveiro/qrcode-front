@@ -30,7 +30,7 @@ const ProfileExtendedCard = ({
       <Link href={`/helpme/${code}`}>
         <PiKeyReturn size={40} color="white" />
       </Link>
-      <div className="grid grid-cols-1  py-5 bg-gray-800 p-6 pt-4 rounded-lg shadow-lg shadow-black max-w-sm mx-auto transform hover:scale-105 transition-transform duration-300 w-full gap-2">
+      <div className="grid grid-cols-1  my-10 p-5 bg-gray-800 rounded-lg shadow-lg shadow-black  mx-auto  w-full gap-2">
         <div className=" ">
           <h1 className="text-xl font-bold">
             {firstName} {lastName}
@@ -77,37 +77,43 @@ const ProfileExtendedCard = ({
         </div>
       </div>
 
+      <hr className="border-t border-slate-700 " />
+
       {/* ********************************************** */}
 
-      <div className="mt-10 grid grid-cols-1 py-5 bg-gray-800 p-8 pt-4 rounded-lg shadow-lg shadow-black max-w-lg mx-auto transform hover:scale-105 transition-transform duration-300 w-full gap-4">
+      <div className="my-10 grid grid-cols-1 py-5 bg-gray-800   p-5  rounded-lg shadow-lg shadow-black  mx-auto  w-full gap-4">
         <h1 className="text-2xl font-bold pt-3 text-center">
           Datos de Salud Básicos
         </h1>
-        <div className="flex flex-col text-gray-400">
-          <span className="font-semibold">Alergias:</span>
-          <span className="text-gray-200 font-bold">
+        <div className="flex flex-col text-gray-200">
+          <span className="font-bold mb-1 underline">Alergias:</span>
+          <span className="text-gray-400 font-semi-bold text-justify">
             {medicalHistory?.allergies || "No especificado"}
           </span>
         </div>
-        <div className="flex flex-col text-gray-400">
-          <span className="font-semibold">Grupo y Factor:</span>
-          <span className="text-gray-200 font-bold">
-            {medicalHistory?.bloodType || "No especificado"}
-          </span>
+        <div className="flex flex-col text-gray-200">
+          <p className="font-bold mb-1 underline">
+            Grupo y Factor:
+            <span className="ml-2 text-gray-400 font-semi-bold">
+              {medicalHistory?.bloodType || "No especificado"}
+            </span>
+          </p>
         </div>
-        <div className="flex flex-col text-gray-400">
-          <span className="font-semibold">Cirugías:</span>
-          <span className="text-gray-200 font-bold">
+        <div className="flex flex-col text-gray-200">
+          <span className="font-bold mb-1 underline">Cirugías:</span>
+          <span className="text-gray-400 font-semi-bold text-justify">
             {medicalHistory?.surgeries || "No especificado"}
           </span>
         </div>
-        <div className="flex flex-col text-gray-400">
-          <span className="font-semibold">Patologías:</span>
-          <span className="text-gray-200 font-bold">
+        <div className="flex flex-col text-gray-200">
+          <span className="font-bold mb-1 underline">Patologías:</span>
+          <span className="text-gray-400 font-semi- text-justify">
             {medicalHistory?.medicalConditions || "No especificado"}
           </span>
         </div>
       </div>
+
+      <hr className="border-t border-slate-700" />
       {/* ********************************************* */}
       {medications.length > 0 && (
         <div className="text-sm space-y-3 p-5 border-b border-slate-700">

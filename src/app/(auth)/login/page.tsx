@@ -6,7 +6,7 @@ import React from "react";
 
 const LoginPage = () => {
   const searchParams = useSearchParams();
-  const returnUrl = searchParams.get("url") || "/profile";
+  const returnUrl = searchParams.get("url") || "/";
 
   return <LoginForm returnUrl={returnUrl} />;
 };

@@ -117,7 +117,7 @@ export const EditProfileForm = ({
   };
 
   return (
-    <div className="w-full border border-slate-700 shadow-lg rounded p-5 sm:max-w-[400px]  md:max-w-[800px] mx-auto bg-slate-800 text-white">
+    <div className="w-full border border-slate-700 shadow-lg rounded p-5 sm:max-w-[400px]  lg:max-w-[800px] mx-auto bg-slate-800 text-white">
       <h1 className="text-2xl font-bold text-center mb-5">Actualizar Perfil</h1>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
@@ -278,7 +278,7 @@ export const EditProfileForm = ({
             )}
           </div>
 
-          <div className="col-span-2">
+          <div className="lg:col-span-2">
             <label className="mt-3 block text-sm font-medium">
               Imagen de perfil (opcional)
             </label>

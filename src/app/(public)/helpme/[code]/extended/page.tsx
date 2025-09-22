@@ -8,7 +8,7 @@ import React from "react";
 const ProfileExtended = () => {
   const { code } = useParams();
   return (
-    <div>
+    <div className="flex flex-col justify-center items-center  bg-gray-800 w-full h-full p-5">
       <TokenForm code={code!.toString()} />
     </div>
   );

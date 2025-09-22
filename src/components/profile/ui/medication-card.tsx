@@ -91,14 +91,18 @@ export default function MedicationCard({
         </div>
       </div>
 
-      <div className="flex items-center text-gray-400">
-        <span className="w-48 md:w-60 font-semibold">Dosis:</span>
-        <span className="text-gray-200 font-bold">{medication.dosage}</span>
+      <div className="flex items-center justify-between text-gray-400">
+        <span className=" font-semibold">Dosis:</span>
+        <span className="text-gray-200 font-bold text-sm">
+          {medication.dosage}
+        </span>
       </div>
 
-      <div className="flex items-center text-gray-400">
-        <span className="w-48 md:w-60 font-semibold">Frecuencia:</span>
-        <span className="text-gray-200 font-bold">{medication.frequency}</span>
+      <div className="flex items-center justify-between text-gray-400">
+        <span className="font-semibold">Frecuencia:</span>
+        <span className="text-gray-200 font-bold text-sm">
+          {medication.frequency}
+        </span>
       </div>
     </div>
   );

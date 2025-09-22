@@ -106,9 +106,9 @@ export const TokenForm = ({ code }: { code: string }) => {
   }
 
   return (
-    <div className="w-screen mx-auto bg-slate-800 text-white">
+    <div className="w-full mx-auto bg-slate-800 text-white">
       {!profile ? (
-        <div className="w-screen border border-slate-700 shadow-lg rounded p-5 sm:max-w-[400px] mx-auto bg-slate-800 text-white">
+        <div className="w-full border border-slate-700 shadow-lg rounded p-5 sm:max-w-[400px] mx-auto bg-slate-800 text-white">
           <form onSubmit={form.handleSubmit(onSubmit)} className="">
             <h1 className="text-2xl font-bold text-center mb-5">Token</h1>
             <div>
@@ -163,7 +163,7 @@ export const TokenForm = ({ code }: { code: string }) => {
       ) : null}
 
       {profile && (
-        <div className="mt-5">
+        <div className="w-full my-5">
           <ProfileExtendedCard key={profile.id} profile={profile} code={code} />
         </div>
       )}

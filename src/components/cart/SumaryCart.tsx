@@ -32,7 +32,7 @@ const SumaryCart = () => {
       </div>
       <Button
         href="/checkout/billing-address"
-        title="Checkout"
+        title="Continuar"
         variant="primary"
         size="full"
       />

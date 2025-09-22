@@ -82,13 +82,13 @@ export const CreateProfileForm = () => {
   };
 
   return (
-    <div className="w-full border border-slate-700 shadow-lg rounded p-5 sm:max-w-[400px]  md:max-w-[800px] mx-auto bg-slate-800 text-white">
+    <div className=" w-full lg:border border-slate-700 shadow-lg rounded p-5 sm:max-w-[400px] lg:max-w-[800px] mx-auto bg-slate-800 text-white">
       <h1 className="text-2xl font-bold text-center mb-5">Crear Perfil</h1>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
         encType="multipart/form-data"
       >
-        <div className="grid grid-cols-1  gap-5 md:grid-cols-2 ">
+        <div className="grid grid-cols-1  gap-5 lg:grid-cols-2 ">
           <div>
             <label className="mt-3 block text-sm font-medium">Nombre</label>
             <input
@@ -205,7 +205,6 @@ export const CreateProfileForm = () => {
               className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
             />
           </div>
-
           <div>
             <label className="mt-3 block text-sm font-medium">
               Número de Seguro (opcional)
@@ -217,7 +216,6 @@ export const CreateProfileForm = () => {
               className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
             />
           </div>
-
           <div>
             <label className="mt-3 block text-sm font-medium">
               Código (QR)
@@ -260,8 +258,7 @@ export const CreateProfileForm = () => {
               </p>
             )}
           </div>
-
-          <div className="col-span-2">
+          <div className="lg:col-span-2">
             <label className="mt-3 block text-sm font-medium">
               Imagen de perfil (opcional)
             </label>
@@ -294,48 +291,36 @@ export const CreateProfileForm = () => {
             )}
           </div>
         </div>
-
-        <div className="w-full">
-          {error && (
-            <p className=" mt-5 text-center p-2 rounded border border-red-600 text-red-600">
-              {error}
-            </p>
-          )}
-          {message && (
-            <p className="mt-5 text-center p-2 rounded border border-green-600 text-green-600">
-              {message}
-            </p>
-          )}
-        </div>
-
-        <div className="flex justify-around items-center gap-5 mt-5">
-          <Button
-            title="Cancelar"
-            variant="secondary"
-            size="md"
-            onClick={() => router.push(`/profile`)}
-          />
-          <Button
-            type="submit"
-            title={isPending ? "Creando perfil..." : "Crear Perfil"}
-            variant="primary"
-            size="md"
-            disabled={isPending}
-          />
-        </div>
       </form>
 
-      {/* Enlace a otra página si es necesario */}
-      {/* Por ejemplo, si deseas permitir que los usuarios regresen al inicio o a otra sección */}
-      {/* 
-      <div className="text-center text-sm mt-3 text-slate-
-       500">
-        <Link className="hover:text-slate-
-       200" href={"/some-other-page"}>
-           Regresar
-         </Link> 
-       </div> 
-       */}
+      <div className="w-full">
+        {error && (
+          <p className=" mt-5 text-center p-2 rounded border border-red-600 text-red-600">
+            {error}
+          </p>
+        )}
+        {message && (
+          <p className="mt-5 text-center p-2 rounded border border-green-600 text-green-600">
+            {message}
+          </p>
+        )}
+      </div>
+
+      <div className="flex justify-around items-center gap-5 mt-5">
+        <Button
+          title="Cancelar"
+          variant="secondary"
+          size="md"
+          onClick={() => router.push(`/profile`)}
+        />
+        <Button
+          type="submit"
+          title={isPending ? "Creando perfil..." : "Crear Perfil"}
+          variant="primary"
+          size="md"
+          disabled={isPending}
+        />
+      </div>
     </div>
   );
 };

@@ -54,8 +54,8 @@ const EscaneosCard = ({ escaneo }: { escaneo: Escaneo }) => {
     }
   };
   return (
-    <div key={escaneo.id} className="flex flex-col mb-2">
-      <div className="flex flex-col border border-slate-500 rounded-md p-2 items-center">
+    <div key={escaneo.id} className="flex flex-col mb-2 p-5">
+      <div className="flex flex-col md:border border-slate-500 rounded-md p-2 items-center">
         <div className="flex justify-between w-full mb- px-2">
           <span className="mr-5">
             {new Date(escaneo.createdAt).toLocaleString("es-ES")}

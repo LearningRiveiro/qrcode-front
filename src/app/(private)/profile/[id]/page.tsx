@@ -119,7 +119,7 @@ const Profile = async ({ params }: ProfilePageProps) => {
       <hr />
 
       {/* Contactos de Emergencia */}
-      <div className="container mx-auto py-2 flex flex-col justify-start items-center gap-5  border border-white rounded-md">
+      <div className="container mx-auto py-5 flex flex-col justify-start items-center gap-5  border border-white rounded-md">
         <div className="  w-full flex justify-between items-center ">
           <h1 className="flex-1 text-center text-xl font-bold">
             Contactos de Emergencia
@@ -167,9 +167,9 @@ const Profile = async ({ params }: ProfilePageProps) => {
 
       {/* Datos de Salud */}
 
-      <div className="container mx-auto py-2 border border-white rounded-md">
+      <div className="container mx-auto border border-white rounded-md ">
         <div className="flex justify-between items-center gap-5 py-5 px-5">
-          <h1 className="text-xl text-center font-bold">
+          <h1 className="flex-1 text-xl font-bold text-center">
             Datos de Salud Básicos
           </h1>
 
@@ -226,7 +226,7 @@ const Profile = async ({ params }: ProfilePageProps) => {
           {!response.medications || response.medications.length === 0 ? (
             <p className="text-center">No tienes medicamentos registrados</p>
           ) : (
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 py-5">
+            <div className="grid grid-cols-1 gap-5  lg:grid-cols-3 py-5 px-5">
               {response.medications.map((medication: Medication) => (
                 <MedicationCard key={medication.id} medication={medication} />
               ))}
@@ -257,7 +257,7 @@ const Profile = async ({ params }: ProfilePageProps) => {
           <p className="text-center">No tienes médicos registrados</p>
         )}
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 py-5">
+        <div className="grid grid-cols-1 gap-5  lg:grid-cols-2 xl:grid-cols-3 py-5 px-5">
           {response.referenceDoctors.length !== 0 &&
             response.referenceDoctors.map((doctor: ReferenceDoctor) => (
               <ReferenceDoctorCard key={doctor.id} doctor={doctor} />

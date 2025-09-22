@@ -47,24 +47,32 @@ export const extendedDataSchema = object({
   ),
 });
 
-export const registerSchema = object({
-  email: string({ required_error: "El email es requerido" }).email(
-    "Ingrese un email válido"
-  ),
-  password: string({ required_error: "La contraseña es requerida" })
-    .min(6, "La contraseña debe ser de al menos 6 caracteres")
-    .max(50, "La contraseña debe ser de menos de 50 caracteres"),
-  firstName: string({ required_error: "El nombre es requerido" })
-    .min(2, "El nombre debe ser de al menos 2 caracteres")
-    .max(50, "el nombre debe ser de menos de 50 caracteres"),
-  lastName: string({ required_error: "El apellido es requerido" })
-    .min(2, "El apellido debe ser de al menos 2 caracteres")
-    .max(50, "El apellido debe ser de menos de 50 caracteres"),
-  confirmPassword: string().optional(),
-}).refine((data) => data.password === data.confirmPassword, {
-  message: "Las contraseñas no coinciden",
-  path: ["confirmPassword"],
-});
+export const registerSchema = z
+  .object({
+    email: z.preprocess(
+      (val) => (typeof val === "string" ? val.trim().toLowerCase() : val),
+      z
+        .string({ required_error: "El email es requerido" })
+        .email("Ingrese un email válido")
+    ),
+    password: z
+      .string({ required_error: "La contraseña es requerida" })
+      .min(6, "La contraseña debe ser de al menos 6 caracteres")
+      .max(50, "La contraseña debe ser de menos de 50 caracteres"),
+    firstName: z
+      .string({ required_error: "El nombre es requerido" })
+      .min(2, "El nombre debe ser de al menos 2 caracteres")
+      .max(50, "el nombre debe ser de menos de 50 caracteres"),
+    lastName: z
+      .string({ required_error: "El apellido es requerido" })
+      .min(2, "El apellido debe ser de al menos 2 caracteres")
+      .max(50, "El apellido debe ser de menos de 50 caracteres"),
+    confirmPassword: string().optional(),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Las contraseñas no coinciden",
+    path: ["confirmPassword"],
+  });
 
 export const contactSchema = object({
   name: string().min(2, { message: "El Nombre es obligatorio" }),
@@ -352,15 +360,37 @@ export const createReferenceDoctorSchema = object({
   }),
 });
 
+// export const createMedicalHistorySchema = z.object({
+//   allergies: z
+//     .string()
+//     .max(1000, "Máximo 1000 caracteres")
+//     .optional()
+//     .or(z.literal("")),
+//   bloodType: z
+//     .string({
+//       required_error: "El grupo sanguineo es obligatorio",
+//     })
+//     .min(2, "El grupo sanguineo es obligatorio"),
+//   medicalConditions: z
+//     .string()
+//     .max(3000, "Máximo 3000 caracteres")
+//     .optional()
+//     .or(z.literal("")),
+//   surgeries: z
+//     .string()
+//     .max(2000, "Máximo 2000 caracteres")
+//     .optional()
+//     .or(z.literal("")),
+//   profileId: z.string().uuid("Debe ser un UUID válido"),
+// });
+
 export const createMedicalHistorySchema = z.object({
-  allergies: z.string().optional(),
+  allergies: z.string().max(1000, "Máximo 1000 caracteres").default(""), // si no se envía, queda ""
   bloodType: z
-    .string({
-      required_error: "El grupo sanguineo es obligatorio",
-    })
+    .string({ required_error: "El grupo sanguineo es obligatorio" })
     .min(2, "El grupo sanguineo es obligatorio"),
-  medicalConditions: z.string().optional(),
-  surgeries: z.string().optional(),
+  medicalConditions: z.string().max(3000, "Máximo 3000 caracteres").default(""),
+  surgeries: z.string().max(2000, "Máximo 2000 caracteres").default(""),
   profileId: z.string().uuid("Debe ser un UUID válido"),
 });
 
@@ -383,21 +413,20 @@ export const updateReferenceDoctorSchema = createReferenceDoctorSchema.extend({
   id: z.string().nonempty("El ID es obligatorio para actualizar"),
 });
 
-export const userSchema = object({
-  // id: z
-  //   .string()
-  //   .uuid({ message: "El ID es obligatorio para actualizar" })
-  //   .optional(),
-  email: string({ required_error: "El email es requerido" }).email(
-    "Ingrese un email válido"
+export const userSchema = z.object({
+  email: z.preprocess(
+    (val) => (typeof val === "string" ? val.trim().toLowerCase() : val),
+    z
+      .string({ required_error: "El email es requerido" })
+      .email("Ingrese un email válido")
   ),
-  // password: string({ required_error: "La contraseña es requerida" })
-  //   .min(6, "La contraseña debe ser de al menos 6 caracteres")
-  //   .max(50, "La contraseña debe ser de menos de 50 caracteres"),
-  firstName: string({ required_error: "El nombre es requerido" })
+
+  firstName: z
+    .string({ required_error: "El nombre es requerido" })
     .min(2, "El nombre debe ser de al menos 2 caracteres")
     .max(50, "el nombre debe ser de menos de 50 caracteres"),
-  lastName: string({ required_error: "El apellido es requerido" })
+  lastName: z
+    .string({ required_error: "El apellido es requerido" })
     .min(2, "El apellido debe ser de al menos 2 caracteres")
     .max(50, "El apellido debe ser de menos de 50 caracteres"),
 });
