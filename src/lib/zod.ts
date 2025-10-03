@@ -197,8 +197,13 @@ export const createProfileSchema = object({
 });
 
 export const companyContactSchema = z.object({
+  email: z.preprocess(
+    (val) => (typeof val === "string" ? val.trim().toLowerCase() : val),
+    z
+      .string({ required_error: "El email es requerido" })
+      .email("Ingrese un email válido")
+  ),
   name: z.string().min(1, "El nombre es requerido"),
-  email: z.string().email("Correo inválido"),
   phone: z.string().optional(),
 });
 
@@ -241,23 +246,30 @@ export const companyAddressSchema = z.object({
   countryId: z.string().min(1, "El ID del país no puede estar vacío"),
 });
 
-export const createCompanySchema = object({
-  name: string({ required_error: "El nombre es obligatorio" })
+export const createCompanySchema = z.object({
+  email: z.preprocess(
+    (val) => (typeof val === "string" ? val.trim().toLowerCase() : val),
+    z
+      .string({ required_error: "El email es requerido" })
+      .email("Ingrese un email válido")
+  ),
+
+  name: z
+    .string({ required_error: "El nombre es obligatorio" })
     .min(2, "El nombre debe tener al menos 2 caracteres")
     .max(50, "El nombre no puede tener más de 50 caracteres"),
 
   address: companyAddressSchema.optional(),
-  areaCode: string().optional(),
 
-  phone: string({ required_error: "El número de teléfono es obligatorio" }),
+  areaCode: z.string().optional(),
 
-  email: string({ message: "El email es requerido" }).email(
-    "Ingrese un email válido"
-  ),
+  phone: z.string({ required_error: "El número de teléfono es obligatorio" }),
 
   cuit: cuitSchema,
 
-  contacts: z.array(companyContactSchema).optional(),
+  contacts: z
+    .array(companyContactSchema)
+    .min(1, { message: "Debe tener al menos 1 contacto" }),
 
   file: z
     .any()
@@ -269,7 +281,8 @@ export const createCompanySchema = object({
 
 export const updateCompanySchema = createCompanySchema.partial().extend({
   id: z.string(),
-  logoUrl: string().optional(),
+  logoUrl: z.string().nullable().optional(),
+
   file: z
     .any()
     .optional()

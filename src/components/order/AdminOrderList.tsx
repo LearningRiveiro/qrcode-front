@@ -69,6 +69,8 @@ const AdminOrdersList = ({ orders, refreshOrders }: Props) => {
     setOpenPaymentId(openPaymentId === paymentId ? null : paymentId);
   };
 
+  console.table(orders);
+
   return (
     <div className="bg-gray-800 h-full p-2 md:p-6 ">
       {/* Grid Container */}

@@ -23,8 +23,8 @@ export const LoginForm = ({ returnUrl }: { returnUrl: string }) => {
   const form = useForm<LoginType>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: undefined,
-      password: undefined,
+      email: "",
+      password: "",
     },
   });
 
@@ -48,7 +48,7 @@ export const LoginForm = ({ returnUrl }: { returnUrl: string }) => {
           lastName: result.data.user.lastName,
         };
 
-        setUser(user); // ✅ Guardamos el usuario en Zustand (y sessionStorage si activaste persist)
+        setUser(user); // ✅ Guardamos el usuario en Zustand
 
         router.refresh();
         router.push(returnUrl);
@@ -60,14 +60,20 @@ export const LoginForm = ({ returnUrl }: { returnUrl: string }) => {
   return (
     <div className="w-full border border-slate-700 shadow-lg rounded p-5 sm:max-w-[400px] mx-auto bg-slate-800 text-white">
       <h1 className="text-2xl font-bold text-center mb-5">Login</h1>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="">
+
+      {/* 👇 noValidate desactiva validación nativa del navegador */}
+      <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
         <div>
           <label className="block text-sm font-medium">Email</label>
           <input
-            type="text"
+            type="email"
             placeholder="user@gmail.com"
+            spellCheck={false}
             {...form.register("email")}
-            className="mt-1 text-slate-600 selection:mb-3 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            className="my-2 block w-full p-2 rounded-md shadow-sm 
+                       border border-gray-500 
+                       bg-slate-900 text-slate-100 placeholder-slate-400
+                       focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
           />
           {form.formState.errors.email && (
             <p className="mt-2 text-sm text-red-600">
@@ -77,12 +83,15 @@ export const LoginForm = ({ returnUrl }: { returnUrl: string }) => {
         </div>
 
         <div>
-          <label className="block text-sm font-medium ">Contarseña</label>
+          <label className="block text-sm font-medium ">Contraseña</label>
           <input
             type="password"
             placeholder="********"
             {...form.register("password")}
-            className="mt-1 text-slate-600 mb-3 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            className="my-2 block w-full p-2 rounded-md shadow-sm 
+                       border border-gray-500 
+                       bg-slate-900 text-slate-100 placeholder-slate-400
+                       focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
           />
           {form.formState.errors.password && (
             <p className="mt-2 text-sm text-red-600">
@@ -108,7 +117,7 @@ export const LoginForm = ({ returnUrl }: { returnUrl: string }) => {
         />
       </form>
 
-      <div className=" w-full flex  flex-col justify-center items-center  gap-5 text-sm mt-3 text-slate-500  sm:flex-row ">
+      <div className="w-full flex flex-col justify-center items-center gap-5 text-sm mt-3 text-slate-500 sm:flex-row">
         <Link className="hover:text-slate-200" href={"/register"}>
           No estás registrado?
         </Link>

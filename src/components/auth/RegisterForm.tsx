@@ -24,11 +24,11 @@ export const RegisterForm = () => {
   const form = useForm<RegisterType>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
-      email: undefined,
-      password: undefined,
-      confirmPassword: undefined,
-      firstName: undefined,
-      lastName: undefined,
+      email: "",
+      password: "",
+      confirmPassword: "",
+      firstName: "",
+      lastName: "",
     },
   });
 
@@ -59,7 +59,7 @@ export const RegisterForm = () => {
   return (
     <div className="w-full border border-slate-700 shadow-lg rounded p-5 sm:max-w-[400px] mx-auto bg-slate-800 text-white">
       <h1 className="text-2xl font-bold text-center mb-5">Registrar</h1>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="">
+      <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="">
         <div>
           <label className="mt-3 block text-sm font-medium">Nombre</label>
           <input
@@ -92,7 +92,8 @@ export const RegisterForm = () => {
         <div>
           <label className="mt-3 block text-sm font-medium">Email</label>
           <input
-            type="text"
+            type="email"
+            spellCheck={false}
             placeholder="user@gmail.com"
             {...form.register("email")}
             className="mt-1 text-slate-600 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"

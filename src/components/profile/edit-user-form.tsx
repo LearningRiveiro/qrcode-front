@@ -63,7 +63,7 @@ export const EditUserForm = ({ user }: { user: UpdateUserType }) => {
       <h1 className="text-2xl font-bold text-center mb-5">
         Actualizar Usuario
       </h1>
-      <form onSubmit={form.handleSubmit(onSubmit)}>
+      <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
         <div className="grid grid-cols-1  gap-5 lg:grid-cols-2 ">
           <div className="col-span-2">
             <label className="mt-3 block text-sm font-medium">Nombre</label>
@@ -98,7 +98,8 @@ export const EditUserForm = ({ user }: { user: UpdateUserType }) => {
           <div className="col-span-2">
             <label className="mt-3 block text-sm font-medium">email</label>
             <input
-              type="text"
+              type="email"
+              spellCheck={false}
               {...form.register("email")}
               className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
             />

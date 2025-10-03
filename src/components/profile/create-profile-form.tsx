@@ -45,6 +45,7 @@ export const CreateProfileForm = () => {
   });
 
   const onSubmit = async (values: CreateProfileType) => {
+    console.log("dentro de onSubmit");
     setIsPending(true);
     setError(null);
 
@@ -65,6 +66,10 @@ export const CreateProfileForm = () => {
     formData.append("insuranceNumber", values.insuranceNumber || "");
     formData.append("code", values.code);
     formData.append("password", values.password);
+
+    console.log(
+      JSON.stringify(Object.fromEntries(formData.entries()), null, 2)
+    );
 
     const response = await createProfile(formData);
 
@@ -290,6 +295,21 @@ export const CreateProfileForm = () => {
               </p>
             )}
           </div>
+          <div className="flex justify-around items-center gap-5 mt-5">
+            <Button
+              title="Cancelar"
+              variant="secondary"
+              size="md"
+              onClick={() => router.push(`/profile`)}
+            />
+            <Button
+              type="submit"
+              title={isPending ? "Creando perfil..." : "Crear Perfil"}
+              variant="primary"
+              size="md"
+              disabled={isPending}
+            />
+          </div>
         </div>
       </form>
 
@@ -304,22 +324,6 @@ export const CreateProfileForm = () => {
             {message}
           </p>
         )}
-      </div>
-
-      <div className="flex justify-around items-center gap-5 mt-5">
-        <Button
-          title="Cancelar"
-          variant="secondary"
-          size="md"
-          onClick={() => router.push(`/profile`)}
-        />
-        <Button
-          type="submit"
-          title={isPending ? "Creando perfil..." : "Crear Perfil"}
-          variant="primary"
-          size="md"
-          disabled={isPending}
-        />
       </div>
     </div>
   );

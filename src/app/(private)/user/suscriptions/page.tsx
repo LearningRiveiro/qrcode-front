@@ -5,7 +5,6 @@ import React from "react";
 
 const UserSuscriptionsPage = async () => {
   const qrcodes = await fetchAllQrCodesByUser();
-  console.log(qrcodes);
 
   return (
     <div>
