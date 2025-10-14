@@ -3,6 +3,7 @@
 import {
   getSuscriptionExpiringIn,
   sendNotificationsActions,
+  verifyExpirationActions,
 } from "@/actions/suscription-actions";
 import Button from "@/components/button/Button";
 import { formatDate } from "@/lib/utils";
@@ -31,7 +32,7 @@ type Suscription = {
 };
 
 export default function SuscriptionsPage() {
-  const [filter, setFilter] = useState<"" | "1" | "15" | "30">("");
+  const [filter, setFilter] = useState<"0" | "1" | "15" | "30">("0");
   const [subs, setSubs] = useState<Suscription[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -60,14 +61,40 @@ export default function SuscriptionsPage() {
     return profileName || s.qrcode.code || "—";
   };
 
+  const verifyExpiration = async () => {
+    setLoading(true);
+    const result = await verifyExpirationActions();
+    if (result.error) {
+      setLoading(false);
+      setError(result.error);
+      setMessage(null);
+      setTimeout(() => {
+        setError(null);
+        window.location.reload();
+      }, 3000);
+    } else {
+      setLoading(false);
+      setMessage("Vencimientos verificados exitosamente");
+      setError(null);
+      setTimeout(() => {
+        setMessage(null);
+        window.location.reload();
+      }, 3000);
+    }
+  };
+
   const sendNotification = async () => {
     if (subs.length === 0) return;
     setLoading(true);
     const result = await sendNotificationsActions(Number(filter), subs);
     if (result.error) {
+      setLoading(false);
       setError(result.error);
       setMessage(null);
-      setLoading(false);
+      setTimeout(() => {
+        setError(null);
+        window.location.reload();
+      }, 2000);
     } else {
       setLoading(false);
       setMessage("Notificaciones enviadas exitosamente");
@@ -108,6 +135,12 @@ export default function SuscriptionsPage() {
 
         <div className="ml-auto">
           <Button
+            onClick={verifyExpiration}
+            variant="primary"
+            className="mr-10"
+            title="Verificar vencimientos"
+          />
+          <Button
             onClick={sendNotification}
             variant="primary"
             className="mr-10"
@@ -117,11 +150,11 @@ export default function SuscriptionsPage() {
           <select
             value={filter}
             onChange={(e: ChangeEvent<HTMLSelectElement>) =>
-              setFilter(e.target.value as "1" | "15" | "30")
+              setFilter(e.target.value as "0" | "1" | "15" | "30")
             }
             className=" p-2 border  bg-black text-white rounded-md"
           >
-            <option value="">días</option>
+            <option value="0">0 días</option>
             <option value="1">1 día</option>
             <option value="15">15 días</option>
             <option value="30">30 días</option>

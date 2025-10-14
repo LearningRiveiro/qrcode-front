@@ -70,12 +70,6 @@ export default function Navbar() {
           </li>
         )}
 
-        {/* {mounted && user && (
-          <li>
-            <LogoutButton />
-          </li>
-        )} */}
-
         <li>
           <Link
             href="/cart"
@@ -90,17 +84,6 @@ export default function Navbar() {
           </Link>
         </li>
 
-        {/* {mounted && user && (
-          <li>
-            <Link
-              href="/user/orders"
-              className="text-white hover:text-gray-300"
-            >
-              {user.firstName}
-            </Link>
-          </li>
-        )}
-      </ul> */}
         {mounted && user && (
           <li className="relative">
             <button
@@ -132,7 +115,7 @@ export default function Navbar() {
               <>
                 {/* Backdrop for closing dropdown */}
                 <div
-                  className="fixed inset-0 z-10"
+                  className="fixed inset-0 z-100"
                   onClick={closeDesktopDropdown}
                 />
 

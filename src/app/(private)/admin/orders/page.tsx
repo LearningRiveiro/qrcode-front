@@ -14,6 +14,7 @@
 // export default AdminOrdersPage;
 "use client";
 import { useCallback, useEffect, useState } from "react";
+import { useDebounce } from "use-debounce";
 import { getAdminOrders } from "@/actions/order-action";
 import AdminOrdersList from "@/components/order/AdminOrderList";
 import Button from "@/components/button/Button";
@@ -24,6 +25,7 @@ const AdminOrdersPage = () => {
   const [status, setStatus] = useState("");
   const [companyName, setCompanyName] = useState("");
   const [page, setPage] = useState(1);
+  const [debouncedCompanyName] = useDebounce(companyName, 500);
 
   const [orders, setOrders] = useState([]);
   const [totalPages, setTotalPages] = useState(1);
@@ -34,7 +36,7 @@ const AdminOrdersPage = () => {
     setIsLoading(true);
     const { data } = await getAdminOrders({
       status: status || undefined,
-      companyName: companyName || undefined,
+      companyName: debouncedCompanyName || undefined,
       page,
       limit: LIMIT,
     });
@@ -44,7 +46,7 @@ const AdminOrdersPage = () => {
       setTotalPages(data.totalPages || 1);
     }
     setIsLoading(false);
-  }, [status, companyName, page]);
+  }, [status, debouncedCompanyName, page]);
 
   useEffect(() => {
     fetchOrders();

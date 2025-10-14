@@ -81,12 +81,11 @@ const ProfilePage = async () => {
                   }
                 >
                   <div className=" flex  flex-col min-w-[300px] justify-between items-center gap-2 p-5 rounded-md relative">
-                    {profile.qrcode.company &&
-                      profile.qrcode.suscription.status === "EXPIRED" && (
-                        <div className=" absolute top-1 right-1 text-white bg-red-500    text-sm p-1 z-30  rounded-sm">
-                          Suscripción Expirada
-                        </div>
-                      )}
+                    {profile.qrcode.suscription.status === "EXPIRED" && (
+                      <div className=" absolute top-2 left-2 text-white bg-red-500    text-sm p-1 z-30  rounded-sm">
+                        Expirada
+                      </div>
+                    )}
                     {!profile.image && (
                       <FaUserPlus
                         fontSize={100}
@@ -127,18 +126,18 @@ const ProfilePage = async () => {
                     />
                   )}
 
-                {profile.qrcode.suscription.advice1 &&
+                {profile.qrcode.suscription.advice3 &&
                 profile.qrcode.suscription.status !== "EXPIRED" ? (
                   <p className="text-sm font-bold text-black bg-yellow-500 p-1 rounded-md">
-                    30 días para el vencimiento
+                    1 día para el vencimiento
                   </p>
                 ) : profile.qrcode.suscription.advice2 ? (
                   <p className="text-sm font-bold text-black bg-yellow-500 p-1 rounded-md">
                     15 días para el vencimiento
                   </p>
-                ) : profile.qrcode.suscription.advice3 ? (
+                ) : profile.qrcode.suscription.advice1 ? (
                   <p className="text-sm font-bold text-black bg-yellow-500 p-1 rounded-md">
-                    1 día para el vencimiento
+                    30 días para el vencimiento
                   </p>
                 ) : null}
 
@@ -148,7 +147,10 @@ const ProfilePage = async () => {
                       Suscripción Expirada
                     </p>
                   )} */}
-                {profile.qrcode.suscription.status === "EXPIRED" &&
+                {(profile.qrcode.suscription.status === "EXPIRED" ||
+                  profile.qrcode.suscription.advice1 ||
+                  profile.qrcode.suscription.advice2 ||
+                  profile.qrcode.suscription.advice3) &&
                   !profile.qrcode.suscription.plan.renewalByCompany && (
                     <Button
                       title="Renovar Suscripción"

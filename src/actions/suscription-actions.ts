@@ -182,3 +182,24 @@ export const sendNotificationsActions = async (
 
   return { ok: true, data };
 };
+
+export const verifyExpirationActions = async () => {
+  const token = await getCookie("accessToken");
+
+  const response = await fetch(`${BACK_URL}/suscriptions`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Cookie: `accessToken=${token}`,
+    },
+    credentials: "include",
+  });
+
+  const data = await response.json();
+
+  if (data.error) {
+    return { error: data.message };
+  }
+
+  return { ok: true, data };
+};

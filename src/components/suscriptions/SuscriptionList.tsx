@@ -88,8 +88,14 @@ const SuscriptionList = ({ qrcodes }: { qrcodes: QrCodes[] }) => {
 
                 <div className="p-4 border-r border-gray-600 flex items-center justify-center">
                   <span className="text-gray-200">
-                    {new Date(qrcode.suscription.startDate).toLocaleDateString(
+                    {/* {new Date(qrcode.suscription.startDate).toLocaleDateString(
                       "es-ES"
+                    )} */}
+                    {new Date(qrcode.suscription.startDate).toLocaleDateString(
+                      "es-AR",
+                      {
+                        timeZone: "UTC",
+                      }
                     )}
                   </span>
                 </div>
@@ -97,7 +103,10 @@ const SuscriptionList = ({ qrcodes }: { qrcodes: QrCodes[] }) => {
                 <div className="p-4 border-r border-gray-600 flex items-center justify-center">
                   <span className="text-gray-200">
                     {new Date(qrcode.suscription.endDate).toLocaleDateString(
-                      "es-ES"
+                      "es-AR",
+                      {
+                        timeZone: "UTC",
+                      }
                     )}
                   </span>
                 </div>
