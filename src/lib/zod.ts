@@ -34,9 +34,9 @@ export const loginSchema = object({
   email: string({ required_error: "El email es requerido" })
     .min(1, "El email es requerido")
     .email("Ingrese un email válido"),
-  password: string({ required_error: "La contraseña es requerida" }).min(
+  password: string({ required_error: "La contraseña es requerida" }).min(
     1,
-    "La contraseña es requerida"
+    "La contraseña es requerida"
   ),
 });
 
@@ -56,9 +56,9 @@ export const registerSchema = z
         .email("Ingrese un email válido")
     ),
     password: z
-      .string({ required_error: "La contraseña es requerida" })
-      .min(6, "La contraseña debe ser de al menos 6 caracteres")
-      .max(50, "La contraseña debe ser de menos de 50 caracteres"),
+      .string({ required_error: "La contraseña es requerida" })
+      .min(6, "La contraseña debe ser de al menos 6 caracteres")
+      .max(50, "La contraseña debe ser de menos de 50 caracteres"),
     firstName: z
       .string({ required_error: "El nombre es requerido" })
       .min(2, "El nombre debe ser de al menos 2 caracteres")
@@ -89,12 +89,12 @@ export const forgotenSchema = object({
 });
 
 export const resetPasswordSchema = object({
-  password: string({ required_error: "La contraseña es requerida" })
-    .min(6, "La contraseña debe ser de al menos 6 caracteres")
-    .max(32, "La contraseña debe ser de menos de 32 caracteres"),
-  confirmPassword: string({ required_error: "La contraseña es requerida" })
-    .min(6, "La contraseña debe ser de al menos 6 caracteres")
-    .max(32, "La contraseña debe ser de menos de 32 caracteres"),
+  password: string({ required_error: "La contraseña es requerida" })
+    .min(6, "La contraseña debe ser de al menos 6 caracteres")
+    .max(32, "La contraseña debe ser de menos de 32 caracteres"),
+  confirmPassword: string({ required_error: "La contraseña es requerida" })
+    .min(6, "La contraseña debe ser de al menos 6 caracteres")
+    .max(32, "La contraseña debe ser de menos de 32 caracteres"),
 });
 
 export const createPlanSchema = z.object({
@@ -184,9 +184,9 @@ export const createProfileSchema = object({
 
   code: string().nonempty("El código es obligatorio"),
 
-  password: string({ required_error: "La contraseña es requerida" })
-    .min(6, "La contraseña debe ser de al menos 6 caracteres")
-    .max(15, "La contraseña debe ser de menos de 15 caracteres"),
+  password: string({ required_error: "La contraseña es requerida" })
+    .min(6, "La contraseña debe ser de al menos 6 caracteres")
+    .max(15, "La contraseña debe ser de menos de 15 caracteres"),
 
   file: z
     .any()
@@ -375,25 +375,25 @@ export const createReferenceDoctorSchema = object({
 
 // export const createMedicalHistorySchema = z.object({
 //   allergies: z
-//     .string()
-//     .max(1000, "Máximo 1000 caracteres")
-//     .optional()
-//     .or(z.literal("")),
+//   .string()
+//   .max(1000, "Máximo 1000 caracteres")
+//   .optional()
+//   .or(z.literal("")),
 //   bloodType: z
-//     .string({
-//       required_error: "El grupo sanguineo es obligatorio",
-//     })
-//     .min(2, "El grupo sanguineo es obligatorio"),
+//   .string({
+//   required_error: "El grupo sanguineo es obligatorio",
+//   })
+//   .min(2, "El grupo sanguineo es obligatorio"),
 //   medicalConditions: z
-//     .string()
-//     .max(3000, "Máximo 3000 caracteres")
-//     .optional()
-//     .or(z.literal("")),
+//   .string()
+//   .max(3000, "Máximo 3000 caracteres")
+//   .optional()
+//   .or(z.literal("")),
 //   surgeries: z
-//     .string()
-//     .max(2000, "Máximo 2000 caracteres")
-//     .optional()
-//     .or(z.literal("")),
+//   .string()
+//   .max(2000, "Máximo 2000 caracteres")
+//   .optional()
+//   .or(z.literal("")),
 //   profileId: z.string().uuid("Debe ser un UUID válido"),
 // });
 
@@ -558,28 +558,28 @@ export interface Escaneo {
 }
 
 // export type Company = {
-//   id: string;
-//   name: string;
-//   areaCode: string;
-//   address: {
-//     id: string;
-//     streetName: string;
-//     streetNumber: string;
-//     floor: string;
-//     apartment: string;
-//     postalCode: string;
-//     cityName: string;
-//     createdAt: string;
-//     updatedAt: string;
-//     companyId: string;
-//     countryId: string;
-//   };
-//   phone: string;
-//   email: string;
-//   cuit: string;
-//   contacts?: CompanyContact[];
-//   logoUrl?: string;
-//   imagePublicId?: string;
+//   id: string;
+//   name: string;
+//   areaCode: string;
+//   address: {
+//     id: string;
+//     streetName: string;
+//     streetNumber: string;
+//     floor: string;
+//     apartment: string;
+//     postalCode: string;
+//     cityName: string;
+//     createdAt: string;
+//     updatedAt: string;
+//     companyId: string;
+//     countryId: string;
+//   };
+//   phone: string;
+//   email: string;
+//   cuit: string;
+//   contacts?: CompanyContact[];
+//   logoUrl?: string;
+//   imagePublicId?: string;
 // };
 
 export interface Company {
@@ -714,6 +714,11 @@ export const createProductSchema = z.object({
   type: z.nativeEnum(ProductType, {
     errorMap: () => ({ message: "Selecciona un tipo de producto válido" }),
   }),
+  
+  // >>> AGREGADO: Campo para vincular el producto al plan de suscripción
+  suscriptionPlanId: z.string().uuid().optional(),
+  // <<< FIN AGREGADO
+
   file: z.any().refine((file) => file instanceof File || file === undefined, {
     message: "Debe ser un archivo válido",
   }), // Para el archivo de imagen
@@ -746,6 +751,11 @@ export const updateProductSchema = z
     price: z.number().min(0.01, "El precio debe ser mayor a 0").optional(),
     stock: z.number().int().min(0, "El stock no puede ser negativo").optional(),
     type: z.nativeEnum(ProductType).optional(),
+
+    // >>> AGREGADO: Campo para actualizar el plan de suscripción
+    suscriptionPlanId: z.string().uuid().optional().nullable(),
+    // <<< FIN AGREGADO
+
     file: z
       .any()
       .refine(
@@ -806,12 +816,12 @@ export const createOrderSuscriptionSchema = z
   .object({
     groupId: z.string(),
     productId: z.string(),
-    companyId: z.string(),
+    companyId: z.string().optional(), // Ajustado a optional si no siempre es corporativa
     planId: z.string(), // se valida condicionalmente abajo
   })
   .refine(
     (data) => {
-      // Si hay companyId, debe haber planId
+      // Si hay companyId, debe haber planId (esta refinación es redundante si planId es requerido, pero se mantiene por contexto)
       if (data.companyId) {
         return !!data.planId;
       }

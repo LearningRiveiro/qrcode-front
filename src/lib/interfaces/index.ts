@@ -107,3 +107,16 @@ export interface AdminOrderFilters {
   page?: number;
   limit?: number;
 }
+
+// >>> AGREGADO: Interfaz SuscriptionPlan para el formulario de producto
+export interface SuscriptionPlan {
+  id: string;
+  price: number; // Aseguramos que sea number
+  expires: number;
+  type: string;
+  createdAt: Date;
+  updatedAt: Date;
+  companyId?: string | null;
+  renewalByCompany: boolean;
+}
+// <<< FIN AGREGADO

@@ -17,14 +17,39 @@ export const fetchAllPlans = async () => {
     credentials: "include",
   });
 
-  const plans = await response.json();
+  const data = await response.json();
 
-  if (plans.error) {
-    return { error: plans.message };
+  if (data.error) {
+    return { error: data.message };
   }
 
-  return plans;
+  // Devolvemos el array o el objeto de paginación completo,
+  // que es lo que la tabla de administración espera.
+  return data;
 };
+
+// >>> NUEVA FUNCIÓN: Para ser usada SÓLO por el formulario de creación de producto
+export const getPlansForProductForm = async () => {
+  const plansData = await fetchAllPlans();
+  
+  if (plansData.error) {
+    return { 
+      plans: [], 
+      ok: false, 
+      error: plansData.error 
+    };
+  }
+
+  // Extraemos el array de planes. Maneja tanto la respuesta directa ([...])
+  // como la paginada ({ data: [...] })
+  const plansArray = plansData.data || plansData;
+
+  return {
+    plans: Array.isArray(plansArray) ? plansArray : [],
+    ok: true,
+  };
+}
+// <<< FIN NUEVA FUNCIÓN
 
 export const fetchPlanById = async (id: string) => {
   const cookie = await getCookie("accessToken");
