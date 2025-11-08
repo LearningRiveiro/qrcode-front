@@ -35,10 +35,14 @@ export const CreateOrderForm = ({
       productId: "",
       companyId: "",
       planId: "",
+      // >>> MODIFICACIÓN: Agregar valor por defecto (true)
+      immediateActivation: true,
+      // <<< FIN MODIFICACIÓN
     },
   });
 
   const selectedCompanyId = form.watch("companyId");
+  const selectedPlanId = form.watch("planId"); // Watch para el campo planId
 
   const filteredPlans = useMemo(() => {
     if (!selectedCompanyId || selectedCompanyId === "") {
@@ -100,6 +104,9 @@ export const CreateOrderForm = ({
       },
       companyId: values.companyId,
       planId: values.planId,
+      // >>> MODIFICACIÓN: Agregar el nuevo campo al payload
+      immediateActivation: values.immediateActivation,
+      // <<< FIN MODIFICACIÓN
     };
     console.log(createOrderPayload);
 
@@ -211,6 +218,29 @@ export const CreateOrderForm = ({
             </p>
           )}
         </div>
+        
+        {/* >>> MODIFICACIÓN: Nuevo Checkbox */}
+        {selectedPlanId && (
+            <div className="mt-4">
+                <label className="flex items-center space-x-3 cursor-pointer">
+                    <input
+                        type="checkbox"
+                        {...form.register("immediateActivation")}
+                        className="h-4 w-4 text-indigo-600 bg-slate-700 border-gray-300 rounded focus:ring-indigo-500"
+                    />
+                    <span className="text-sm font-medium">
+                        Activar suscripción inmediatamente (desmarcar para activación con el primer perfil)
+                    </span>
+                </label>
+                {form.formState.errors.immediateActivation && (
+                    <p className="mt-2 text-sm text-red-600">
+                        {form.formState.errors.immediateActivation.message}
+                    </p>
+                )}
+            </div>
+        )}
+        {/* <<< FIN MODIFICACIÓN */}
+
 
         {error && (
           <p className="text-center p-2 mt-5 rounded border border-red-600 text-red-600">

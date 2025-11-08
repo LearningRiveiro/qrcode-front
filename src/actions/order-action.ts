@@ -8,6 +8,9 @@ export interface CreateOrderType {
   orderAddress: Address;
   shippingAddress?: Address;
   suscriptionId?: string;
+  // >>> MODIFICACIÓN
+  immediateActivation?: boolean;
+  // <<< FIN MODIFICACIÓN
 }
 
 export interface Item {

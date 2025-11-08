@@ -795,6 +795,9 @@ export const createOrderSchema = z
     productId: z.string().uuid(),
     companyId: z.string().uuid().optional(),
     planId: z.string().uuid().optional(), // se valida condicionalmente abajo
+    // >>> MODIFICACIÓN
+    immediateActivation: z.boolean().optional().default(true),
+    // <<< FIN MODIFICACIÓN
   })
   .refine(
     (data) => {
