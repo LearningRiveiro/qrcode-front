@@ -1,14 +1,17 @@
 "use client";
+
 import { CartProduct, useCartStore } from "@/store/cart-store";
-//import Button from "./button/Button";
 import { BsQrCode } from "react-icons/bs";
 import Image from "next/image";
 import Link from "next/link";
 import Swal from "sweetalert2";
 import Button from "../button/Button";
 
-const ProductCard = ({ product }: { product: CartProduct }) => {
-  //const addProductTocart = useCartStore((state) => state.addProductTocart);
+interface ProductCardProps {
+  product: CartProduct;
+}
+
+const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const addProductTocart = useCartStore((state) => state.addProductTocart);
   const cart = useCartStore((state) => state.cart);
 
@@ -29,10 +32,8 @@ const ProductCard = ({ product }: { product: CartProduct }) => {
   };
 
   return (
-    <div
-      key={product.id}
-      className="flex flex-col items-center justify-start min-w-[350px] lg:min-w-[350px] pt-3 border-2 border-gray-500 rounded-lg shadow-lg shadow-gray-500/50"
-    >
+    <div className="flex flex-col items-center justify-start min-w-[350px] lg:min-w-[350px] pt-3 border-2 border-gray-300 rounded-lg shadow-lg shadow-gray-300/50 bg-white">
+      {/* Imagen */}
       <div className="flex justify-center items-center min-h-[200px] w-full">
         <Link href={`/products/${product.slug}?origin=/`}>
           {!product.image && <BsQrCode size={150} />}
@@ -52,30 +53,47 @@ const ProductCard = ({ product }: { product: CartProduct }) => {
           )}
         </Link>
       </div>
+
+      {/* Nombre */}
       <h2 className="text-center text-md font-bold mt-2">{product.name}</h2>
-      <div className="text-center text-sm text-gray-400 font-bold mt-2">
+
+      {/* Concepto */}
+      {product.description && (
+        <p className="text-center text-sm text-gray-500 mt-1 px-2">
+          {product.description}
+        </p>
+      )}
+
+      {/* Precio */}
+      <div className="text-center text-sm font-bold mt-2">
         {product.isOnSale && product.discount ? (
-          <>
-            <span className="text-xl font-medium mr-5 text-bold">
-              ${product.price * (1 - product.discount / 100)}
+          <div className="flex items-center justify-center gap-2">
+            <span className="text-xl font-medium text-blue-600">
+              ${Math.round(product.price * (1 - product.discount / 100))}
             </span>
-            <span className="text-gray-500 line-through text-xl">
+            <span className="text-gray-400 line-through text-lg">
               ${product.price}
             </span>
-          </>
+          </div>
         ) : (
-          <span className="text-xl font-medium">${product.price}</span>
+          <span className="text-xl font-medium text-blue-600">
+            ${product.price}
+          </span>
         )}
       </div>
+
+      {/* Botón Agregar al carrito */}
       {!hasSuscription && (
-        <div className="flex items-center justify-center mt-2">
+        <div className="flex items-center justify-center mt-3 mb-2">
           <Button size="sm" title="Agregar al carrito" onClick={handleClick} />
         </div>
       )}
+
+      {/* Mensaje si ya hay suscripción en el carrito */}
       {hasSuscription && product.type === "SUSCRIPTION" && (
         <div className="flex items-center justify-center my-2">
-          <p className="text-red-500 text-sm">
-            La renovación ya esta en el carrito
+          <p className="text-red-500 text-sm text-center">
+            La renovación ya está en el carrito
           </p>
         </div>
       )}

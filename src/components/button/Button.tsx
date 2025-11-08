@@ -10,7 +10,8 @@ interface ButtonProps {
     | "warn"
     | "primary"
     | "secondary"
-    | "disabled";
+    | "disabled"
+    | "transparent"; // Añadido transparent para el selector de cantidad
   size?: "xs" | "sm" | "md" | "lg" | "full";
   type?: "button" | "submit"; // Button type (submit or button)
   onClick?: MouseEventHandler<HTMLButtonElement>;
@@ -23,13 +24,15 @@ interface ButtonProps {
   // Additional props can be added as needed
 }
 
+// Colores basados en las variables CSS y el tema de salud
 const variantClasses = {
-  success: "bg-green-600 hover:bg-green-700",
+  success: "bg-accent-green hover:bg-green-600",
   danger: "bg-red-600 hover:bg-red-700",
   warn: "bg-yellow-600 hover:bg-yellow-700",
-  primary: "bg-blue-600 hover:bg-blue-700",
-  secondary: "bg-gray-600 hover:bg-gray-700",
-  disabled: "cursor-not-allowed bg-gray-600 text-white",
+  primary: "bg-primary-blue hover:bg-sky-600",
+  secondary: "bg-secondary-blue hover:bg-cyan-600",
+  disabled: "cursor-not-allowed bg-gray-500 text-white opacity-60 hover:bg-gray-500",
+  transparent: "bg-transparent text-foreground hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-400 dark:border-gray-600"
 };
 
 const sizeClasses = {
@@ -54,25 +57,24 @@ const Button: React.FC<ButtonProps> = ({
   className = "",
   style,
 }) => {
-  const baseClasses = "text-white  rounded my-3";
+  const baseClasses = "text-white rounded my-3 transition-all duration-200 ease-in-out flex items-center justify-center gap-2";
   const variantClass = variantClasses[variant] || "";
   const sizeClass = sizeClasses[size] || "";
-  const disabledClass = disabled ? "opacity-50 cursor-not-allowed" : "";
+
+  const finalVariantClass = disabled ? variantClasses.disabled : variantClass;
+  
+  // Cambiar el color del texto solo si no es un botón de color sólido (usamos transparent)
+  const textColorClass = (variant === "transparent" || disabled) ? "text-foreground" : "text-white";
 
   const content = children || title;
 
+  // Ajustar el color del texto para el estado disabled para que sea legible
+  const finalTextColorClass = disabled ? "text-gray-200 dark:text-gray-300" : textColorClass;
+
   if (href) {
     return (
-      <Link href={href} target={target} rel={rel}>
-        <button
-          className={`${baseClasses} ${variantClass} ${sizeClass} ${disabledClass} ${className}`}
-          style={style}
-          title={title}
-          aria-disabled={disabled} // Accessibility improvement
-          onClick={!disabled ? onClick : undefined} // Prevent click if disabled
-        >
-          {content}
-        </button>
+      <Link href={href} target={target} rel={rel} className={`${sizeClass} ${finalVariantClass} ${baseClasses} ${className} ${finalTextColorClass}`} style={style} aria-disabled={disabled} onClick={disabled ? (e) => e.preventDefault() : onClick}>
+        {content}
       </Link>
     );
   }
@@ -80,7 +82,7 @@ const Button: React.FC<ButtonProps> = ({
   return (
     <button
       type={type}
-      className={`${baseClasses} ${variantClass} ${sizeClass} ${disabledClass} ${className}`}
+      className={`${baseClasses} ${finalVariantClass} ${sizeClass} ${className} ${finalTextColorClass}`}
       onClick={!disabled ? onClick : undefined} // Prevent click if disabled
       disabled={disabled}
       style={style}

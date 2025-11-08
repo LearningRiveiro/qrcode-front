@@ -57,23 +57,24 @@ export const LoginForm = ({ returnUrl }: { returnUrl: string }) => {
     });
   }
 
-  return (
-    <div className="w-full border border-slate-700 shadow-lg rounded p-5 sm:max-w-[400px] mx-auto bg-slate-800 text-white">
-      <h1 className="text-2xl font-bold text-center mb-5">Login</h1>
+  // Estilos de formulario modernizados: Usan card-bg y foreground
+  const inputClass = "my-2 block w-full p-3 rounded-lg shadow-sm border border-gray-300 dark:border-gray-700 bg-card-bg text-foreground placeholder-gray-500 focus:ring-primary-blue focus:border-primary-blue sm:text-sm";
+  const containerClass = "w-full border border-gray-300 dark:border-gray-700 shadow-2xl rounded-xl p-6 sm:max-w-md mx-auto bg-card-bg text-foreground";
 
-      {/* 👇 noValidate desactiva validación nativa del navegador */}
+
+  return (
+    <div className={containerClass}>
+      <h1 className="text-2xl font-bold text-center mb-5 text-primary-blue dark:text-sky-400">Iniciar Sesión</h1>
+
       <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
         <div>
-          <label className="block text-sm font-medium">Email</label>
+          <label className="block text-sm font-medium text-foreground">Email</label>
           <input
             type="email"
             placeholder="user@gmail.com"
             spellCheck={false}
             {...form.register("email")}
-            className="my-2 block w-full p-2 rounded-md shadow-sm 
-                       border border-gray-500 
-                       bg-slate-900 text-slate-100 placeholder-slate-400
-                       focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            className={inputClass}
           />
           {form.formState.errors.email && (
             <p className="mt-2 text-sm text-red-600">
@@ -83,15 +84,12 @@ export const LoginForm = ({ returnUrl }: { returnUrl: string }) => {
         </div>
 
         <div>
-          <label className="block text-sm font-medium ">Contraseña</label>
+          <label className="block text-sm font-medium text-foreground">Contraseña</label>
           <input
             type="password"
             placeholder="********"
             {...form.register("password")}
-            className="my-2 block w-full p-2 rounded-md shadow-sm 
-                       border border-gray-500 
-                       bg-slate-900 text-slate-100 placeholder-slate-400
-                       focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            className={inputClass}
           />
           {form.formState.errors.password && (
             <p className="mt-2 text-sm text-red-600">
@@ -114,14 +112,15 @@ export const LoginForm = ({ returnUrl }: { returnUrl: string }) => {
           variant="primary"
           size="full"
           disabled={isPending}
+          className="mt-5"
         />
       </form>
 
-      <div className="w-full flex flex-col justify-center items-center gap-5 text-sm mt-3 text-slate-500 sm:flex-row">
-        <Link className="hover:text-slate-200" href={"/register"}>
+      <div className="w-full flex flex-col justify-center items-center gap-3 text-sm mt-5 text-gray-500 dark:text-gray-400 sm:flex-row">
+        <Link className="hover:text-primary-blue transition-colors" href={"/register"}>
           No estás registrado?
         </Link>
-        <Link className="hover:text-slate-200" href={"/forgoten-password"}>
+        <Link className="hover:text-primary-blue transition-colors" href={"/forgoten-password"}>
           Olvidaste la contraseña?
         </Link>
       </div>

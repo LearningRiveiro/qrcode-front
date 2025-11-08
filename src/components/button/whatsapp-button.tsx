@@ -9,31 +9,16 @@ interface WhatsappButtonProps {
 const WhatsappButton: React.FC<WhatsappButtonProps> = ({ phone, message }) => {
   const encodedMessage = encodeURIComponent(message);
   return (
-    // <Button
-    //   href={`https://wa.me/${phone}?text=${encodedMessage}`}
-    //   variant="success"
-    //   size="lg"
-    //   style={{ width: "200px" }}
-    // >
-    //   <div className="flex items-center gap-2">
-    //     <FaWhatsapp size={32} /> <span className="ml-2">{`Whatsapp`}</span>
-    //   </div>
-    // </Button>
     <a
       href={`https://wa.me/${phone}?text=${encodedMessage}`}
       target="_blank"
       rel="noopener noreferrer"
-      className={`text-white font-bold rounded my-3 bg-green-600 hover:bg-green-700 py-3 px-6 text-lg`}
-      style={{
-        width: "200px",
-        display: "flex",
-        alignItems: "center",
-        gap: "8px",
-      }}
+      className={`text-white font-bold rounded my-3 bg-accent-green hover:bg-green-700 py-3 px-6 text-lg w-full flex items-center justify-center gap-2 transition-colors duration-200 shadow-md hover:shadow-lg`}
+      style={{ width: "100%" }}
       title="Enviar mensaje por WhatsApp"
     >
-      <FaWhatsapp size={32} />
-      <span className="ml-2">Whatsapp</span>
+      <FaWhatsapp size={28} />
+      <span>Whatsapp</span>
     </a>
   );
 };

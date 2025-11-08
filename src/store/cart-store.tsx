@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
+// ✅ Tipo actualizado con 'concept'
 export interface CartProduct {
   id: string;
   slug: string;
@@ -11,6 +12,7 @@ export interface CartProduct {
   isOnSale?: boolean;
   quantity: number;
   image?: string | null;
+  description?: string; // <- agregado
 }
 
 interface State {
@@ -34,7 +36,7 @@ export const useCartStore = create<State>()(
     (set, get) => ({
       cart: [],
 
-      // Methods
+      // Métodos
       getTotalItems: () => {
         const { cart } = get();
         return cart.reduce((total, item) => total + item.quantity, 0);
@@ -46,9 +48,8 @@ export const useCartStore = create<State>()(
         const subTotal = cart.reduce((subTotal, product) => {
           return product.quantity * product.price + subTotal;
         }, 0);
-        //const tax = subTotal * 0.21;
+
         const total = subTotal;
-        //const total = subTotal + tax;
         const itemsInCart = cart.reduce(
           (total, item) => total + item.quantity,
           0
@@ -56,7 +57,6 @@ export const useCartStore = create<State>()(
 
         return {
           subTotal,
-          //tax,
           total,
           itemsInCart,
         };
@@ -69,7 +69,6 @@ export const useCartStore = create<State>()(
           product.price = product.price * (1 - product.discount / 100);
         }
 
-        // 1. Revisar si el producto existe en el carrito con la talla seleccionada
         const productInCart = cart.some((item) => item.id === product.id);
 
         if (!productInCart) {
@@ -77,12 +76,10 @@ export const useCartStore = create<State>()(
           return;
         }
 
-        // 2. Se que el producto existe por talla... tengo que incrementar
         const updatedCartProducts = cart.map((item) => {
           if (item.id === product.id) {
             return { ...item, quantity: item.quantity + product.quantity };
           }
-
           return item;
         });
 
@@ -94,7 +91,7 @@ export const useCartStore = create<State>()(
 
         const updatedCartProducts = cart.map((item) => {
           if (item.id === product.id) {
-            return { ...item, quantity: quantity };
+            return { ...item, quantity };
           }
           return item;
         });

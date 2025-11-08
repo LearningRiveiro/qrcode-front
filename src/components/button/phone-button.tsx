@@ -11,17 +11,12 @@ const PhoneButton: React.FC<PhoneButtonProps> = ({ phone }) => {
       href={`tel:${phone}`}
       target="_blank"
       rel="noopener noreferrer"
-      className={`text-white font-bold rounded my-3 bg-gray-600 hover:bg-gray-700 py-3 px-6 text-lg`}
-      style={{
-        width: "200px",
-        display: "flex",
-        alignItems: "center",
-        gap: "8px",
-      }}
+      className={`text-white font-bold rounded my-3 bg-secondary-blue hover:bg-cyan-700 py-3 px-6 text-lg w-full flex items-center justify-center gap-2 transition-colors duration-200 shadow-md hover:shadow-lg`}
+      style={{ width: "100%" }}
       title="Llamar por teléfono"
     >
       <div className="flex items-center gap-2">
-        <FaPhoneAlt size={28} /> <span className="ml-2">{`Teléfono`}</span>
+        <FaPhoneAlt size={24} /> <span>Teléfono</span>
       </div>
     </a>
   );

@@ -4,8 +4,6 @@ import React, { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
-// Asegúrate de importar el esquema correcto
-// Importa la acción adecuada para crear el perfil
 import Button from "../button/Button";
 import { createProfile } from "@/actions/profile-action";
 import {
@@ -45,11 +43,9 @@ export const CreateProfileForm = () => {
   });
 
   const onSubmit = async (values: CreateProfileType) => {
-    console.log("dentro de onSubmit");
     setIsPending(true);
     setError(null);
 
-    // values.dateOfBirth = values.dateOfBirth + "T00:00:00.000Z";
     values.dateOfBirth = await convertToISO(values.dateOfBirth);
     const formData = new FormData();
     if (values.file) {
@@ -67,10 +63,6 @@ export const CreateProfileForm = () => {
     formData.append("code", values.code);
     formData.append("password", values.password);
 
-    console.log(
-      JSON.stringify(Object.fromEntries(formData.entries()), null, 2)
-    );
-
     const response = await createProfile(formData);
 
     if (response.error) {
@@ -79,28 +71,32 @@ export const CreateProfileForm = () => {
     } else {
       setMessage("Perfil creado exitosamente");
       setIsPending(false);
-      // Redirigir o realizar otra acción después de crear el perfil
       setTimeout(() => {
-        router.replace("/profile"); // Cambia la ruta según sea necesario
+        router.replace("/profile");
       }, 3000);
     }
   };
 
+  // Estilos uniformes para inputs y selects
+  const inputStyle = "mt-1 block w-full p-3 border border-gray-300 dark:border-gray-700 rounded-lg shadow-sm focus:ring-primary-blue focus:border-primary-blue sm:text-sm bg-card-bg text-foreground placeholder-gray-500";
+  const selectStyle = "mt-1 block w-full p-3 border border-gray-300 dark:border-gray-700 bg-card-bg text-foreground rounded-lg shadow-sm focus:ring-primary-blue focus:border-primary-blue sm:text-sm";
+
   return (
-    <div className=" w-full lg:border border-slate-700 shadow-lg rounded p-5 sm:max-w-[400px] lg:max-w-[800px] mx-auto bg-slate-800 text-white">
-      <h1 className="text-2xl font-bold text-center mb-5">Crear Perfil</h1>
+    // Contenedor principal usa card-bg
+    <div className="w-full lg:border border-gray-300 dark:border-gray-700 shadow-2xl rounded-xl p-6 sm:max-w-[400px] lg:max-w-[800px] mx-auto bg-card-bg text-foreground my-8">
+      <h1 className="text-2xl font-bold text-center mb-5 text-primary-blue dark:text-sky-400">Crear Perfil</h1>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
         encType="multipart/form-data"
       >
-        <div className="grid grid-cols-1  gap-5 lg:grid-cols-2 ">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 ">
           <div>
             <label className="mt-3 block text-sm font-medium">Nombre</label>
             <input
               type="text"
               placeholder="Juan"
               {...form.register("firstName")}
-              className="mt-1  block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm bg-slate-700 text-white"
+              className={inputStyle}
             />
             {form.formState.errors.firstName && (
               <p className="mt-2 text-sm text-red-600">
@@ -115,7 +111,7 @@ export const CreateProfileForm = () => {
               type="text"
               placeholder="Pérez"
               {...form.register("lastName")}
-              className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              className={inputStyle}
             />
             {form.formState.errors.lastName && (
               <p className="mt-2 text-sm text-red-600">
@@ -131,7 +127,8 @@ export const CreateProfileForm = () => {
             <input
               type="date"
               {...form.register("dateOfBirth")}
-              className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              // Asegurar que el input[type="date"] también use card-bg y foreground
+              className={inputStyle}
             />
             {form.formState.errors.dateOfBirth && (
               <p className="mt-2 text-sm text-red-600">
@@ -144,7 +141,7 @@ export const CreateProfileForm = () => {
             <label className="mt-3 block text-sm font-medium">Género</label>
             <select
               {...form.register("gender")}
-              className="mt-1 block w-full p-2 border border-gray-300 bg-slate-700 text-white rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              className={selectStyle}
             >
               <option value="">Seleccione un género</option>
               <option value={Gender.FEMENINO}>Femenino</option>
@@ -164,11 +161,9 @@ export const CreateProfileForm = () => {
             </label>
             <select
               {...form.register("documentType")}
-              className="mt-1 block w-full p-2 border border-gray-300 bg-slate-700 text-white rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              className={selectStyle}
             >
               <option value="">Seleccione un tipo de documento</option>
-              {/* Asegúrate de agregar las opciones correspondientes a DocumentType */}
-              {/* Ejemplo: */}
               <option value={DocumentType.DNI}>DNI</option>
               <option value={DocumentType.CI}>Cédula de identidad</option>
               <option value={DocumentType.PASSPORT}>Pasaporte</option>
@@ -190,7 +185,7 @@ export const CreateProfileForm = () => {
               type="text"
               placeholder="12345678"
               {...form.register("documentNumber")}
-              className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              className={inputStyle}
             />
             {form.formState.errors.documentNumber && (
               <p className="mt-2 text-sm text-red-600">
@@ -207,7 +202,7 @@ export const CreateProfileForm = () => {
               type="text"
               placeholder="Nombre del proveedor"
               {...form.register("insuranceProvider")}
-              className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              className={inputStyle}
             />
           </div>
           <div>
@@ -218,7 +213,7 @@ export const CreateProfileForm = () => {
               type="text"
               placeholder="Número de seguro"
               {...form.register("insuranceNumber")}
-              className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              className={inputStyle}
             />
           </div>
           <div>
@@ -229,7 +224,7 @@ export const CreateProfileForm = () => {
               type="text"
               placeholder="Código único"
               {...form.register("code")}
-              className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              className={inputStyle}
             />
             {form.formState.errors.code && (
               <p className="mt-2 text-sm text-red-600">
@@ -247,12 +242,13 @@ export const CreateProfileForm = () => {
                 type={show ? "text" : "password"}
                 placeholder="*******"
                 {...form.register("password")}
-                className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                className={inputStyle}
               />
               <button
                 type="button"
                 onClick={() => setShow(!show)}
-                className="absolute top-2 right-3  text-white hover:text-gray-500 focus:outline-none"
+                // Usar colores temáticos para el icono de contraseña
+                className="absolute top-1/2 -translate-y-1/2 right-3 text-gray-500 dark:text-gray-400 hover:text-primary-blue focus:outline-none"
               >
                 {show ? <EyeOff size={20} /> : <Eye size={20} />}
               </button>
@@ -278,7 +274,7 @@ export const CreateProfileForm = () => {
                   setPreviewUrl(previewUrl); // Muestra la preview
                 }
               }}
-              className="mt-1 bg-slate-700 text-white block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              className={inputStyle}
             />
             {previewUrl && (
               <Image
@@ -286,7 +282,7 @@ export const CreateProfileForm = () => {
                 height={100}
                 src={previewUrl}
                 alt="Vista previa de la imagen"
-                className="mt-3 w-32 h-32 object-cover rounded-full mx-auto"
+                className="mt-3 w-32 h-32 object-cover rounded-full mx-auto border-4 border-primary-blue dark:border-sky-400 shadow-md"
               />
             )}
             {form.formState.errors.file && (
@@ -295,12 +291,13 @@ export const CreateProfileForm = () => {
               </p>
             )}
           </div>
-          <div className="flex justify-around items-center gap-5 mt-5">
+          <div className="flex justify-around items-center gap-5 mt-5 lg:col-span-2">
             <Button
               title="Cancelar"
               variant="secondary"
               size="md"
-              onClick={() => router.push(`/profile`)}
+              onClick={() => router.push()}
+              className="w-full"
             />
             <Button
               type="submit"
@@ -308,6 +305,7 @@ export const CreateProfileForm = () => {
               variant="primary"
               size="md"
               disabled={isPending}
+              className="w-full"
             />
           </div>
         </div>
@@ -315,12 +313,12 @@ export const CreateProfileForm = () => {
 
       <div className="w-full">
         {error && (
-          <p className=" mt-5 text-center p-2 rounded border border-red-600 text-red-600">
+          <p className=" mt-5 text-center p-2 rounded border border-red-600 text-red-600 bg-red-100 dark:bg-red-900/50">
             {error}
           </p>
         )}
         {message && (
-          <p className="mt-5 text-center p-2 rounded border border-green-600 text-green-600">
+          <p className="mt-5 text-center p-2 rounded border border-accent-green text-accent-green bg-green-100 dark:bg-green-900/50">
             {message}
           </p>
         )}

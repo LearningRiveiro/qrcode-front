@@ -2,29 +2,47 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Definición del tema CLARO (por defecto) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary-blue: #0ea5e9; /* sky-500 (Acción principal) */
+  --secondary-blue: #06b6d4; /* cyan-500 (Acción secundaria) */
+  --accent-green: #4ade80; /* green-400 (Éxito, WhatsApp) - Más brillante */
+  
+  --base-light: #f3f4f6; /* Fondo principal claro (gray-100) - Un poco más de contraste que blanco puro */
+  --base-dark: #1f2937; /* Gray-800 (Fondo de Navbar y Headers) */
+  
+  --background: var(--base-light);
+  --foreground: #111827; /* Texto principal oscuro (gray-900) */
+  --card-bg: #ffffff; /* Fondo de tarjetas en modo claro */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Definición del tema OSCURO */
+.dark {
+  --primary-blue: #38bdf8; /* sky-400 */
+  --secondary-blue: #06b6d4; /* cyan-500 */
+  --accent-green: #4ade80; /* green-400 */
+  
+  --base-light: #1f2937; /* Gray-800 (Fondo de Navbar y Headers) */
+  --base-dark: #0f172a; /* slate-900 (Fondo principal oscuro) */
+
+  --background: var(--base-dark);
+  --foreground: #f3f4f6; /* Texto principal claro */
+  --card-bg: #1f2937; /* Fondo de tarjetas en modo oscuro (Gray-800) */
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s, color 0.3s; /* Transición suave */
 }
 
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
 input:-webkit-autofill:active {
-  -webkit-box-shadow: 0 0 0px 1000px #1e293b inset !important; /* bg-slate-700 */
-  -webkit-text-fill-color: white !important;
+  /* Usar card-bg que es blanco en light y gris oscuro en dark */
+  -webkit-box-shadow: 0 0 0px 1000px var(--card-bg) inset !important;
+  -webkit-text-fill-color: var(--foreground) !important;
   transition: background-color 5000s ease-in-out 0s;
 }

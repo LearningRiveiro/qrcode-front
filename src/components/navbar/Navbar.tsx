@@ -8,6 +8,7 @@ import { FaCartShopping } from "react-icons/fa6";
 import { useCartStore } from "@/store/cart-store";
 import { useUserStore } from "@/store/user/user-store";
 import { LogoutButton } from "../auth/LogoutButton";
+import { ThemeToggle } from "../theme/ThemeToggle";
 
 export default function Navbar() {
   const itemsInCart = useCartStore((state) => state.getTotalItems());
@@ -38,9 +39,9 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="h-16 px-4 md:px-10 py-2 bg-gray-900 flex items-center justify-between relative w-full">
+    <nav className="h-16 px-4 md:px-10 py-2 bg-base-dark text-white flex items-center justify-between relative w-full shadow-xl z-50">
       {/* logo */}
-      <Link href="/" className="text-white font-bold text-lg z-20">
+      <Link href="/" className="text-primary-blue font-bold text-xl z-20 hover:text-secondary-blue transition-colors">
         HelpMe
       </Link>
 
@@ -48,7 +49,7 @@ export default function Navbar() {
       <ul className="hidden md:flex items-center gap-6 lg:gap-10">
         {user?.role === "ADMIN" && (
           <li>
-            <Link href="/admin" className="text-white hover:text-gray-300">
+            <Link href="/admin" className="text-white hover:text-primary-blue transition-colors">
               Admin
             </Link>
           </li>
@@ -56,7 +57,7 @@ export default function Navbar() {
 
         {user && (
           <li>
-            <Link href="/profile" className="text-white hover:text-gray-300">
+            <Link href="/profile" className="text-white hover:text-primary-blue transition-colors">
               Perfiles
             </Link>
           </li>
@@ -64,20 +65,24 @@ export default function Navbar() {
 
         {!user && (
           <li>
-            <Link href="/login" className="text-white hover:text-gray-300">
+            <Link href="/login" className="text-white hover:text-primary-blue transition-colors">
               Login
             </Link>
           </li>
         )}
+        
+        <li className="hidden lg:block">
+          <ThemeToggle /> 
+        </li>
 
         <li>
           <Link
             href="/cart"
-            className="relative text-white hover:text-gray-300"
+            className="relative text-white hover:text-primary-blue transition-colors"
           >
             <FaCartShopping size={20} />
             {mounted && itemsInCart > 0 && (
-              <span className="absolute -top-2 -right-2 bg-red-500 text-xs font-bold rounded-full px-1.5">
+              <span className="absolute -top-2 -right-2 bg-accent-green text-xs font-bold rounded-full px-1.5 text-black">
                 {itemsInCart}
               </span>
             )}
@@ -90,7 +95,7 @@ export default function Navbar() {
               onClick={() =>
                 setDesktopUserDropdownOpen(!desktopUserDropdownOpen)
               }
-              className="flex items-center gap-1 text-white hover:text-gray-300 transition-colors"
+              className="flex items-center gap-1 text-white hover:text-primary-blue transition-colors"
             >
               <span>{user.firstName}</span>
               <svg
@@ -113,19 +118,19 @@ export default function Navbar() {
             {/* Desktop Dropdown Menu */}
             {desktopUserDropdownOpen && (
               <>
-                {/* Backdrop for closing dropdown */}
                 <div
                   className="fixed inset-0 z-100"
                   onClick={closeDesktopDropdown}
                 />
 
                 {/* Dropdown Content */}
-                <div className="absolute right-0 top-full mt-2 w-48 bg-gray-800 rounded-md shadow-lg border border-gray-700 z-20">
+                {/* Usa card-bg para el dropdown */}
+                <div className="absolute right-0 top-full mt-2 w-48 bg-card-bg rounded-md shadow-lg border border-gray-700 z-20">
                   <ul className="py-2">
                     <li>
                       <Link
                         href="/user/orders"
-                        className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition-colors"
+                        className="block px-4 py-2 text-foreground hover:text-primary-blue hover:bg-background transition-colors"
                         onClick={closeDesktopDropdown}
                       >
                         Orders
@@ -134,7 +139,7 @@ export default function Navbar() {
                     <li>
                       <Link
                         href="/user/suscriptions"
-                        className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition-colors"
+                        className="block px-4 py-2 text-foreground hover:text-primary-blue hover:bg-background transition-colors"
                         onClick={closeDesktopDropdown}
                       >
                         Suscripciones
@@ -143,7 +148,7 @@ export default function Navbar() {
                     <li>
                       <Link
                         href="/user/edit"
-                        className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-gray-700 transition-colors"
+                        className="block px-4 py-2 text-foreground hover:text-primary-blue hover:bg-background transition-colors"
                         onClick={closeDesktopDropdown}
                       >
                         Edit User
@@ -161,13 +166,16 @@ export default function Navbar() {
       </ul>
 
       {/* mobile hamburger */}
-      <button
-        onClick={() => setMobileOpen(!mobileOpen)}
-        className="md:hidden text-white z-20 p-2"
-        aria-label="Toggle mobile menu"
-      >
-        {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-      </button>
+      <div className="flex items-center md:hidden gap-3">
+        {mounted && <ThemeToggle />}
+        <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="text-white z-20 p-2"
+            aria-label="Toggle mobile menu"
+        >
+            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </div>
 
       {/* backdrop */}
       {mobileOpen && (
@@ -180,7 +188,7 @@ export default function Navbar() {
       {/* slide-in mobile menu */}
       <aside
         className={`
-          fixed top-16 right-0 h-[calc(100vh-4rem)] w-64 bg-gray-900 z-20 md:hidden
+          fixed top-16 right-0 h-[calc(100vh-4rem)] w-64 bg-base-dark z-20 md:hidden
           transition-transform duration-300 ease-in-out
           ${mobileOpen ? "translate-x-0" : "translate-x-full"}
         `}
@@ -189,36 +197,24 @@ export default function Navbar() {
           <li>
             <Link
               href="/cart"
-              className="flex items-center gap-3 text-white"
+              className="flex items-center gap-3 text-white hover:text-primary-blue"
               onClick={() => setMobileOpen(false)}
             >
               <FaCartShopping size={20} />
               Cart
               {mounted && itemsInCart > 0 && (
-                <span className="bg-red-500 text-xs font-bold rounded-full px-1.5">
+                <span className="bg-accent-green text-xs font-bold rounded-full px-1.5 text-black">
                   {itemsInCart}
                 </span>
               )}
             </Link>
           </li>
 
-          {/* {mounted && user && (
-            <li>
-              <Link
-                href="/user/orders"
-                className="text-white"
-                onClick={() => setMobileOpen(false)}
-              >
-                {user.firstName} (Orders)
-              </Link>
-            </li>
-          )} */}
-
           {mounted && user && (
             <li>
               <button
                 onClick={() => setUserSubmenuOpen(!userSubmenuOpen)}
-                className="flex items-center justify-between w-full text-white hover:text-gray-300 transition-colors"
+                className="flex items-center justify-between w-full text-white hover:text-primary-blue transition-colors"
               >
                 <span>{user.firstName}</span>
                 <svg
@@ -241,7 +237,7 @@ export default function Navbar() {
               {/* Submenu */}
               <div
                 className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                  userSubmenuOpen ? "max-h-32 opacity-100" : "max-h-0 opacity-0"
+                  userSubmenuOpen ? "max-h-56 opacity-100" : "max-h-0 opacity-0"
                 }`}
               >
                 <ul className="mt-2 ml-4 space-y-2">
@@ -252,6 +248,15 @@ export default function Navbar() {
                       onClick={() => setMobileOpen(false)}
                     >
                       Orders
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/user/suscriptions"
+                      className="block text-gray-300 hover:text-white transition-colors py-1"
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      Suscripciones
                     </Link>
                   </li>
                   <li>
@@ -272,7 +277,7 @@ export default function Navbar() {
             <li>
               <Link
                 href="/admin"
-                className="text-white"
+                className="text-white hover:text-primary-blue"
                 onClick={() => setMobileOpen(false)}
               >
                 Admin
@@ -284,7 +289,7 @@ export default function Navbar() {
             <li>
               <Link
                 href="/profile"
-                className="text-white"
+                className="text-white hover:text-primary-blue"
                 onClick={() => setMobileOpen(false)}
               >
                 Perfiles
@@ -296,7 +301,7 @@ export default function Navbar() {
             <li>
               <Link
                 href="/login"
-                className="text-white"
+                className="text-white hover:text-primary-blue"
                 onClick={() => setMobileOpen(false)}
               >
                 Login

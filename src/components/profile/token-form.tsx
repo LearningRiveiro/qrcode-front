@@ -1,8 +1,6 @@
 "use client";
 
-// import React, { useState, useTransition } from "react";
-import { Eye, EyeOff } from "lucide-react";
-
+// Se mantiene el contrato de interfaz
 export interface ExtendedProfile {
   age: number;
   id: string;
@@ -56,6 +54,10 @@ import { extendedDataSchema, ExtendedDataType } from "@/lib/zod";
 import { getExtendedProfileByCode } from "@/actions/profile-action";
 import { useState } from "react";
 import ProfileExtendedCard from "./ui/profile-extended-card";
+import { Eye, EyeOff } from "lucide-react";
+import Link from "next/link";
+import { PiKeyReturn } from "react-icons/pi";
+
 
 export const TokenForm = ({ code }: { code: string }) => {
   const [error, setError] = useState<string | null>(null);
@@ -85,10 +87,14 @@ export const TokenForm = ({ code }: { code: string }) => {
 
     form.reset();
   }
+  
+  // Usar card-bg y background universal
+  const statusMessageClass = "text-center text-3xl font-bold p-10 bg-card-bg text-foreground rounded-xl shadow-xl";
+
   if (profile?.qrcode?.suscription?.status === "EXPIRED") {
     return (
-      <div className="  flex flex-col justify-center items-center w-full h-full ">
-        <h3 className="text-center text-3xl font-bold">
+      <div className="flex flex-col justify-center items-center min-h-screen w-full p-5 bg-background text-foreground">
+        <h3 className={statusMessageClass}>
           Este perfil tiene la suscripción expirada
         </h3>
       </div>
@@ -97,8 +103,8 @@ export const TokenForm = ({ code }: { code: string }) => {
 
   if (profile?.qrcode?.isBlocked) {
     return (
-      <div className=" flex flex-col justify-center items-center w-full h-full ">
-        <h3 className="text-center text-3xl font-bold">
+      <div className="flex flex-col justify-center items-center min-h-screen w-full p-5 bg-background text-foreground">
+        <h3 className={statusMessageClass}>
           Este perfil está bloqueado por falta de pago
         </h3>
       </div>
@@ -106,63 +112,78 @@ export const TokenForm = ({ code }: { code: string }) => {
   }
 
   return (
-    <div className="w-full mx-auto bg-slate-800 text-white">
+    <div className="w-full mx-auto text-foreground bg-background min-h-screen">
       {!profile ? (
-        <div className="w-full border border-slate-700 shadow-lg rounded p-5 sm:max-w-[400px] mx-auto bg-slate-800 text-white">
-          <form onSubmit={form.handleSubmit(onSubmit)} className="">
-            <h1 className="text-2xl font-bold text-center mb-5">Token</h1>
-            <div>
-              <div className="relative">
-                <input
-                  type={show ? "text" : "password"}
-                  placeholder="********"
-                  {...form.register("password")}
-                  className="mt-1 text-slate-600 mb-3 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShow(!show)}
-                  className="absolute top-2 right-3  text-gray-800 hover:text-gray-500 focus:outline-none"
-                >
-                  {show ? <EyeOff size={20} /> : <Eye size={20} />}
-                </button>
-              </div>
-              {form.formState.errors.password && (
-                <p className="mt-2 text-sm text-red-600">
-                  {form.formState.errors.password.message}
-                </p>
-              )}
-            </div>
+        <div className="flex justify-center items-center min-h-screen w-full p-5">
+            {/* Contenedor principal usa card-bg */}
+            <div className="w-full border border-gray-300 dark:border-gray-700 shadow-2xl rounded-xl p-6 sm:max-w-md mx-auto bg-card-bg text-foreground">
+                <div className="mb-6 flex justify-between items-center">
+                    <h1 className="text-2xl font-bold text-center text-primary-blue dark:text-sky-400">
+                        Acceso a Datos Médicos
+                    </h1>
+                    <Link href={`/helpme/${code}`}>
+                        <PiKeyReturn size={30} className="text-secondary-blue hover:text-primary-blue transition-colors"/>
+                    </Link>
+                </div>
+              
+              <p className="text-sm mb-4 text-center text-gray-600 dark:text-gray-300">
+                  Ingresa el código PIN proporcionado por el contacto de emergencia para acceder a la información de salud.
+              </p>
 
-            <div>
-              {error && (
-                <p className="text-center p-2 rounded border border-red-600 text-red-600">
-                  {error}
-                </p>
-              )}
-            </div>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="">
+                <div>
+                  <div className="relative">
+                    <input
+                      type={show ? "text" : "password"}
+                      placeholder="PIN de Seguridad"
+                      {...form.register("password")}
+                      className="mt-1 text-foreground block w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm focus:ring-primary-blue focus:border-primary-blue sm:text-sm bg-background dark:bg-gray-700"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShow(!show)}
+                      className="absolute top-1/2 -translate-y-1/2 right-3 text-gray-500 dark:text-gray-400 hover:text-primary-blue transition-colors focus:outline-none"
+                    >
+                      {show ? <EyeOff size={20} /> : <Eye size={20} />}
+                    </button>
+                  </div>
+                  {form.formState.errors.password && (
+                    <p className="mt-2 text-sm text-red-600">
+                      {form.formState.errors.password.message}
+                    </p>
+                  )}
+                </div>
 
-            <div className="flex justify-between items-center gap-5 mt-5">
-              <Button
-                type="button"
-                title="Cancelar"
-                variant="secondary"
-                size="md"
-                href={`/helpme/${code}`}
-              />
-              <Button
-                type="submit"
-                title="Enviar"
-                variant="primary"
-                size="md"
-                disabled={isPending}
-              />
+                <div>
+                  {error && (
+                    <p className="text-center p-2 mt-5 rounded border border-red-600 text-red-600">
+                      {error}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex justify-between items-center gap-5 mt-5">
+                  <Button
+                    type="button"
+                    title="Volver"
+                    variant="secondary"
+                    size="md"
+                    href={`/helpme/${code}`}
+                    className="w-1/2"
+                  />
+                  <Button
+                    type="submit"
+                    title="Ver Datos"
+                    variant="primary"
+                    size="md"
+                    disabled={isPending}
+                    className="w-1/2"
+                  />
+                </div>
+              </form>
             </div>
-          </form>
         </div>
-      ) : null}
-
-      {profile && (
+      ) : (
         <div className="w-full my-5">
           <ProfileExtendedCard key={profile.id} profile={profile} code={code} />
         </div>

@@ -8,8 +8,6 @@ const FeaturedList = async () => {
   let error: string | null = null;
 
   try {
-    //products = await getFeaturedProducts();
-    // products = await getAllProducts();
     products = await getFeaturedProducts();
   } catch (err) {
     error = (err as Error).message || "Failed to load products";
@@ -17,28 +15,23 @@ const FeaturedList = async () => {
 
   if (error) {
     return (
-      <div className=" text-red-600 text-lg text-center mt-10">
-        Error en busqueda de productos
+      <div className="text-red-600 text-lg text-center mt-10">
+        Error en búsqueda de productos
       </div>
     );
   }
 
   if (!products || products.length === 0) {
     return (
-      <div className="">
-        <h3 className="text-2xl ">No hay productos disponibles</h3>
+      <div className="text-center mt-10">
+        <h3 className="text-2xl">No hay productos disponibles</h3>
       </div>
     );
   }
 
   return (
-    <div className="">
-      {/* <div className="flex flex-col lg:flex-row lg:flex-wrap gap-5">
-        {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </div> */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div className="flex justify-center mt-10">
+      <div className="flex flex-wrap justify-center gap-6 max-w-[1200px] w-full px-4">
         {products.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
