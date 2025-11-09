@@ -25,12 +25,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className="light"> 
+    <html lang="es" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground transition-colors duration-300`}
       >
-        {/* El fondo universal se define aquí y usa las variables CSS */}
-        <div className="grid grid-rows-[auto_1fr_auto] min-h-full bg-gray-800 w-full p-4 bg-background text-foreground">
+        <div className="grid grid-rows-[auto_1fr_auto] min-h-screen w-full">
           <ConditionalNavbar />
           <main className="w-full min-h-[calc(100vh-130px)]">{children}</main>
           <Footer />

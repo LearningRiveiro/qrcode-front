@@ -42,7 +42,7 @@ const Profile = async ({ params }: ProfilePageProps) => {
 
   if (response.error) {
     return (
-      <div className="p-5 flex flex-col justify-center items-center gap-5 w-full h-full bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+      <div className="p-5 flex flex-col justify-center items-center gap-5 w-full h-full bg-background text-foreground">
         <h1 className="text-3xl font-bold">{response.error}</h1>
         <h3 className="text-lg font-medium">{response.message}</h3>
         <Button
@@ -50,7 +50,6 @@ const Profile = async ({ params }: ProfilePageProps) => {
           variant="primary"
           size="full"
           href={`/login?url=${url}`}
-          className="text-gray-900 dark:text-gray-100"
         />
       </div>
     );
@@ -58,8 +57,8 @@ const Profile = async ({ params }: ProfilePageProps) => {
 
   if (response.qrcode.isBlocked) {
     return (
-      <div className="p-5 flex flex-col justify-center items-center gap-5 w-full h-full bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
-        <h1 className="text-3xl font-bold text-center text-red-600 dark:text-red-400">
+      <div className="p-5 flex flex-col justify-center items-center gap-5 w-full h-full bg-background text-foreground">
+        <h1 className="text-3xl font-bold text-center text-destructive">
           Este perfil está bloqueado por falta de pago
         </h1>
       </div>
@@ -78,7 +77,7 @@ const Profile = async ({ params }: ProfilePageProps) => {
   } = response;
 
   return (
-    <div className="min-h-screen w-full flex flex-col justify-start items-center gap-5 p-5 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+    <div className="min-h-screen w-full flex flex-col justify-start items-center gap-5 p-5 bg-background text-foreground transition-colors duration-300">
       
       {/* Perfil y QR */}
       <div className="flex flex-col justify-start items-center gap-5 py-5 px-5 w-full">
@@ -90,7 +89,7 @@ const Profile = async ({ params }: ProfilePageProps) => {
               alt="profile-image"
               width={205}
               height={205}
-              className="mt-3 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm"
+              className="mt-3 border border-border rounded-lg shadow-sm"
             />
             <QrCodeDownloadButton url={response.qrcode.url} />
           </div>
@@ -110,12 +109,12 @@ const Profile = async ({ params }: ProfilePageProps) => {
         </div>
       </div>
 
-      <hr className="w-full border-gray-300 dark:border-gray-700" />
+      <hr className="w-full border-border" />
 
       {/* Contactos de emergencia */}
-      <div className="container mx-auto py-5 flex flex-col justify-start items-center gap-5 border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-md">
+      <div className="container mx-auto py-5 flex flex-col justify-start items-center gap-5 border border-border bg-card text-card-foreground rounded-md shadow-sm transition-colors duration-300">
         <div className="w-full flex justify-between items-center px-5">
-          <h1 className="flex-1 text-center text-xl font-bold text-gray-900 dark:text-gray-100">
+          <h1 className="flex-1 text-center text-xl font-bold">
             Contactos de Emergencia
           </h1>
           {response.emergencyContacts.length < 3 && (
@@ -124,7 +123,6 @@ const Profile = async ({ params }: ProfilePageProps) => {
               variant="secondary"
               size="xs"
               href={`/profile/emergency-contacts/create?profileId=${id}`}
-              className="text-gray-900 dark:text-gray-100"
             >
               <PlusIcon size={20} />
             </Button>
@@ -148,12 +146,12 @@ const Profile = async ({ params }: ProfilePageProps) => {
         </div>
       </div>
 
-      <hr className="w-full border-gray-300 dark:border-gray-700" />
+      <hr className="w-full border-border" />
 
       {/* Datos de salud */}
-      <div className="container mx-auto border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-md">
+      <div className="container mx-auto border border-border bg-card text-card-foreground rounded-md shadow-sm">
         <div className="flex justify-between items-center gap-5 py-5 px-5">
-          <h1 className="flex-1 text-xl font-bold text-center text-gray-900 dark:text-gray-100">
+          <h1 className="flex-1 text-xl font-bold text-center">
             Datos de Salud Básicos
           </h1>
           {!response.medicalHistory ? (
@@ -162,7 +160,6 @@ const Profile = async ({ params }: ProfilePageProps) => {
               variant="secondary"
               size="xs"
               href={`/profile/medical-history/create?profileId=${id}`}
-              className="text-gray-900 dark:text-gray-100"
             >
               <PlusIcon size={20} />
             </Button>
@@ -172,7 +169,6 @@ const Profile = async ({ params }: ProfilePageProps) => {
               variant="secondary"
               size="xs"
               href={`/profile/medical-history/${response.medicalHistory?.id}`}
-              className="text-gray-900 dark:text-gray-100"
             >
               <Edit size={20} />
             </Button>
@@ -180,7 +176,7 @@ const Profile = async ({ params }: ProfilePageProps) => {
         </div>
         <div className="p-5">
           {!response.medicalHistory ? (
-            <p className="text-center text-gray-900 dark:text-gray-100">
+            <p className="text-center opacity-80">
               No tienes datos de salud básicos registrados
             </p>
           ) : (
@@ -189,12 +185,12 @@ const Profile = async ({ params }: ProfilePageProps) => {
         </div>
       </div>
 
-      <hr className="w-full border-gray-300 dark:border-gray-700" />
+      <hr className="w-full border-border" />
 
       {/* Medicamentos */}
-      <div className="container mx-auto border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-md">
+      <div className="container mx-auto border border-border bg-card text-card-foreground rounded-md shadow-sm">
         <div className="flex justify-between items-center gap-5 py-5 px-5">
-          <h1 className="flex-1 text-xl font-bold text-center text-gray-900 dark:text-gray-100">
+          <h1 className="flex-1 text-xl font-bold text-center">
             Medicamentos
           </h1>
           <Button
@@ -202,14 +198,13 @@ const Profile = async ({ params }: ProfilePageProps) => {
             variant="secondary"
             size="xs"
             href={`/profile/medications/create?profileId=${id}`}
-            className="text-gray-900 dark:text-gray-100"
           >
             <PlusIcon size={20} />
           </Button>
         </div>
         <div className="py-5">
           {!response.medications || response.medications.length === 0 ? (
-            <p className="text-center text-gray-900 dark:text-gray-100">
+            <p className="text-center opacity-80">
               No tienes medicamentos registrados
             </p>
           ) : (
@@ -222,12 +217,12 @@ const Profile = async ({ params }: ProfilePageProps) => {
         </div>
       </div>
 
-      <hr className="w-full border-gray-300 dark:border-gray-700" />
+      <hr className="w-full border-border" />
 
       {/* Médicos */}
-      <div className="container mx-auto border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-md">
+      <div className="container mx-auto border border-border bg-card text-card-foreground rounded-md shadow-sm">
         <div className="flex justify-between items-center gap-5 py-5 px-5">
-          <h1 className="flex-1 text-xl font-bold text-center text-gray-900 dark:text-gray-100">
+          <h1 className="flex-1 text-xl font-bold text-center">
             Médicos de referencia
           </h1>
           <Button
@@ -235,15 +230,12 @@ const Profile = async ({ params }: ProfilePageProps) => {
             size="xs"
             href={`/profile/reference-doctors/create?profileId=${id}`}
             title="Agregar médico de referencia"
-            className="text-gray-900 dark:text-gray-100"
           >
             <PlusIcon size={20} />
           </Button>
         </div>
         {response.referenceDoctors.length === 0 && (
-          <p className="text-center text-gray-900 dark:text-gray-100">
-            No tienes médicos registrados
-          </p>
+          <p className="text-center opacity-80">No tienes médicos registrados</p>
         )}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-3 py-5 px-5">
           {response.referenceDoctors.map((doctor: ReferenceDoctor) => (
@@ -252,19 +244,17 @@ const Profile = async ({ params }: ProfilePageProps) => {
         </div>
       </div>
 
-      <hr className="w-full border-gray-300 dark:border-gray-700" />
+      <hr className="w-full border-border" />
 
       {/* Escaneos */}
-      <div className="container mx-auto border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-md">
+      <div className="container mx-auto border border-border bg-card text-card-foreground rounded-md shadow-sm">
         <div className="flex justify-center items-center gap-5 py-5 px-5">
-          <h1 className="text-center text-xl font-bold text-gray-900 dark:text-gray-100">
+          <h1 className="text-center text-xl font-bold">
             Historial de Escaneos
           </h1>
         </div>
         {response.escaneos.length === 0 && (
-          <p className="text-center text-gray-900 dark:text-gray-100">
-            No tienes escaneos registrados
-          </p>
+          <p className="text-center opacity-80">No tienes escaneos registrados</p>
         )}
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 py-5 px-5">
           {response.escaneos.map((escaneo: Escaneo) => (
@@ -272,7 +262,6 @@ const Profile = async ({ params }: ProfilePageProps) => {
           ))}
         </div>
       </div>
-
     </div>
   );
 };
