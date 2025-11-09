@@ -15,19 +15,16 @@ interface Props {
   countries: Country[];
 }
 
-// Tipo derivado del esquema
-
 export const BillingAddressForm = ({ countries }: Props) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState<boolean | null>(null);
   const [submitMessage, setSubmitMessage] = useState<string | null>(null);
 
   const address = useAddressStore((state) => state.address);
-
   const setAddress = useAddressStore((state) => state.setAddress);
   const cart = useCartStore((state) => state.cart);
+  const router = useRouter();
 
-  // Configuración de react-hook-form con resolver de Zod
   const {
     register,
     handleSubmit,
@@ -55,22 +52,18 @@ export const BillingAddressForm = ({ countries }: Props) => {
 
   const selectedCountryId = watch("countryId");
 
-  const router = useRouter();
-
   useEffect(() => {
     const selectedCountry = countries.find(
       (country) => country.id === selectedCountryId
     );
-
     if (selectedCountry) {
       setValue("areaCode", selectedCountry.phoneCode);
-      setValue("countryName", selectedCountry.name); // actualiza el campo con el phoneCode
+      setValue("countryName", selectedCountry.name);
     } else {
-      setValue("areaCode", ""); // limpia si no hay país seleccionado
+      setValue("areaCode", "");
     }
   }, [selectedCountryId, countries, setValue]);
 
-  // Función para manejar el envío del formulario
   const onSubmit = async (data: AddressFormValues) => {
     const hasPhysicalProducts = cart.some(
       (product) => product.type === "PHYSICAL"
@@ -87,13 +80,12 @@ export const BillingAddressForm = ({ countries }: Props) => {
         ? capitalizeFirstLetterOfEachWord(data.apartment)
         : "",
     });
+
     setIsSubmitting(true);
     setSubmitSuccess(null);
-    // setSubmitMessage(null);
 
     try {
       setSubmitSuccess(true);
-      // setSubmitMessage("Tu dirección ha sido guardada correctamente.");
       reset();
     } catch (error) {
       console.error("Error al enviar el formulario:", error);
@@ -110,192 +102,96 @@ export const BillingAddressForm = ({ countries }: Props) => {
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto bg-gray-900 rounded-lg shadow-xl overflow-hidden border border-gray-800 my-5">
-      <div className="px-6 py-4 bg-blue-500 border-b border-gray-700">
-        <h2 className="text-xl  text-center font-semibold text-gray-100 ">
+    <div className="w-full max-w-2xl mx-auto rounded-2xl shadow-2xl overflow-hidden my-10 
+      bg-gradient-to-b from-gray-900 to-gray-800 
+      dark:from-gray-950 dark:to-gray-900 border border-blue-700/50">
+      
+      {/* Header */}
+      <div className="px-6 py-4 bg-blue-600 dark:bg-blue-700 border-b border-blue-800">
+        <h2 className="text-xl text-center font-semibold text-white">
           Información del Comprador
         </h2>
-        {/* <p className="text-sm text-gray-400">Ingresa los datos del comprador</p> */}
       </div>
 
-      {submitSuccess !== null && submitMessage !== null && (
+      {/* Mensaje de éxito/error */}
+      {submitSuccess !== null && submitMessage && (
         <div
           className={`px-6 py-3 ${
             submitSuccess
-              ? "bg-green-900 text-green-300"
-              : "bg-red-900 text-red-300"
+              ? "bg-green-700 text-green-100"
+              : "bg-red-700 text-red-100"
           }`}
         >
           {submitMessage}
         </div>
       )}
 
-      <form onSubmit={handleSubmit(onSubmit)} className="px-6 py-4">
+      {/* Formulario */}
+      <form onSubmit={handleSubmit(onSubmit)} className="px-6 py-6">
         <div className="space-y-6">
+          {/* Nombre y Apellido */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label
-                htmlFor="firstName"
-                className="block text-sm font-medium text-gray-300 mb-1"
-              >
-                Nombre <span className="text-red-500">*</span>
-              </label>
-              <input
-                id="firstName"
-                type="text"
-                {...register("firstName")}
-                placeholder="Ingresa tu nombre"
-                className={`w-full px-3 py-2 bg-gray-800 border rounded-md focus:outline-none focus:ring-2 text-gray-100 placeholder-gray-500 `}
-              />
-              {errors.firstName && (
-                <p className="mt-1 text-xs text-red-400">
-                  {errors.firstName.message}
-                </p>
-              )}
-            </div>
-
-            <div>
-              <label
-                htmlFor="lastName"
-                className="block text-sm font-medium text-gray-300 mb-1"
-              >
-                Apellido <span className="text-red-500">*</span>
-              </label>
-              <input
-                id="lastName"
-                type="text"
-                {...register("lastName")}
-                placeholder="Ingresa tu apellido"
-                className={`w-full px-3 py-2 bg-gray-800 border rounded-md focus:outline-none focus:ring-2 text-gray-100 placeholder-gray-500 `}
-              />
-              {errors.lastName && (
-                <p className="mt-1 text-xs text-red-400">
-                  {errors.lastName.message}
-                </p>
-              )}
-            </div>
-          </div>
-
-          <div>
-            <label
-              htmlFor="streetName"
-              className="block text-sm font-medium text-gray-300 mb-1"
-            >
-              Calle <span className="text-red-500">*</span>
-            </label>
-            <input
-              id="streetName"
-              type="text"
-              {...register("streetName")}
-              placeholder="Nombre de la calle"
-              className={`w-full px-3 py-2 bg-gray-800 border rounded-md focus:outline-none focus:ring-2 text-gray-100 placeholder-gray-500`}
+            <InputField
+              id="firstName"
+              label="Nombre"
+              required
+              register={register("firstName")}
+              error={errors.firstName?.message}
             />
-            {errors.streetName && (
-              <p className="mt-1 text-xs text-red-400">
-                {errors.streetName.message}
-              </p>
-            )}
+            <InputField
+              id="lastName"
+              label="Apellido"
+              required
+              register={register("lastName")}
+              error={errors.lastName?.message}
+            />
           </div>
 
+          {/* Calle */}
+          <InputField
+            id="streetName"
+            label="Calle"
+            required
+            register={register("streetName")}
+            error={errors.streetName?.message}
+          />
+
+          {/* Número / Piso / Depto */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <label
-                htmlFor="streetNumber"
-                className="block text-sm font-medium text-gray-300 mb-1"
-              >
-                Número <span className="text-red-500">*</span>
-              </label>
-              <input
-                id="streetNumber"
-                type="text"
-                {...register("streetNumber")}
-                placeholder="Número"
-                className={`w-full px-3 py-2 bg-gray-800 border rounded-md focus:outline-none focus:ring-2 text-gray-100 placeholder-gray-500 `}
-              />
-              {errors.streetNumber && (
-                <p className="mt-1 text-xs text-red-400">
-                  {errors.streetNumber.message}
-                </p>
-              )}
-            </div>
-
-            <div>
-              <label
-                htmlFor="floor"
-                className="block text-sm font-medium text-gray-300 mb-1"
-              >
-                Piso
-              </label>
-              <input
-                id="floor"
-                type="text"
-                {...register("floor")}
-                placeholder="Piso (opcional)"
-                className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-800 focus:border-purple-600 text-gray-100 placeholder-gray-500"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="apartment"
-                className="block text-sm font-medium text-gray-300 mb-1"
-              >
-                Departamento
-              </label>
-              <input
-                id="apartment"
-                type="text"
-                {...register("apartment")}
-                placeholder="Depto. (opcional)"
-                className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-800 focus:border-purple-600 text-gray-100 placeholder-gray-500"
-              />
-            </div>
+            <InputField
+              id="streetNumber"
+              label="Número"
+              required
+              register={register("streetNumber")}
+              error={errors.streetNumber?.message}
+            />
+            <InputField id="floor" label="Piso" register={register("floor")} />
+            <InputField
+              id="apartment"
+              label="Departamento"
+              register={register("apartment")}
+            />
           </div>
 
+          {/* Código postal / Ciudad */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label
-                htmlFor="postalCode"
-                className="block text-sm font-medium text-gray-300 mb-1"
-              >
-                Código Postal <span className="text-red-500">*</span>
-              </label>
-              <input
-                id="postalCode"
-                type="text"
-                {...register("postalCode")}
-                placeholder="Código postal"
-                className={`w-full px-3 py-2 bg-gray-800 border rounded-md focus:outline-none focus:ring-2 text-gray-100 placeholder-gray-500`}
-              />
-              {errors.postalCode && (
-                <p className="mt-1 text-xs text-red-400">
-                  {errors.postalCode.message}
-                </p>
-              )}
-            </div>
-
-            <div>
-              <label
-                htmlFor="cityName"
-                className="block text-sm font-medium text-gray-300 mb-1"
-              >
-                Ciudad <span className="text-red-500">*</span>
-              </label>
-              <input
-                id="cityName"
-                type="text"
-                {...register("cityName")}
-                placeholder="Ciudad"
-                className={`w-full px-3 py-2 bg-gray-800 border rounded-md focus:outline-none focus:ring-2 text-gray-100 placeholder-gray-500`}
-              />
-              {errors.cityName && (
-                <p className="mt-1 text-xs text-red-400">
-                  {errors.cityName.message}
-                </p>
-              )}
-            </div>
+            <InputField
+              id="postalCode"
+              label="Código Postal"
+              required
+              register={register("postalCode")}
+              error={errors.postalCode?.message}
+            />
+            <InputField
+              id="cityName"
+              label="Ciudad"
+              required
+              register={register("cityName")}
+              error={errors.cityName?.message}
+            />
           </div>
 
+          {/* País */}
           <div>
             <label
               htmlFor="countryId"
@@ -306,7 +202,8 @@ export const BillingAddressForm = ({ countries }: Props) => {
             <select
               id="countryId"
               {...register("countryId")}
-              className={`w-full px-3 py-2 bg-gray-800 border rounded-md focus:outline-none focus:ring-2 text-gray-100`}
+              className="w-full px-3 py-2 bg-gray-800 border border-blue-700 rounded-md 
+                focus:outline-none focus:ring-2 focus:ring-blue-600 text-gray-100"
             >
               <option value="">Selecciona un país</option>
               {countries.map((country) => (
@@ -322,48 +219,26 @@ export const BillingAddressForm = ({ countries }: Props) => {
             )}
           </div>
 
+          {/* Teléfono */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label
-                htmlFor="areaCode"
-                className="block text-sm font-medium text-gray-300 mb-1"
-              >
-                Código de Área
-              </label>
-              <input
-                id="areaCode"
-                type="text"
-                {...register("areaCode")}
-                placeholder="Código de área (opcional)"
-                className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-800 focus:border-purple-600 text-gray-100 placeholder-gray-500"
-                disabled={true}
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="phone"
-                className="block text-sm font-medium text-gray-300 mb-1"
-              >
-                Teléfono <span className="text-red-500">*</span>
-              </label>
-              <input
-                id="phone"
-                type="text"
-                {...register("phone")}
-                placeholder="Número de teléfono"
-                className={`w-full px-3 py-2 bg-gray-800 border rounded-md focus:outline-none focus:ring-2 text-gray-100 placeholder-gray-500`}
-              />
-              {errors.phone && (
-                <p className="mt-1 text-xs text-red-400">
-                  {errors.phone.message}
-                </p>
-              )}
-            </div>
+            <InputField
+              id="areaCode"
+              label="Código de Área"
+              register={register("areaCode")}
+              disabled
+            />
+            <InputField
+              id="phone"
+              label="Teléfono"
+              required
+              register={register("phone")}
+              error={errors.phone?.message}
+            />
           </div>
         </div>
 
-        <div className="mt-8 pt-5 border-t border-gray-700 flex justify-end space-x-3">
+        {/* Botones */}
+        <div className="mt-8 pt-5 border-t border-blue-800 flex justify-end space-x-3">
           <Button
             title="Cancelar"
             type="button"
@@ -371,9 +246,8 @@ export const BillingAddressForm = ({ countries }: Props) => {
             variant="secondary"
             onClick={() => router.back()}
           />
-
           <Button
-            title={isSubmitting ? "Continuando..." : "continuar"}
+            title={isSubmitting ? "Continuando..." : "Continuar"}
             type="submit"
             disabled={isSubmitting}
             variant="primary"
@@ -383,3 +257,40 @@ export const BillingAddressForm = ({ countries }: Props) => {
     </div>
   );
 };
+
+/** Subcomponente para inputs reutilizables */
+const InputField = ({
+  id,
+  label,
+  required,
+  register,
+  error,
+  disabled = false,
+}: {
+  id: string;
+  label: string;
+  required?: boolean;
+  register: any;
+  error?: string;
+  disabled?: boolean;
+}) => (
+  <div>
+    <label
+      htmlFor={id}
+      className="block text-sm font-medium text-gray-300 mb-1"
+    >
+      {label} {required && <span className="text-red-500">*</span>}
+    </label>
+    <input
+      id={id}
+      type="text"
+      disabled={disabled}
+      {...register}
+      placeholder={label}
+      className={`w-full px-3 py-2 bg-gray-800 border border-blue-700 rounded-md 
+        focus:outline-none focus:ring-2 focus:ring-blue-600 text-gray-100 
+        placeholder-gray-500 disabled:opacity-70 disabled:cursor-not-allowed`}
+    />
+    {error && <p className="mt-1 text-xs text-red-400">{error}</p>}
+  </div>
+);

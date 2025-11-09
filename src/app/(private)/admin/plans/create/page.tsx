@@ -9,14 +9,14 @@ const result = await fetchAllCompanies();
 const companies = result.companies;
 
 const CreatePlanPage = async () => {
-  if (!result.ok) {
-    return <div>Error al obtener empresas</div>;
-  }
-  return (
-    <div>
-      <CreatePlanForm companies={companies} />
-    </div>
-  );
+ if (!result.ok) {
+ return <div>Error al obtener empresas</div>;
+ }
+ return (
+ <div>
+ <CreatePlanForm companies={companies} />
+ </div>
+ );
 };
 
 export default CreatePlanPage;

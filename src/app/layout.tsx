@@ -30,9 +30,9 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         {/* El fondo universal se define aquí y usa las variables CSS */}
-        <div className="grid grid-rows-[auto_1fr_auto] min-h-screen bg-background text-foreground">
+        <div className="grid grid-rows-[auto_1fr_auto] min-h-full bg-gray-800 w-full p-4 bg-background text-foreground">
           <ConditionalNavbar />
-          {children}
+          <main className="w-full min-h-[calc(100vh-130px)]">{children}</main>
           <Footer />
         </div>
       </body>

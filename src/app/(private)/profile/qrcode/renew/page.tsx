@@ -8,57 +8,57 @@ import { CartProduct } from "@/store/cart-store";
 import { useSuscriptionStore } from "@/store/suscription-store";
 
 const RenewSuscription = () => {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const [product, setProduct] = useState<CartProduct | null>(null);
+ const router = useRouter();
+ const searchParams = useSearchParams();
+ const [product, setProduct] = useState<CartProduct | null>(null);
 
-  const suscriptionId = searchParams.get("suscription");
+ const suscriptionId = searchParams.get("suscription");
 
-  const setSuscriptionId = useSuscriptionStore(
-    (state) => state.setSuscriptionId
-  );
+ const setSuscriptionId = useSuscriptionStore(
+ (state) => state.setSuscriptionId
+ );
 
-  // const reset = useSuscriptionStore((state) => state.reset);
+ // const reset = useSuscriptionStore((state) => state.reset);
 
-  useEffect(() => {
-    if (!suscriptionId) {
-      router.push("/");
-      return;
-    }
-    setSuscriptionId(suscriptionId);
+ useEffect(() => {
+ if (!suscriptionId) {
+ router.push("/");
+ return;
+ }
+ setSuscriptionId(suscriptionId);
 
-    const fetchProduct = async () => {
-      try {
-        const result = await getProductByType("SUSCRIPTION");
-        setProduct(result);
-      } catch (error) {
-        console.error("Error fetching product", error);
-        router.push("/");
-      }
-    };
+ const fetchProduct = async () => {
+ try {
+ const result = await getProductByType("SUSCRIPTION");
+ setProduct(result);
+ } catch (error) {
+ console.error("Error fetching product", error);
+ router.push("/");
+ }
+ };
 
-    fetchProduct();
+ fetchProduct();
 
-    // return () => {
-    //   reset();
-    // };
-  }, [suscriptionId, router, setSuscriptionId]);
+ // return () => {
+ // reset();
+ // };
+ }, [suscriptionId, router, setSuscriptionId]);
 
-  if (!suscriptionId) {
-    return null; // o un mensaje de carga
-  }
+ if (!suscriptionId) {
+ return null; // o un mensaje de carga
+ }
 
-  return (
-    <div className="flex flex-col w-full h-full justify-start items-center p-4 bg-gray-800 ">
-      <h1 className="text-3xl font-bold my-5">Renovar Suscripción</h1>
+ return (
+ <div className="flex flex-col w-full h-full justify-start items-center p-4 ">
+ <h1 className="text-3xl font-bold my-5">Renovar Suscripción</h1>
 
-      {product ? (
-        <ProductCard product={product} />
-      ) : (
-        <p className="text-white mt-4">Cargando producto...</p>
-      )}
-    </div>
-  );
+ {product ? (
+ <ProductCard product={product} />
+ ) : (
+ <p className="text-white mt-4">Cargando producto...</p>
+ )}
+ </div>
+ );
 };
 
 export default RenewSuscription;

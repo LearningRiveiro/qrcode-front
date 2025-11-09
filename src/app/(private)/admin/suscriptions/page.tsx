@@ -52,7 +52,6 @@ export default function SuscriptionsPage() {
     getSuscriptions();
   }, [filter]);
 
-  // Etiqueta de compañía/usuario
   const label = (s: Suscription) => {
     if (s.qrcode.company) return s.qrcode.company.name;
     const profileName = `${s.qrcode.profile?.firstName ?? ""} ${
@@ -104,55 +103,37 @@ export default function SuscriptionsPage() {
         window.location.reload();
       }, 2000);
     }
-    // const data = subs.map((s) => {
-    //   return {
-    //     companyName: s.plan.company?.name,
-    //     companyEmail: s.plan.company?.email,
-    //     email: s.qrcode.profile?.user?.email,
-    //     firstName: s.qrcode.profile?.firstName,
-    //     lastName: s.qrcode.profile?.lastName,
-    //     qrcode: s.qrcode.code,
-    //     qrGroup: s.qrcode.group,
-    //     xdays: filter,
-    //     plan: s.plan.type,
-    //     renewalByCompany: s.plan.renewalByCompany,
-    //     startDate: s.startDate,
-    //     endDate: s.endDate,
-    //     advice1: s.advice1,
-    //     advice2: s.advice2,
-    //     advice3: s.advice3,
-    //   };
-    // });
-    // console.log(data);
   };
 
   return (
-    <div className="p-6 mx-auto max-w-7xl">
+    <div className="p-6 mx-auto max-w-7xl w-full min-h-[calc(100vh-130px)]">
+      {/* Header y acciones */}
       <div className="flex flex-col md:flex-row md:items-end gap-4 mb-8">
         <div>
-          <h1 className="text-2xl font-bold">Suscripciones a vencer</h1>
+          <h1 className="text-2xl font-bold text-slate-100">
+            Suscripciones a vencer
+          </h1>
         </div>
 
-        <div className="ml-auto">
+        <div className="flex flex-wrap justify-center md:justify-end items-center gap-4 w-full">
           <Button
             onClick={verifyExpiration}
             variant="primary"
-            className="mr-10"
+            className="min-w-[220px] h-[42px]"
             title="Verificar vencimientos"
           />
           <Button
             onClick={sendNotification}
             variant="primary"
-            className="mr-10"
+            className="min-w-[260px] h-[42px]"
             title="Enviar mails de notificación"
           />
-
           <select
             value={filter}
             onChange={(e: ChangeEvent<HTMLSelectElement>) =>
               setFilter(e.target.value as "0" | "1" | "15" | "30")
             }
-            className=" p-2 border  bg-black text-white rounded-md"
+            className="p-2 border border-slate-600 bg-slate-800 text-white rounded-md focus:outline-none h-[42px]"
           >
             <option value="0">0 días</option>
             <option value="1">1 día</option>
@@ -169,7 +150,7 @@ export default function SuscriptionsPage() {
         </div>
       )}
 
-      {/* Estado sin resultados */}
+      {/* Sin resultados */}
       {!loading && subs.length === 0 && (
         <div className="flex flex-col items-center justify-center min-h-[300px] text-center gap-6">
           <p className="text-2xl text-slate-400">
@@ -178,6 +159,7 @@ export default function SuscriptionsPage() {
         </div>
       )}
 
+      {/* Mensajes */}
       {error && (
         <p className="my-5 text-center p-2 rounded border border-red-600 text-red-600">
           {error}
@@ -190,10 +172,10 @@ export default function SuscriptionsPage() {
         </p>
       )}
 
-      {/* Estado con resultados */}
+      {/* Tabla de resultados */}
       {!loading && subs.length > 0 && (
-        <div className="flex flex-col  justify-start w-full h-full sm:min-width-[400px]">
-          <table className="w-full bg-slate-800 shadow-md rounded-lg md:min-w-[400px]  mx-auto">
+        <div className="flex flex-col justify-start w-full h-full sm:min-width-[400px]">
+          <table className="w-full bg-slate-800 shadow-md rounded-lg md:min-w-[400px] mx-auto">
             <thead className="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
               <tr>
                 <th className="px-4 py-3 text-left text-sm font-bold text-gray-100 uppercase tracking-wider">
@@ -237,10 +219,7 @@ export default function SuscriptionsPage() {
                         : "Renueva el usuario"}
                     </div>
                   </td>
-                  <td className="p-2">
-                    {formatDate(s.endDate)}
-                    {/* {new Date(s.endDate.replace(" ", "T")).toLocaleDateString()} */}
-                  </td>
+                  <td className="p-2">{formatDate(s.endDate)}</td>
                   <td className="p-2">
                     <span
                       className={

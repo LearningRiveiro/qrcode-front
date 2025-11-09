@@ -33,88 +33,94 @@ interface Props {
 
 const OrdersList = ({ orders }: Props) => {
   const getStatusBadge = (status: string) => {
-    return status === "COMPLETED"
-      ? "bg-green-500 text-white"
-      : "bg-yellow-500 text-black";
+    switch (status) {
+      case "COMPLETED":
+        return "bg-green-500/90 dark:bg-green-600/80 text-white";
+      case "PENDING":
+        return "bg-yellow-400/90 dark:bg-yellow-500/70 text-black dark:text-gray-900";
+      default:
+        return "bg-muted text-foreground";
+    }
   };
 
   return (
-    <div className="bg-gray-800 h-full p-4 md:p-6 ">
+    <div className="bg-background text-foreground w-full h-full p-4 md:p-6">
       {/* Header */}
-      <div className="mb-8 ">
-        <h1 className="text-white text-2xl md:text-3xl font-bold text-center mb-6">
+      <div className="mb-8">
+        <h1 className="text-2xl md:text-3xl font-bold text-center mb-6">
           Órdenes
         </h1>
       </div>
 
       {/* Grid Container */}
-      <div className="bg-gray-700 rounded-lg overflow-hidden shadow-lg container mx-auto">
+      <div
+        className="bg-card rounded-lg overflow-hidden shadow-md 
+        border border-slate-300 dark:border-slate-700 
+        container mx-auto transition-colors duration-300"
+      >
         {/* Header Grid */}
-        <div className="hidden md:grid md:grid-cols-5 bg-gray-600 text-white text-sm font-semibold">
-          <div className="p-2 border-r border-gray-500 ">ID ORDEN</div>
-          <div className="p-2 border-r border-gray-500 text-center">FECHA</div>
-          {/* <div className="p-2 border-r border-gray-500 text-center">
-            COMPAÑIA
-          </div> */}
-          {/* <div className="p-4 border-r border-gray-500">SUBTOTAL</div>
-          <div className="p-4 border-r border-gray-500">ENVÍO</div> */}
-          <div className="p-2 border-r border-gray-500 text-center">TOTAL</div>
-          <div className="p-2 border-r border-gray-500 text-center">ESTADO</div>
+        <div
+          className="hidden md:grid md:grid-cols-5 
+          bg-muted text-muted-foreground text-sm font-semibold 
+          border-b border-slate-300 dark:border-slate-700"
+        >
+          <div className="p-2 border-r border-slate-300 dark:border-slate-700">
+            ID ORDEN
+          </div>
+          <div className="p-2 border-r border-slate-300 dark:border-slate-700 text-center">
+            FECHA
+          </div>
+          <div className="p-2 border-r border-slate-300 dark:border-slate-700 text-center">
+            TOTAL
+          </div>
+          <div className="p-2 border-r border-slate-300 dark:border-slate-700 text-center">
+            ESTADO
+          </div>
           <div className="p-2 text-center">ACCIONES</div>
         </div>
 
         {/* Orders Grid */}
-        <div className="divide-y divide-gray-600">
+        <div className="divide-y divide-slate-300 dark:divide-slate-700">
           {orders.map((order, index) => (
             <div key={order.id}>
               {/* Desktop Grid Layout */}
               <div
-                className={`hidden md:grid md:grid-cols-5 text-white text-sm ${
-                  index % 2 === 0 ? "bg-gray-800" : "bg-gray-650"
-                } `}
+                className={`hidden md:grid md:grid-cols-5 text-sm ${
+                  index % 2 === 0
+                    ? "bg-card"
+                    : "bg-muted/50 dark:bg-muted/40"
+                } hover:bg-muted/70 dark:hover:bg-muted/30 transition-colors`}
               >
-                <div className="p-4 border-r border-gray-600 flex items-center ">
-                  <span className="font-mono text-blue-300 ">
+                <div className="p-4 border-r border-slate-300 dark:border-slate-700 flex items-center">
+                  <span className="font-mono text-blue-600 dark:text-blue-400">
                     #{order.id.slice(0, 8)}
                   </span>
                 </div>
-                <div className="p-4 border-r border-gray-600 flex items-center justify-center">
-                  <span className="text-gray-200">
+
+                <div className="p-4 border-r border-slate-300 dark:border-slate-700 flex items-center justify-center">
+                  <span>
                     {new Date(order.createdAt).toLocaleString("es-ES")}
                   </span>
                 </div>
-                {/* <div className="p-4 border-r border-gray-600 flex items-center">
-                  <span className="font-medium text-gray-200">
-                    ${order.subTotal.toFixed(2)}
-                  </span>
-                </div>
-                <div className="p-4 border-r border-gray-600 flex items-center">
-                  <span className="font-medium text-gray-200">
-                    ${order.shippingCost.toFixed(2)}
-                  </span>
-                </div> */}
 
-                {/* <div className="p-4 border-r border-gray-600 flex items-center justify-center">
-                  <span className="font-bold  text-white">
-                    {order.company?.name}
-                  </span>
-                </div> */}
-                <div className="p-4 border-r border-gray-600 flex items-center justify-center">
-                  <span className="font-bold  text-white">
-                    ${order.total.toFixed(2)}
-                  </span>
+                <div className="p-4 border-r border-slate-300 dark:border-slate-700 flex items-center justify-center">
+                  <span className="font-semibold">${order.total.toFixed(2)}</span>
                 </div>
-                <div className="p-4 border-r border-gray-600 flex items-center justify-center">
+
+                <div className="p-4 border-r border-slate-300 dark:border-slate-700 flex items-center justify-center">
                   <span
                     className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusBadge(
                       order.status
                     )}`}
                   >
-                    {order.status === "COMPLETED" ? "COMPLETADA" : "PENDIENTE"}
+                    {order.status === "COMPLETED"
+                      ? "COMPLETADA"
+                      : "PENDIENTE"}
                   </span>
                 </div>
+
                 <div className="p-4 flex items-center justify-center">
-                  <div className="flex gap-2 items-center ">
+                  <div className="flex gap-2 items-center">
                     <Button
                       title="Info"
                       href={`/orders/${order.id}`}
@@ -148,13 +154,15 @@ const OrdersList = ({ orders }: Props) => {
               {/* Mobile Card Layout */}
               <div
                 className={`md:hidden p-4 ${
-                  index % 2 === 0 ? "bg-gray-700" : "bg-gray-650"
-                } hover:bg-gray-600 transition-colors duration-200`}
+                  index % 2 === 0
+                    ? "bg-card"
+                    : "bg-muted/50 dark:bg-muted/40"
+                } hover:bg-muted/70 dark:hover:bg-muted/30 transition-colors`}
               >
                 <div className="grid grid-cols-1 gap-3">
                   {/* Order ID and Status Row */}
                   <div className="flex justify-between items-center">
-                    <span className="font-mono text-blue-300 text-lg">
+                    <span className="font-mono text-blue-600 dark:text-blue-400 text-lg">
                       #{order.id.slice(0, 8)}
                     </span>
                     <span
@@ -169,48 +177,38 @@ const OrdersList = ({ orders }: Props) => {
                   </div>
 
                   {/* Date */}
-                  <div className="text-gray-300 text-sm">
-                    <span className="text-gray-400">Fecha: </span>
+                  <div className="text-sm">
+                    <span className="text-muted-foreground">Fecha: </span>
                     {new Date(order.createdAt).toLocaleString("es-ES")}
                   </div>
 
-                  {/* <div className="text-gray-300 text-sm">
-                    <span className="text-gray-400">Compañía: </span>
-                    {order.company?.name}
-                  </div> */}
-
-                  {/* Financial Info Grid */}
-                  <div className="grid grid-cols-3  gap-4 text-sm ">
+                  {/* Totals */}
+                  <div className="grid grid-cols-3 gap-4 text-sm text-center">
                     <div>
-                      <span className="text-gray-400 block text-center">
+                      <span className="text-muted-foreground block">
                         Subtotal:
                       </span>
-                      <span className="text-white font-medium text-center block">
+                      <span className="font-medium">
                         ${order.subTotal.toFixed(2)}
                       </span>
                     </div>
                     <div>
-                      <span className="text-gray-400 block text-center">
-                        Envío:
-                      </span>
-                      <span className="text-white font-medium text-center block">
+                      <span className="text-muted-foreground block">Envío:</span>
+                      <span className="font-medium">
                         ${order.shippingCost.toFixed(2)}
                       </span>
                     </div>
                     <div>
-                      <span className="text-gray-400 block text-center">
-                        Total:
-                      </span>
-                      <span className="font-bold  text-white font-mediun text-center block">
+                      <span className="text-muted-foreground block">Total:</span>
+                      <span className="font-semibold">
                         ${order.total.toFixed(2)}
                       </span>
                     </div>
                   </div>
 
-                  <hr />
-
                   {/* Actions */}
-                  <div className="flex gap-2 pt-2">
+                  <hr className="border-slate-300 dark:border-slate-700 my-2" />
+                  <div className="flex gap-2 pt-2 justify-center">
                     <Button
                       title="Info"
                       href={`/orders/${order.id}`}
@@ -244,17 +242,6 @@ const OrdersList = ({ orders }: Props) => {
           ))}
         </div>
       </div>
-
-      {/* Pagination */}
-      {/* <div className="flex flex-col sm:flex-row justify-center items-center mt-6 gap-4">
-        <button className="bg-gray-600 hover:bg-gray-500 text-white px-4 py-2 rounded text-sm transition-colors duration-200 w-full sm:w-auto">
-          Anterior
-        </button>
-        <span className="text-white text-sm font-medium">Página 1 de 2</span>
-        <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded text-sm transition-colors duration-200 w-full sm:w-auto">
-          Siguiente
-        </button>
-      </div> */}
     </div>
   );
 };

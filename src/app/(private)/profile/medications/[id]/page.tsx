@@ -3,32 +3,32 @@ import { EditMedicationForm } from "@/components/profile/edit-medication-form";
 import React from "react";
 
 interface EditMedicationsPageProps {
-  params: { id: string };
+ params: { id: string };
 }
 
 const EditMedicationsPage = async ({ params }: EditMedicationsPageProps) => {
-  const { id } = await params;
+ const { id } = await params;
 
-  const response = await findMedicationById(id);
+ const response = await findMedicationById(id);
 
-  if (response.error) {
-    console.error(response.error);
-    return (
-      <div className="p-5 flex flex-col justify-center items-center gap-5 min-h-screen">
-        <h1 className="text-3xl font-bold">Error</h1>
+ if (response.error) {
+ console.error(response.error);
+ return (
+ <div className="p-5 flex flex-col justify-center items-center gap-5 min-h-screen">
+ <h1 className="text-3xl font-bold">Error</h1>
 
-        <h3 className="text-lg font-medium">{response.message}</h3>
-      </div>
-    );
-  }
+ <h3 className="text-lg font-medium">{response.message}</h3>
+ </div>
+ );
+ }
 
-  const medication = response;
+ const medication = response;
 
-  return (
-    <div className="flex flex-col h-full w-full justify-center items-center bg-gray-800">
-      <EditMedicationForm medication={medication} />
-    </div>
-  );
+ return (
+ <div className="flex flex-col h-full w-full justify-center items-center ">
+ <EditMedicationForm medication={medication} />
+ </div>
+ );
 };
 
 export default EditMedicationsPage;

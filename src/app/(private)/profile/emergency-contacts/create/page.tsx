@@ -4,29 +4,29 @@ import { CreateEmergencyContactForm } from "@/components/profile/create-emergenc
 import React from "react";
 
 interface EmergencyContactCreateProps {
-  searchParams: { profileId: string };
+ searchParams: { profileId: string };
 }
 
 const EmergencyContactCreate = async ({
-  searchParams,
+ searchParams,
 }: EmergencyContactCreateProps) => {
-  const resolvedSearchParams = await searchParams;
-  const profileId = await resolvedSearchParams?.profileId;
+ const resolvedSearchParams = await searchParams;
+ const profileId = await resolvedSearchParams?.profileId;
 
-  const countries = await fetchActiveCountries();
+ const countries = await fetchActiveCountries();
 
-  if (!profileId) {
-    return (
-      <div className="flex justify-center items-center">
-        No se ha encontrado el perfil
-      </div>
-    );
-  }
-  return (
-    <div className=" flex justify-center items-center w-full h-full bg-gray-800 p-5">
-      <CreateEmergencyContactForm profileId={profileId} countries={countries} />
-    </div>
-  );
+ if (!profileId) {
+ return (
+ <div className="flex justify-center items-center">
+ No se ha encontrado el perfil
+ </div>
+ );
+ }
+ return (
+ <div className=" flex justify-center items-center w-full h-full p-5">
+ <CreateEmergencyContactForm profileId={profileId} countries={countries} />
+ </div>
+ );
 };
 
 export default EmergencyContactCreate;

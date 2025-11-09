@@ -1,14 +1,10 @@
 import { fetchProfiles } from "@/actions/profile-action";
 import { getUser } from "@/actions/users-actions";
-
 import Button from "@/components/button/Button";
-//import UserCard from "@/components/profile/ui/user-card";
 import Image from "next/image";
-
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { FaUserPlus } from "react-icons/fa6";
-
 import React from "react";
 import { capitalizeFirstLetter } from "@/lib/utils";
 
@@ -17,15 +13,14 @@ const ProfilePage = async () => {
   if (response.error) {
     redirect("/login");
   }
-  //const user = response.data;
 
   const profiles = await fetchProfiles();
 
   return (
-    <div className="flex flex-col justify-center items-center gap-5   bg-gray-800 w-full h-full p-5">
-      {/* <UserCard user={user} /> */}
-
-      <h1 className="text-3xl font-bold">Perfiles</h1>
+    <div className="min-h-screen flex flex-col justify-center items-center gap-5 w-full h-full p-5 bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+      <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">
+        Perfiles
+      </h1>
 
       <Button
         title="Crear un perfil"
@@ -36,11 +31,13 @@ const ProfilePage = async () => {
 
       {profiles.length === 0 && (
         <div className="text-center">
-          <p className="text-lg font-medium">No tenes aun ningun perfil</p>
+          <p className="text-lg font-medium text-gray-700 dark:text-gray-300">
+            No tenés aún ningún perfil
+          </p>
         </div>
       )}
 
-      <div className=" flex flex-row  justify-center items-start mt-20 gap-5 w-full h-full bg-gray-800  flex-wrap py-2 ">
+      <div className="flex flex-row justify-center items-start mt-20 gap-5 w-full h-full flex-wrap py-2">
         {profiles.map(
           (profile: {
             id: string;
@@ -69,9 +66,9 @@ const ProfilePage = async () => {
           }) => (
             <div
               key={profile.id}
-              className="flex flex-col justify-between gap-3 items center min-w-[300px]"
+              className="flex flex-col justify-between gap-3 items-center min-w-[300px]"
             >
-              <div className="border border-gray-400 rounded-md hover:border-slate-200 hover:shadow-lg">
+              <div className="border border-gray-300 dark:border-gray-700 rounded-md hover:border-gray-400 hover:shadow-lg bg-white dark:bg-gray-800 transition-colors duration-300">
                 <Link
                   className="hover:text-slate-200"
                   href={
@@ -80,18 +77,20 @@ const ProfilePage = async () => {
                       : "/profile"
                   }
                 >
-                  <div className=" flex  flex-col min-w-[300px] justify-between items-center gap-2 p-5 rounded-md relative">
+                  <div className="flex flex-col min-w-[300px] justify-between items-center gap-2 p-5 rounded-md relative">
                     {profile.qrcode.suscription.status === "EXPIRED" && (
-                      <div className=" absolute top-2 left-2 text-white bg-red-500    text-sm p-1 z-30  rounded-sm">
+                      <div className="absolute top-2 left-2 text-white bg-red-500 text-sm p-1 z-30 rounded-sm">
                         Expirada
                       </div>
                     )}
+
                     {!profile.image && (
                       <FaUserPlus
                         fontSize={100}
-                        className="w-32 h-32 object-cover rounded-full mx-auto text-gray-500 "
+                        className="w-32 h-32 object-cover rounded-full mx-auto text-gray-400 dark:text-gray-500"
                       />
                     )}
+
                     {profile.image && (
                       <Image
                         width={100}
@@ -102,13 +101,15 @@ const ProfilePage = async () => {
                         className="w-32 h-32 object-cover rounded-full mx-auto"
                       />
                     )}
-                    <p className="text-lg font-medium">{`${capitalizeFirstLetter(
-                      profile.firstName
-                    )} ${capitalizeFirstLetter(profile.lastName)}`}</p>
+
+                    <p className="text-lg font-medium text-gray-800 dark:text-gray-100">
+                      {`${capitalizeFirstLetter(profile.firstName)} ${capitalizeFirstLetter(profile.lastName)}`}
+                    </p>
                   </div>
                 </Link>
               </div>
-              <div className="w-full flex  flex-col justify-center items-center ">
+
+              <div className="w-full flex flex-col justify-center items-center">
                 {profile.qrcode.isBlocked && (
                   <p className="text-sm font-medium text-red-500">
                     Este perfil está bloqueado por falta de pago
@@ -141,12 +142,6 @@ const ProfilePage = async () => {
                   </p>
                 ) : null}
 
-                {/* {profile.qrcode.company &&
-                  profile.qrcode.suscription.status === "EXPIRED" && (
-                    <p className=" text-white bg-red-500  rounded-md py-1 px-2 text-sm mt-3">
-                      Suscripción Expirada
-                    </p>
-                  )} */}
                 {(profile.qrcode.suscription.status === "EXPIRED" ||
                   profile.qrcode.suscription.advice1 ||
                   profile.qrcode.suscription.advice2 ||

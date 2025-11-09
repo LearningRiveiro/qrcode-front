@@ -26,92 +26,103 @@ export interface Suscription {
 const getStatusBadge = (status: string) => {
   switch (status) {
     case "ACTIVE":
-      return "bg-green-500 text-white";
+      return "bg-green-500/90 dark:bg-green-600/80 text-white";
     case "PENDING":
-      return "bg-yellow-500 text-white";
+      return "bg-yellow-400/90 dark:bg-yellow-500/70 text-black dark:text-gray-900";
     case "EXPIRED":
-      return "bg-red-500 text-white";
+      return "bg-red-500/90 dark:bg-red-600/80 text-white";
     case "CANCELED":
-      return "bg-gray-500 text-white";
+      return "bg-gray-400/80 dark:bg-gray-600/70 text-white";
     default:
-      return "bg-gray-400 text-white";
+      return "bg-muted text-foreground";
   }
 };
 
 const SuscriptionList = ({ qrcodes }: { qrcodes: QrCodes[] }) => {
   return (
-    <div className="bg-gray-800 h-full p-4 md:p-6 ">
+    <div className="bg-background text-foreground w-full h-full p-4 md:p-6">
       {/* Header */}
-      <div className="mb-8 ">
-        <h1 className="text-white text-2xl md:text-3xl font-bold text-center mb-6">
+      <div className="mb-8">
+        <h1 className="text-2xl md:text-3xl font-bold text-center mb-6">
           Suscripciones
         </h1>
       </div>
 
       {/* Grid Container */}
-      <div className="bg-gray-700 rounded-lg overflow-hidden shadow-lg container mx-auto">
+      <div
+        className="bg-card rounded-lg overflow-hidden shadow-md 
+        border border-slate-300 dark:border-slate-700 
+        container mx-auto transition-colors duration-300"
+      >
         {/* Header Grid */}
-        <div className="hidden lg:grid lg:grid-cols-6 bg-gray-600 text-white text-sm font-semibold">
-          <div className="p-2 border-r border-gray-500 max-w-32">QR</div>
-          <div className="p-2 border-r border-gray-500 ">CÓDIGO</div>
-          <div className="p-2 border-r border-gray-500 text-center">INICIO</div>
-          <div className="p-2 border-r border-gray-500 text-center">VTO</div>
-          <div className="p-2 border-r border-gray-500 text-center">ESTADO</div>
+        <div
+          className="hidden lg:grid lg:grid-cols-6 
+          bg-muted text-muted-foreground text-sm font-semibold 
+          border-b border-slate-300 dark:border-slate-700"
+        >
+          <div className="p-2 border-r border-slate-300 dark:border-slate-700 max-w-32">
+            QR
+          </div>
+          <div className="p-2 border-r border-slate-300 dark:border-slate-700">
+            CÓDIGO
+          </div>
+          <div className="p-2 border-r border-slate-300 dark:border-slate-700 text-center">
+            INICIO
+          </div>
+          <div className="p-2 border-r border-slate-300 dark:border-slate-700 text-center">
+            VTO
+          </div>
+          <div className="p-2 border-r border-slate-300 dark:border-slate-700 text-center">
+            ESTADO
+          </div>
           <div className="p-2 text-center">USADO</div>
         </div>
 
-        {/* Orders Grid */}
-        <div className="divide-y divide-gray-600">
+        {/* Rows */}
+        <div className="divide-y divide-slate-300 dark:divide-slate-700">
           {qrcodes.map((qrcode, index) => (
             <div key={qrcode.id}>
-              {/* Desktop Grid Layout */}
+              {/* Desktop Layout */}
               <div
-                className={`hidden lg:grid lg:grid-cols-6 text-white text-sm ${
-                  index % 2 === 0 ? "bg-gray-800" : "bg-gray-650"
-                }`}
+                className={`hidden lg:grid lg:grid-cols-6 text-sm ${
+                  index % 2 === 0
+                    ? "bg-card"
+                    : "bg-muted/50 dark:bg-muted/40"
+                } hover:bg-muted/70 dark:hover:bg-muted/30 transition-colors`}
               >
-                <div className="p-4 border-r border-gray-600 flex items-center max-w-32">
+                <div className="p-4 border-r border-slate-300 dark:border-slate-700 flex items-center max-w-32">
                   <Image
                     src={qrcode.url}
                     alt={qrcode.code}
                     width={75}
                     height={75}
-                    className=""
+                    className="rounded-md"
                   />
                 </div>
 
-                <div className="p-4 border-r border-gray-600 flex items-center justify-start">
-                  <span className="font-medium text-gray-200">
-                    {qrcode.code}
-                  </span>
+                <div className="p-4 border-r border-slate-300 dark:border-slate-700 flex items-center justify-start">
+                  <span className="font-medium">{qrcode.code}</span>
                 </div>
 
-                <div className="p-4 border-r border-gray-600 flex items-center justify-center">
-                  <span className="text-gray-200">
-                    {/* {new Date(qrcode.suscription.startDate).toLocaleDateString(
-                      "es-ES"
-                    )} */}
+                <div className="p-4 border-r border-slate-300 dark:border-slate-700 flex items-center justify-center">
+                  <span>
                     {new Date(qrcode.suscription.startDate).toLocaleDateString(
                       "es-AR",
-                      {
-                        timeZone: "UTC",
-                      }
+                      { timeZone: "UTC" }
                     )}
                   </span>
                 </div>
 
-                <div className="p-4 border-r border-gray-600 flex items-center justify-center">
-                  <span className="text-gray-200">
+                <div className="p-4 border-r border-slate-300 dark:border-slate-700 flex items-center justify-center">
+                  <span>
                     {new Date(qrcode.suscription.endDate).toLocaleDateString(
                       "es-AR",
-                      {
-                        timeZone: "UTC",
-                      }
+                      { timeZone: "UTC" }
                     )}
                   </span>
                 </div>
 
-                <div className="p-4 border-r border-gray-600 flex items-center justify-center">
+                <div className="p-4 border-r border-slate-300 dark:border-slate-700 flex items-center justify-center">
                   <span
                     className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusBadge(
                       qrcode.suscription.status
@@ -121,23 +132,24 @@ const SuscriptionList = ({ qrcodes }: { qrcodes: QrCodes[] }) => {
                   </span>
                 </div>
 
-                <div className="p-4 border-r border-gray-600 flex items-center justify-center">
-                  <span className="font-bold text-white">
-                    {capitalizeFirstLetter(qrcode.profile?.firstName) ||
-                      "No asignado aún"}{" "}
-                    {""}
-                    {capitalizeFirstLetter(qrcode.profile?.lastName) || ""}
-                  </span>
+                <div className="p-4 flex items-center justify-center font-semibold">
+                  {qrcode.profile?.firstName
+                    ? `${capitalizeFirstLetter(
+                        qrcode.profile.firstName
+                      )} ${capitalizeFirstLetter(qrcode.profile.lastName)}`
+                    : "No asignado aún"}
                 </div>
               </div>
 
-              {/* Mobile Card Layout */}
+              {/* Mobile Layout */}
               <div
                 className={`lg:hidden p-4 ${
-                  index % 2 === 0 ? "bg-gray-700" : "bg-gray-650"
-                } hover:bg-gray-600 transition-colors duration-200 `}
+                  index % 2 === 0
+                    ? "bg-card"
+                    : "bg-muted/50 dark:bg-muted/40"
+                } hover:bg-muted/70 dark:hover:bg-muted/30 transition-colors`}
               >
-                <div className="grid grid-cols-1 gap-3 ">
+                <div className="grid grid-cols-1 gap-3">
                   <div className="flex justify-end items-center">
                     <span
                       className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusBadge(
@@ -148,24 +160,27 @@ const SuscriptionList = ({ qrcodes }: { qrcodes: QrCodes[] }) => {
                     </span>
                   </div>
 
-                  <div className="text-gray-300 text-sm">
-                    <span className="text-gray-400">Inicio: </span>
+                  <div className="text-sm">
+                    <span className="text-muted-foreground">Inicio: </span>
                     {new Date(qrcode.suscription.startDate).toLocaleDateString(
-                      "es-ES"
+                      "es-AR"
                     )}
                   </div>
 
-                  <div className="text-gray-300 text-sm">
-                    <span className="text-gray-400">VTO: </span>
+                  <div className="text-sm">
+                    <span className="text-muted-foreground">VTO: </span>
                     {new Date(qrcode.suscription.endDate).toLocaleDateString(
-                      "es-ES"
+                      "es-AR"
                     )}
                   </div>
 
-                  <div className="text-gray-300 text-sm">
-                    <span className="text-gray-400">Perfil: </span>
-                    {qrcode.profile?.firstName || "No asignado aún"}{" "}
-                    {qrcode.profile?.lastName || ""}
+                  <div className="text-sm">
+                    <span className="text-muted-foreground">Perfil: </span>
+                    {qrcode.profile?.firstName
+                      ? `${capitalizeFirstLetter(
+                          qrcode.profile.firstName
+                        )} ${capitalizeFirstLetter(qrcode.profile.lastName)}`
+                      : "No asignado aún"}
                   </div>
 
                   <Image
@@ -173,7 +188,7 @@ const SuscriptionList = ({ qrcodes }: { qrcodes: QrCodes[] }) => {
                     height={75}
                     src={qrcode.url}
                     alt={qrcode.code}
-                    className="h-20 w-20 object-contain mt-2"
+                    className="h-20 w-20 object-contain mt-2 rounded-md"
                     priority
                   />
                 </div>
